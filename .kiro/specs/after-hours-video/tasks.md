@@ -104,3 +104,8 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Confirm protected files are unchanged with `git diff --stat -- LICENSE README.md .gitignore .kiro/steering`.
   - _Requirements: all_
   - Done: tsc, lint, 35 tests, the suite in 6 time zones and a clean build all pass. The demo run-through passed in a fresh browser: join, rent (due Fri 12:00), live at 20:00 and 23:00, past due turns the rental cursed, Return is blocked until the 40 s tape ends, return clears the rental, the LATE stamp survives a reload, and tear-up removes every `ahv:` key. LICENSE, .gitignore and `.kiro/steering` are unchanged by the agent; README changes are the Credits section only.
+
+- [x] 16. Fullscreen TV and "Tomorrow on Channel 13"
+  - `useFullscreen` with the Fullscreen API and a screen-mode fallback; "Fullscreen" button and F key in the player, the cursed tape and Channel 13; Escape exits; scanlines, OSD, captions and controls stay.
+  - "Tomorrow on Channel 13" under tonight's listing with the next night's title, weekday and times.
+  - Checked at 1280×800, 390×844, 844×390 and 667×375, in both modes.

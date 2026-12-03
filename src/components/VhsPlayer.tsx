@@ -5,8 +5,10 @@ import { embedUrl, resolveMp4 } from "@/lib/archive";
 import type { Film } from "@/lib/catalogue";
 import { formatTapePosition } from "@/lib/format";
 import { DeckGlyph, type GlyphName } from "./DeckGlyph";
+import { FullscreenButton } from "./FullscreenButton";
 import { useAmbienceHold, useSound } from "./SoundProvider";
 import { useDeckKeys, type DeckKey } from "./useDeckKeys";
+import { useFullscreen } from "./useFullscreen";
 
 const SKIP_SECONDS = 10;
 const OSD_MS = 3000;
@@ -37,6 +39,9 @@ export function VhsPlayer({ film }: { film: Film }) {
   const [osd, setOsd] = useState<Osd | null>(null);
   const [osdUntil, setOsdUntil] = useState(0);
   const [inserted, setInserted] = useState(false);
+  const tvRef = useRef<HTMLDivElement>(null);
+  const tv = useFullscreen(tvRef);
+  const toggleFullscreen = tv.toggle;
 
   useAmbienceHold(playing);
 
@@ -62,6 +67,7 @@ export function VhsPlayer({ film }: { film: Film }) {
 
   const act = useCallback(
     (key: DeckKey | "play" | "pause") => {
+      if (key === "fullscreen") return toggleFullscreen();
       const v = video.current;
       if (!v) return;
       const action = key === "toggle" ? (v.paused ? "play" : "pause") : key;
@@ -93,16 +99,17 @@ export function VhsPlayer({ film }: { film: Film }) {
           break;
       }
     },
-    [inserted, playSound, show],
+    [inserted, playSound, show, toggleFullscreen],
   );
 
-  useDeckKeys(act, ["toggle", "rew", "ff", "stop"]);
-
   const embed = src === null || failed;
+  // The Archive.org embed has its own controls, so only F works there.
+  useDeckKeys(act, embed ? ["fullscreen"] : ["toggle", "rew", "ff", "stop", "fullscreen"]);
+
   const osdVisible = osd !== null && (!playing || osdUntil > 0);
 
   return (
-    <div>
+    <div ref={tvRef} className={tv.active ? "tv-full" : undefined}>
       <div className="crt">
         <div className="crt-screen">
           {src === undefined && (
@@ -162,11 +169,14 @@ export function VhsPlayer({ film }: { film: Film }) {
       </div>
 
       {embed ? (
-        <p className="mt-3 text-tube-dim">
-          This tape is playing in the Internet Archive&apos;s own player, so the deck buttons aren&apos;t available.
-        </p>
+        <div className="tv-controls mt-3 flex flex-wrap items-center gap-4">
+          <FullscreenButton active={tv.active} onClick={tv.toggle} />
+          <p className="text-tube-dim">
+            This tape is playing in the Internet Archive&apos;s own player, so the deck buttons aren&apos;t available.
+          </p>
+        </div>
       ) : (
-        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Deck controls">
+        <div className="tv-controls mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Deck controls">
           {playing ? (
             <DeckButton glyph={OSD.pause.glyph} label="Pause" keys="Space" onClick={() => act("pause")} />
           ) : (
@@ -175,8 +185,9 @@ export function VhsPlayer({ film }: { film: Film }) {
           <DeckButton glyph={OSD.rew.glyph} label="Rew" keys="ArrowLeft" onClick={() => act("rew")} />
           <DeckButton glyph={OSD.ff.glyph} label="FF" keys="ArrowRight" onClick={() => act("ff")} />
           <DeckButton glyph={OSD.stop.glyph} label="Stop" keys="S" onClick={() => act("stop")} />
+          <FullscreenButton active={tv.active} onClick={tv.toggle} />
           <p className="ml-auto text-base text-muted">
-            Space play/pause &middot; &larr; &rarr; 10 s &middot; S stop
+            Space play/pause &middot; Left/Right 10 s &middot; S stop &middot; F fullscreen
           </p>
         </div>
       )}

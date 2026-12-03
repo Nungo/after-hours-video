@@ -9,7 +9,9 @@ import { useAmbienceHold, useSound } from "./SoundProvider";
 import { DeckGlyph } from "./DeckGlyph";
 import { Static } from "./Static";
 import { useStore } from "./StoreProvider";
+import { FullscreenButton } from "./FullscreenButton";
 import { useDeckKeys } from "./useDeckKeys";
+import { useFullscreen } from "./useFullscreen";
 
 const TICK_MS = 100;
 
@@ -32,6 +34,8 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
   const [playing, setPlaying] = useState(false);
   const [inserted, setInserted] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
+  const tvRef = useRef<HTMLDivElement>(null);
+  const tv = useFullscreen(tvRef);
   const elapsedRef = useRef(elapsed);
   const finished = elapsed >= duration;
 
@@ -102,13 +106,13 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
     }
   }, [finished, inserted, playSound, playing]);
 
-  useDeckKeys(toggle, ["toggle"]);
+  useDeckKeys((key) => (key === "fullscreen" ? tv.toggle() : toggle()), ["toggle", "fullscreen"]);
 
   const cue = cueAt(cues, elapsed);
   const seconds = Math.floor(elapsed);
 
   return (
-    <div>
+    <div ref={tvRef} className={tv.active ? "tv-full" : undefined}>
       <div className="crt">
         <div className="crt-screen">
           {tape.src ? (
@@ -160,7 +164,7 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4">
+      <div className="tv-controls mt-4 flex flex-wrap items-center gap-4">
         <button type="button" autoFocus className="btn btn-primary deck-btn" onClick={toggle} aria-keyshortcuts="Space">
           <DeckGlyph name={playing ? "pause" : "play"} />
           {playing ? "Pause" : finished ? "Watch again" : "Play"}
@@ -179,8 +183,9 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
         <span className="text-muted">
           {seconds}s / {duration}s
         </span>
+        <FullscreenButton active={tv.active} onClick={tv.toggle} />
       </div>
-      <p className="mt-3 text-tube-dim">
+      <p className="tv-note mt-3 text-tube-dim">
         {finished || rental.cursedWatched
           ? `It's over, ${member.name}. You can bring it back now.`
           : `No rewinding. No fast-forward. Watch it to the end, ${member.name}.`}

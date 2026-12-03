@@ -508,6 +508,93 @@ body {
   min-width: 4.5rem;
 }
 
+/*
+ * Fullscreen TV. The same element in both modes: the Fullscreen API (the
+ * browser puts it over everything) or screen mode (fixed over the page, above
+ * the rental bar but under the demo panel). The CRT, its scanlines and the OSD
+ * scale up as one 4:3 set, sized so the controls row still fits below it.
+ */
+.tv-full {
+  --tv-chrome: 8.5rem; /* bezel, gap and controls row */
+  --tv-w: min(100%, calc((100dvh - var(--tv-chrome)) * 4 / 3));
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* "safe": if it ever overflows, it scrolls instead of being cut off at the top. */
+  justify-content: safe center;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  background: #000;
+}
+
+.tv-full::backdrop {
+  background: #000;
+}
+
+.tv-full .crt {
+  width: var(--tv-w);
+  flex: none;
+}
+
+.tv-full .tv-controls,
+.tv-full .tv-note {
+  width: var(--tv-w);
+  margin-top: 0;
+}
+
+/* Size the OSD and captions to the screen, not the window. */
+.tv-full .crt-screen {
+  container-type: inline-size;
+}
+
+.tv-full .osd-layer {
+  font-size: clamp(1rem, 3.2cqi, 3rem);
+}
+
+.tv-full .caption-bar {
+  font-size: clamp(1rem, 3cqi, 2.6rem);
+}
+
+/*
+ * Short screens (a phone on its side): the controls move beside the TV as a
+ * column, so the picture gets the full height. Thinner bezel, buttons only.
+ */
+@media (max-height: 500px) {
+  .tv-full {
+    --tv-chrome: 2.75rem;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+  .tv-full .crt {
+    padding: 6px 6px 14px;
+  }
+  .tv-full .tv-controls {
+    width: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .tv-full .tv-controls > * {
+    flex: none;
+  }
+  .tv-full .tv-controls [role="progressbar"] {
+    min-width: 0;
+    width: 100%;
+  }
+  .tv-full .tv-controls > p,
+  .tv-full .tv-note {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------ bottom sheet */
 
 .sheet {
