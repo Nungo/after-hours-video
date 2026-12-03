@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { embedUrl, resolveMp4 } from "@/lib/archive";
 import { filmById, runtimeOf, schedule, type Film } from "@/lib/catalogue";
-import { formatClock, formatTapePosition, formatTimeLeft } from "@/lib/format";
-import { airingsForNight, channelStatus, formatCountdown, titleForNight, type Airing, type Ms } from "@/lib/time";
+import { formatClock, formatDueShort, formatTapePosition, formatTimeLeft } from "@/lib/format";
+import { addLocalDays, airingsForNight, channelStatus, formatCountdown, titleForNight, type Airing, type Ms } from "@/lib/time";
 import { useAnnounce } from "./Announcer";
 import { useAmbienceHold } from "./SoundProvider";
+import { FullscreenButton } from "./FullscreenButton";
 import { Static } from "./Static";
 import { useStore } from "./StoreProvider";
+import { useDeckKeys } from "./useDeckKeys";
+import { useFullscreen } from "./useFullscreen";
 
 const RESYNC_SECONDS = 5;
 const slotName = (a: Airing) => (a.slot === "premiere" ? "Premiere" : "Repeat");
@@ -23,6 +26,14 @@ export function Channel13() {
   const night = status.kind === "on-air" ? status.airing.night : status.next.night;
   const tonight = filmById(titleForNight(night, schedule().epoch, schedule().rotation))!;
   const [premiere, repeat] = airingsForNight(night, tonight.runtime);
+  // The night after, so the listing always has something to look forward to.
+  const tomorrowNight = addLocalDays(night, 1);
+  const tomorrow = filmById(titleForNight(tomorrowNight, schedule().epoch, schedule().rotation))!;
+  const [tomorrowPremiere, tomorrowRepeat] = airingsForNight(tomorrowNight, tomorrow.runtime);
+
+  const tvRef = useRef<HTMLDivElement>(null);
+  const tv = useFullscreen(tvRef);
+  useDeckKeys(tv.toggle, ["fullscreen"]);
 
   // Screen reader announcements: the state on arrival, a few countdown points, and going live.
   const announce = useAnnounce();
@@ -44,13 +55,19 @@ export function Channel13() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pt-4 pb-20 sm:px-8">
       <h1 className="sr-only">Channel 13</h1>
-      <div className="crt">
-        <div className="crt-screen">
-          {status.kind === "on-air" ? (
-            <Broadcast key={status.airing.start} film={filmById(status.filmId)!} airing={status.airing} now={now} />
-          ) : (
-            <OffAir film={filmById(status.filmId)!} next={status.next} countdownMs={status.countdownMs} now={now} />
-          )}
+      <div ref={tvRef} className={tv.active ? "tv-full" : undefined}>
+        <div className="crt">
+          <div className="crt-screen">
+            {status.kind === "on-air" ? (
+              <Broadcast key={status.airing.start} film={filmById(status.filmId)!} airing={status.airing} now={now} />
+            ) : (
+              <OffAir film={filmById(status.filmId)!} next={status.next} countdownMs={status.countdownMs} now={now} />
+            )}
+          </div>
+        </div>
+        <div className="tv-controls mt-4 flex flex-wrap items-center gap-4">
+          <FullscreenButton active={tv.active} onClick={tv.toggle} />
+          <p className="text-base text-muted">F fullscreen &middot; Esc exits</p>
         </div>
       </div>
 
@@ -71,6 +88,17 @@ export function Channel13() {
           <li className="text-tube-dim">{tonight.runtime} min</li>
         </ul>
         <p className="mt-3 text-tube-dim">Miss it and you wait for the repeat. Miss that and it&apos;s gone until next time.</p>
+
+        <div className="mt-5 border-t border-dashed border-panel-edge pt-4">
+          <h3 className="text-base tracking-[0.25em] text-tube-dim uppercase">Tomorrow on Channel 13</h3>
+          <p className="mt-1 font-sign text-2xl tracking-[0.04em] uppercase">
+            {tomorrow.title} <span className="text-tube-dim">({tomorrow.year})</span>
+          </p>
+          <p className="mt-1 text-lg">
+            {formatDueShort(tomorrowPremiere.start)} premiere &middot; {formatClock(tomorrowRepeat.start)} repeat
+          </p>
+          <p className="mt-1 text-crt-amber">Set the timer on your VCR.</p>
+        </div>
       </section>
     </div>
   );
