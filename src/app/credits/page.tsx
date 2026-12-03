@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { films } from "@/lib/catalogue";
 
+/** Every sound in /public/media/audio/, all from Pixabay under the Pixabay Content License. */
+const AUDIO = [
+  { file: "ambience.mp3", use: "Store ambience loop", credit: "Music by kaveesha Senanayake (lofidreams)" },
+  { file: "tape-in.mp3", use: "Tape going into the deck", credit: "Ivan Selivanov (Audioknap)" },
+  { file: "tape-out.mp3", use: "Tape coming out of the deck", credit: "JustMusicOfficial" },
+  { file: "door-bell.mp3", use: "Door bell when you step inside", credit: "Seiban Cuadrado" },
+  { file: "tv-static.mp3", use: "Channel 13 static while off air", credit: "Monume" },
+  { file: "music-box.mp3", use: "Music box under the cursed tape", credit: "Nikita Kondrashev (leberch)" },
+] as const;
+
 export const metadata: Metadata = { title: "Credits · After Hours Video" };
 
 /** End credits: every film, where it comes from, and the licence it is shared under. */
@@ -41,7 +51,7 @@ export default function Credits() {
           Audio
         </h2>
         <p className="mt-2 text-lg text-tube-dim">
-          Store ambience and tape sounds from{" "}
+          All sounds from{" "}
           <a
             href="https://pixabay.com"
             rel="noopener noreferrer"
@@ -61,10 +71,15 @@ export default function Credits() {
           </a>
           .
         </p>
-        <ul className="mt-2 text-lg text-tube-dim">
-          <li>Store ambience loop</li>
-          <li>Tape going into the deck</li>
-          <li>Tape coming out of the deck</li>
+        <ul className="mt-4 flex flex-col gap-3 text-lg">
+          {AUDIO.map((a) => (
+            <li key={a.file}>
+              <span className="block text-tube">{a.use}</span>
+              <span className="block text-tube-dim">
+                {a.credit}, Pixabay &middot; <span className="text-muted">{a.file}</span>
+              </span>
+            </li>
+          ))}
         </ul>
         <p className="mt-2 text-lg text-muted">Sound is off until you turn it on.</p>
       </section>

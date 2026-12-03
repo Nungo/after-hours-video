@@ -174,10 +174,34 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 #### Acceptance criteria
 
-1. THE app SHALL have a store ambience loop and two short effects: tape insert (when a tape first plays in the deck) and tape eject (when a tape is returned).
+1. THE app SHALL have a store ambience loop and two short effects: tape insert (when a tape first plays in the deck) and tape eject (when a tape is returned). Further sounds are covered by Requirement 13.
 2. Sound SHALL be OFF by default. A visible "Sound" toggle in the header SHALL turn it on and off, work by keyboard, and expose its state to assistive tech (pressed or not pressed).
 3. THE sound preference SHALL be remembered in localStorage and cleared by "Tear up card".
-4. THE app SHALL load audio from `/public/media/audio/` (`ambience.mp3`, `tape-in.mp3`, `tape-out.mp3`), and SHALL make no audio requests while sound is off.
+4. THE app SHALL load audio from `/public/media/audio/` (`ambience.mp3`, `tape-in.mp3`, `tape-out.mp3`, `door-bell.mp3`, `tv-static.mp3`, `music-box.mp3`), and SHALL make no audio requests while sound is off.
 5. IF an audio file is missing or cannot play, or the browser blocks audio, THEN THE app SHALL carry on silently with no visible error.
 6. WHILE a film, broadcast or the cursed tape is playing, THE ambience SHALL pause, and SHALL resume afterwards. It SHALL also pause while the tab is hidden.
-7. THE Credits screen and README SHALL have an Audio section crediting Pixabay and the Pixabay Content License.
+7. THE Credits screen and README SHALL have an Audio section crediting Pixabay and the Pixabay Content License, and naming the creator of every sound file.
+
+### Requirement 13: Fullscreen, tomorrow's listing and sound design
+
+**User story:** As a member, I want to watch on the whole screen, know what's on tomorrow night, and hear the store come alive when I ask for sound, so that the store feels like a place.
+
+#### Acceptance criteria
+
+Fullscreen
+
+1. THE player (including the cursed tape) and Channel 13 SHALL have a "Fullscreen" button and the F shortcut that fill the screen with the TV: bezel, scanlines, on-screen display, captions and controls. WHILE fullscreen, the button SHALL read "Exit fullscreen".
+2. WHEN the member presses Escape, the button, or F again, THE app SHALL leave fullscreen.
+3. IF the browser cannot make the TV fullscreen (for example iPhone Safari), THEN THE app SHALL cover the window with the same layout instead, stop the page behind from scrolling, and leave it with Escape, the button or F.
+4. THE fullscreen controls SHALL be keyboard operable, keep focus on the control that was used, and fit on screen at phone sizes in both orientations.
+
+Tomorrow on Channel 13
+
+5. Under tonight's listing, Channel 13 SHALL show "Tomorrow on Channel 13" with the next night's title, year, weekday and its premiere and repeat times, from the same rotation rule as Requirement 4.2.
+
+Sound design (all sounds follow Requirement 12: off by default, behind the toggle, silent on any failure)
+
+6. WHEN a member steps inside the store (after joining with "Step inside", or on the first view of the shelves after the page loads), THE app SHALL play `door-bell.mp3` once. IF the browser blocks it on a fresh page load, THEN it SHALL play on the member's first click or key press within 15 seconds, or not at all. Moving between store pages SHALL NOT ring it again.
+7. WHILE Channel 13 is off air (static and countdown), THE app SHALL loop `tv-static.mp3` quietly, and SHALL stop it when the broadcast starts.
+8. WHILE the cursed tape is playing, THE app SHALL loop `music-box.mp3` quietly under it, and SHALL stop it when the tape is paused or finished.
+9. WHILE a scene loop (static or music box) plays, THE store ambience SHALL pause. Scene loops SHALL also pause while the tab is hidden.

@@ -5,7 +5,7 @@ import { cursedTape, filmById } from "@/lib/catalogue";
 import { formatDueShort, formatTapePosition } from "@/lib/format";
 import type { Member, Rental } from "@/lib/state";
 import { cueAt, fillCues, parseVtt, type Cue } from "@/lib/vtt";
-import { useAmbienceHold, useSound } from "./SoundProvider";
+import { useAmbienceHold, useSound, useSoundLoop } from "./SoundProvider";
 import { DeckGlyph } from "./DeckGlyph";
 import { Static } from "./Static";
 import { useStore } from "./StoreProvider";
@@ -54,6 +54,8 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
   });
 
   useAmbienceHold(playing);
+  // A music box plays quietly under the tape while it runs.
+  useSoundLoop("music-box", playing);
 
   useEffect(() => {
     const controller = new AbortController();
