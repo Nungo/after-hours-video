@@ -91,6 +91,13 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
   - Done: keyboard-only run of join, rent, demo jump, cursed tape, both return paths and tear-up; axe-core scan of 7 screens with 0 violations; contrast computed for every blended pairing (lowest 4.76 before the fix, now at least 5.76); reduced motion stops the tube flicker and grain and freezes the static.
 
+- [x] 14.1 Mobile layout, covers and full shelf (live-site feedback)
+  - Under 768px: swipe shelf with scroll-snap at 2.5 boxes, bottom-sheet "back of the box" dialog (X, swipe down, Escape, focus trap), collapsible member strip, sticky rental bar.
+  - Desktop: detail panel scrolls into view when off screen; 4×2 shelf with a board under each row.
+  - Duotone covers in the box colour with grain and wear.
+  - Checked at 375×812, 390×844 and desktop; screenshots in `.kiro/artifacts/screenshots/`.
+  - _Requirements: 2.1 to 2.6, 10.1 to 10.4_
+
 - [ ] 15. Final verification
   - `npm run lint`, `npm test`, `npm run test:tz`, `npm run build` all pass.
   - Manual run-through with the demo panel: join, rent, jump to 20:00 and 23:00, jump past due, see the cursed tape and late stamp, return, reload, tear up card.
