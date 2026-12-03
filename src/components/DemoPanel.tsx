@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { filmById, runtimeOf, schedule } from "@/lib/catalogue";
 import { formatClock, formatClockSeconds, formatDueShort } from "@/lib/format";
@@ -13,9 +14,10 @@ function demoParam(): boolean {
 const noSubscribe = () => () => {};
 
 /**
- * Hidden controls for judges: move the store clock to airtime or past the due
+ * Demo controls for judges: move the store clock to airtime or past the due
  * time. They only change the clock offset; every rule then runs as normal.
- * Open with Shift+Alt+D or ?demo=1.
+ * Open with the "For judges: demo clock" button fixed at the bottom of every
+ * page, Shift+Alt+D, or ?demo=1.
  */
 export function DemoPanel() {
   const { ready, now, state, cursed, setOffset } = useStore();
@@ -25,6 +27,7 @@ export function DemoPanel() {
   const heading = useRef<HTMLHeadingElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const open = toggled ?? fromUrl;
+  const pathname = usePathname();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -62,22 +65,39 @@ export function DemoPanel() {
   }
 
   const pastDueReason = !rental ? "No tape is out." : cursed ? "This tape is already late." : null;
+  // On phones the rental bar sits along the bottom edge (not on /tape); stay above it.
+  const aboveRentalBar = rental !== null && state.member !== null && pathname !== "/tape";
 
   return (
     <>
-      {offset !== 0 && (
+      <div
+        className={`judge-strip fixed left-3 z-[61] flex flex-wrap items-center gap-2 md:bottom-3 ${aboveRentalBar ? "bottom-24" : "bottom-3"}`}
+      >
         <button
           type="button"
-          onClick={() => setToggled(true)}
-          className="fixed bottom-24 left-3 z-[70] bg-crt-amber md:bottom-3 px-2.5 py-0.5 font-osd text-lg tracking-[0.15em] text-void uppercase"
-          aria-label={`Demo clock active: ${formatClockSeconds(now)}. Open demo controls.`}
+          className="judge-btn"
+          aria-expanded={open}
+          aria-controls={open ? "demo-panel" : undefined}
+          aria-keyshortcuts="Shift+Alt+D"
+          onClick={() => setToggled(!open)}
         >
-          Demo clock {formatClockSeconds(now)}
+          For judges: demo clock
         </button>
-      )}
+        {offset !== 0 && (
+          <button
+            type="button"
+            onClick={() => setToggled(true)}
+            className="bg-crt-amber px-2.5 py-0.5 font-osd text-lg tracking-[0.15em] text-void uppercase"
+            aria-label={`Demo clock ${formatClockSeconds(now)}: the store clock is moved. Open demo controls.`}
+          >
+            Demo clock {formatClockSeconds(now)}
+          </button>
+        )}
+      </div>
 
       {open && (
         <section
+          id="demo-panel"
           aria-labelledby="demo-heading"
           className="fixed right-3 bottom-3 z-[70] w-[min(22rem,calc(100vw-1.5rem))] border border-crt-amber bg-void p-4 text-base shadow-[0_10px_40px_rgb(0_0_0/0.8)]"
           onKeyDown={(e) => {
