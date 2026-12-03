@@ -17,7 +17,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Create `public/media/cursed-tape.vtt` with placeholder caption cues (a few short lines that use `{name}` and `{title}` tokens filled in at runtime).
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 3.9_
 
-- [ ] 3. Catalogue loader and validator
+- [x] 3. Catalogue loader and validator
   - Implement `src/lib/catalogue.ts`: types, validator with field-level error messages, accessors `films()`, `filmById()`, `cursedTape()`, `schedule()`, `runtimeOf()`.
   - Enforce runtime 1..180, unique ids, rotation ids exist, cursed tape excluded from shelf and rotation.
   - _Requirements: 2.1, 2.2, 2.6, 4.1, 4.9_
