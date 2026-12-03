@@ -4,11 +4,16 @@ import { useId, useState } from "react";
 import { cursedTape, filmById } from "@/lib/catalogue";
 import { formatDueShort, formatTimeLeft } from "@/lib/format";
 import { timeUntilDue } from "@/lib/time";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSound } from "./SoundProvider";
 import { useStore } from "./StoreProvider";
 
 /** What the member has out, and the return slot. */
 export function RentalPanel() {
   const { state, now, cursed, returnTape } = useStore();
+  const { play } = useSound();
+  const onDeck = usePathname() === "/tape";
   const [notice, setNotice] = useState("");
   const reasonId = useId();
   const member = state.member;
@@ -53,6 +58,14 @@ export function RentalPanel() {
         </div>
       )}
 
+      {rental && !onDeck && (
+        <p className="mt-3">
+          <Link href="/tape" className="text-tube underline underline-offset-4">
+            {cursed ? "Put it in the deck" : "Watch it in the player"}
+          </Link>
+        </p>
+      )}
+
       {rental && (
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <button
@@ -62,7 +75,10 @@ export function RentalPanel() {
             aria-describedby={cursed && !rental.cursedWatched ? reasonId : undefined}
             onClick={() => {
               const result = returnTape();
-              if (result.ok) setNotice(`Returned. Thanks, ${member.name}.`);
+              if (result.ok) {
+                play("tape-out");
+                setNotice(`Returned. Thanks, ${member.name}.`);
+              }
             }}
           >
             Return tape

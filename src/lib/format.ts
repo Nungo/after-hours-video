@@ -43,3 +43,18 @@ export function formatTimeLeft(ms: Ms): string {
   if (h === 0) return unit(m, "minute");
   return m === 0 ? unit(h, "hour") : `${unit(h, "hour")} ${unit(m, "minute")}`;
 }
+
+/** "23:00:04" */
+export function formatClockSeconds(t: Ms): string {
+  const p = parts(t, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+  return `${p.hour}:${p.minute}:${p.second}`;
+}
+
+/** Tape position, "0:42:10". */
+export function formatTapePosition(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
