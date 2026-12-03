@@ -11,7 +11,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
 - [ ] 2. Starter catalogue and cursed tape placeholder
-  - Create `data/catalogue.json` with the 5 films, cursed tape and Channel 13 rotation from design.md.
+  - Create `data/catalogue.json` with the 5 films, cursed tape (`durationSec` 40) and Channel 13 rotation from design.md.
   - For each Archive.org identifier, open `https://archive.org/metadata/{id}` (from a browser or a machine with access; the build sandbox could not reach archive.org) to confirm it exists, record the MP4 file name in `mp4File`, set the exact runtime, and check the item's licence notes, including any added score on silent films. Replace an identifier with another upload of the same film if it fails.
   - Create `public/media/cursed-tape.vtt` with placeholder caption cues (a few short lines that use `{name}` and `{title}` tokens filled in at runtime).
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 3.9_
@@ -22,21 +22,21 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - _Requirements: 2.1, 2.2, 2.6, 4.1, 4.9_
 
 - [ ] 4. Time module
-  - Implement `src/lib/time.ts` exactly as specified in design.md: store clock, calendar helpers, `dueTime`, `isLate`, `timeUntilDue`, `titleForNight`, `airingsForNight`, `channelStatus`, and the demo offset helpers.
+  - Implement `src/lib/time.ts` exactly as specified in design.md: store clock, calendar helpers, `storeDayKey` (06:00 cut-off), `dueTime`, `isLate`, `timeUntilDue`, `titleForNight`, `airingsForNight`, `channelStatus`, and the demo offset helpers.
   - Use local calendar fields for 12:00, 20:00 and 23:00 anchors; use absolute ms for durations.
   - _Requirements: 3.3, 4.2, 4.3, 4.5, 4.6, 5.1, 5.4, 6.2, 9.1_
 
 - [ ] 5. Property-based tests for time logic
-  - Write `src/lib/time.test.ts` with the generators and properties 1 to 14 from design.md (due anchor, due bounds, midnight split, same-day constancy, late boundary and monotonicity, window exclusivity, airing anchors, after-midnight repeat, offset range, next airing, window edges, rotation, demo jumps).
+  - Write `src/lib/time.test.ts` with the generators and properties 1 to 15 from design.md (due anchor, due bounds, midnight continuity, same-store-day constancy, store-day cut-off, late boundary and monotonicity, window exclusivity, airing anchors, after-midnight repeat, offset range, next airing, window edges, rotation, demo jumps).
   - Include DST-transition, month-end, year-end and leap-day dates in the edge generator.
   - Run `npm test` and `npm run test:tz`; all zones must pass.
   - _Requirements: 9.2, 9.3, 9.4_
 
 - [ ] 6. Storage and state reducer
   - Implement `src/lib/storage.ts` (namespaced `ahv:` keys, versioned values, corrupt-value discard, in-memory fallback when localStorage is unavailable, `clearAll`).
-  - Implement `src/lib/state.ts` reducer: `join`, `rent`, `checkLate`, `return`, `setOffset`, `tearUp`, with the preconditions in design.md.
-  - Write `src/lib/state.test.ts` with property 15 (late recorded once) and the one-tape-at-a-time rule.
-  - _Requirements: 1.3, 1.4, 1.7, 1.8, 3.1, 3.2, 3.6, 5.3, 5.7, 6.3, 6.5_
+  - Implement `src/lib/state.ts` reducer: `join`, `rent`, `checkLate`, `finishCursed`, `return`, `setOffset`, `tearUp`, with the preconditions in design.md.
+  - Write `src/lib/state.test.ts` with properties 16 (late recorded once) and 17 (cursed return gate) and the one-tape-at-a-time rule.
+  - _Requirements: 1.3, 1.4, 1.7, 1.8, 3.1, 3.2, 3.6, 5.2, 5.3, 5.7, 5.8, 5.9, 6.3, 6.5_
 
 - [ ] 7. StoreProvider and store clock
   - Client context holding state, `offsetMs` and `now`; 1 s tick; `visibilitychange` re-tick; runs `checkLate` each tick; persists on change.
@@ -63,8 +63,8 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
 - [ ] 11. VHS player and cursed tape
   - `archive.ts`: MP4 URL from `mp4File`, else metadata lookup, else embed URL.
   - `VhsPlayer` with CRT frame, OSD, PLAY/PAUSE/REW/FF/STOP buttons and shortcuts, "TRACKING..." on stall, due reminder by name, "Return tape".
-  - `CursedTape` placeholder playback with on-screen captions from the VTT, shown whenever the rental is late; returning it keeps late history.
-  - _Requirements: 3.4, 3.5, 3.6, 3.7, 3.8, 5.2, 5.6, 5.7, 5.8_
+  - `CursedTape` placeholder playback (under 45 s) with always-on captions from the VTT and PLAY/PAUSE only, shown whenever the rental is cursed; progress counts only while playing and visible; `finishCursed` at the end unlocks "Return tape"; returning keeps late history.
+  - _Requirements: 3.4, 3.5, 3.6, 3.7, 3.8, 5.2, 5.6, 5.7, 5.8, 5.9, 5.10_
 
 - [ ] 12. Channel 13
   - `Channel13` using `channelStatus`: live playback seeked to the offset with drift re-sync and no transport controls; static and countdown with title and slot when off air; automatic switch at zero; embed fallback note.

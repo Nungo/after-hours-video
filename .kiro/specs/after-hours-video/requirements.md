@@ -11,8 +11,10 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 - **Member**: the visitor who has a member card in this browser.
 - **Local time**: the time zone of the visitor's browser.
 - **Store clock**: the single source of "now" for the app. It equals real time plus an optional demo offset.
-- **Due time**: 12:00:00.000 local time on the calendar day after the rental started.
-- **Late**: the store clock is past the due time and the tape has not been returned.
+- **Store day**: the store's business day. Store day D runs from 06:00:00.000 local time on calendar date D to 05:59:59.999 on D+1. An instant between 00:00 and 05:59:59.999 belongs to the previous calendar date's store day ("tonight").
+- **Due time**: 12:00:00.000 local time on the calendar day after the store day of the rental. A rental from 06:00 to 23:59 on D is due D+1 12:00; a rental from 00:00 to 05:59 on D+1 is also due D+1 12:00.
+- **Late**: the store clock is strictly after the due time and the tape has not been returned. Exactly 12:00:00.000 is on time.
+- **Cursed rental**: a rental that has been detected as late. It stays cursed until returned, even if the store clock later moves back (for example, the demo clock is reset).
 - **Night**: a local calendar date. Night D's broadcasts are the premiere at 20:00 on D and the repeat at 23:00 on D (which may run past midnight into D+1).
 - **Airing window**: the interval `[start, start + runtime)` of a premiere or repeat.
 - **Cursed tape**: the special catalogue entry that replaces a late rental.
@@ -56,10 +58,10 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 1. WHEN a member rents a tape AND has no tape out, THE app SHALL record the title, the rental time and the due time from the store clock and save them to localStorage.
 2. WHILE the member has a tape out (on time or cursed), THE app SHALL prevent renting another tape and SHALL tell the member, by name, which tape to return first.
-3. THE due time SHALL be 12:00:00.000 local time on the calendar day after the local date of the rental time. This holds for rentals at any time of day, including just before and just after midnight, and across daylight-saving changes.
+3. THE due time SHALL be 12:00:00.000 local time on the calendar day after the rental's store day (06:00 cut-off). A rental between 00:00:00.000 and 05:59:59.999 SHALL be due at 12:00 the same calendar day; a rental from 06:00:00.000 onwards SHALL be due at 12:00 the next calendar day. This holds across midnight, month and year ends, and daylight-saving changes.
 4. WHILE the rental is not late, THE app SHALL play the rented title in a VHS-styled player with keyboard-operable PLAY, PAUSE, REW, FF and STOP controls and a monospace on-screen display.
 5. WHILE the rental is not late, THE member SHALL be able to watch the tape any number of times.
-6. WHEN the member returns an on-time tape, THE app SHALL clear the rental and allow a new rental.
+6. WHEN the member returns a tape that is not cursed, THE app SHALL clear the rental and allow a new rental. Returning at exactly the due time counts as on time.
 7. THE player SHALL show a due-time reminder that uses the member's name and the due time in local time.
 8. THE player SHALL stream from the Archive.org MP4 file in a `<video>` element; IF no MP4 can be resolved, THEN THE player SHALL fall back to the Archive.org embed for that identifier.
 9. Films SHALL NOT be stored in the repository.
@@ -87,13 +89,15 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 #### Acceptance criteria
 
 1. THE rental SHALL be late when the store clock is strictly after the due time and the tape has not been returned. Returning at exactly 12:00:00.000 is on time.
-2. WHEN the app loads, or the store clock passes the due time while the app is open, AND the rental is late, THE app SHALL replace the rented title with the cursed tape in the player and on the shelf label.
+2. WHEN the app loads, or the store clock passes the due time while the app is open, AND the rental is late, THE app SHALL mark the rental cursed and replace the rented title with the cursed tape in the player and on the shelf label. A cursed rental SHALL stay cursed until it is returned, even if the store clock moves back before the due time.
 3. WHEN a rental first becomes late, THE app SHALL append a late record (title, due time, time the lateness was detected) to the member's late history and save it. This SHALL happen exactly once per rental, however many times the app reloads or re-checks.
 4. THE late check SHALL be derived from the stored due time and the store clock, so a tape that went late while the browser was closed is detected on the next visit.
 5. WHILE the member has a late history, THE store SHALL acknowledge it by name in greetings and on the member card (for example, a stamped "LATE" mark and a count).
-6. THE cursed tape SHALL play with captions or subtitles for any voiceover.
-7. WHEN the member returns the cursed tape, THE app SHALL clear the rental and allow a new rental, and SHALL keep the late history.
-8. THE late fee SHALL be unsettling through the store's rules and words, not through jump scares or gore.
+6. THE cursed tape SHALL be under 45 seconds long, SHALL show captions for any voiceover, and SHALL be playable and pausable by keyboard. It SHALL NOT offer seek, rewind or fast-forward.
+7. WHILE the cursed tape has not been watched to the end, THE app SHALL block returning it and SHALL tell the member, by name, that it must be watched first.
+8. WHEN the cursed tape plays to its end, THE app SHALL record that it was watched and save it, so a reload does not require watching it again.
+9. WHEN the member returns a cursed tape that has been watched to the end, THE app SHALL clear the rental and allow a new rental, and SHALL keep the late history.
+10. THE late fee SHALL be unsettling through the store's rules and words, not through jump scares or gore.
 
 ### Requirement 6: Demo controls
 
@@ -116,7 +120,7 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 1. THE repository SHALL contain `/data/catalogue.json` with 5 public-domain horror films from Archive.org: Night of the Living Dead (1968), Nosferatu (1922), Carnival of Souls (1962), House on Haunted Hill (1959) and The Cabinet of Dr. Caligari (1920).
 2. EACH film entry SHALL have: id, title, year, Archive.org identifier, poster, runtime in minutes, and optionally the MP4 file name.
-3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source and a captions file in `/public/media`.
+3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source, a duration in seconds (1 to 44), and a captions file in `/public/media`. Catalogue validation SHALL reject a cursed tape of 45 seconds or longer.
 4. THE catalogue SHALL contain the Channel 13 rotation and its epoch date.
 5. THE cursed tape media in `/public/media` SHALL stay small (under 2 MB in total).
 
@@ -137,9 +141,9 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 #### Acceptance criteria
 
-1. ALL time logic (store clock, due time, late status, nightly title, airing windows, next airing, countdown, demo jumps) SHALL live in one module, `src/lib/time.ts`, as pure functions that take "now" as an argument.
+1. ALL time logic (store clock, store day, due time, late status, nightly title, airing windows, next airing, countdown, demo jumps) SHALL live in one module, `src/lib/time.ts`, as pure functions that take "now" as an argument.
 2. THE module SHALL be tested with property-based tests using fast-check and Vitest.
-3. THE tests SHALL cover due times, airing and repeat windows, and late status, including instants at and around midnight, 12:00, 20:00, 23:00, the end of each airing, month and year ends, leap days, and daylight-saving transitions.
+3. THE tests SHALL cover due times (including the 06:00 store-day cut-off), airing and repeat windows, and late status, including instants at and around midnight, 06:00, 12:00, 20:00, 23:00, the end of each airing, month and year ends, leap days, and daylight-saving transitions.
 4. THE test suite SHALL pass when run under several time zones (at least UTC, America/New_York, Europe/London, Asia/Kolkata, Australia/Lord_Howe and Pacific/Chatham).
 
 ### Requirement 10: Accessibility and motion

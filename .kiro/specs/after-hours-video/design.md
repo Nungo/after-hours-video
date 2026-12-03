@@ -66,7 +66,7 @@ Everything that reads localStorage or the clock is a client component. Pages ren
     "cursed": true,
     "src": null,
     "captions": "/media/cursed-tape.vtt",
-    "runtime": 1
+    "durationSec": 40
   },
   "channel13": {
     "epoch": "2026-01-01",
@@ -89,11 +89,11 @@ Silent films on Archive.org often carry a later music score that may have its ow
 
 `poster` uses Archive.org's thumbnail service (`/services/img/{id}`). The tape box is drawn in CSS, and the thumbnail is the cover art inside it.
 
-The cursed tape `src: null` is the placeholder: `CursedTape.tsx` renders a procedural tape (static, a held frame with the member's name and the late title, timed text cards) driven by the VTT cues. When real footage exists, set `src` to a small file in `/public/media` and the same captions play over it.
+The cursed tape `src: null` is the placeholder: `CursedTape.tsx` renders a procedural tape (static, a held frame with the member's name and the late title, timed text cards) driven by the VTT cues and a timer of `durationSec`. When real footage exists, set `src` to a small file in `/public/media` and the same captions play over it. `durationSec` must be under 45.
 
 ### Validation (`catalogue.ts`)
 
-A hand-written validator (no new dependency) runs at module load, which happens at build time and in dev. It throws `Invalid catalogue: films[2].runtime must be an integer between 1 and 180` style errors. Rules: unique ids; required fields and types; `runtime` integer 1..180; `epoch` is `YYYY-MM-DD`; every rotation id exists in `films`; exactly one cursed tape and it is not in `films` or the rotation.
+A hand-written validator (no new dependency) runs at module load, which happens at build time and in dev. It throws `Invalid catalogue: films[2].runtime must be an integer between 1 and 180` style errors. Rules: unique ids; required fields and types; `runtime` integer 1..180; cursed `durationSec` integer 1..44; `epoch` is `YYYY-MM-DD`; every rotation id exists in `films`; exactly one cursed tape and it is not in `films` or the rotation.
 
 ### localStorage
 
@@ -102,7 +102,7 @@ One key per concern, all prefixed `ahv:`, each value `{ "v": 1, ... }`:
 | Key | Shape |
 |---|---|
 | `ahv:member` | `{ name, number, joinedAt: epochMs, lateHistory: LateRecord[] }` |
-| `ahv:rental` | `{ rentalId, filmId, rentedAt: epochMs, dueAt: epochMs, lateRecorded: boolean }` or absent |
+| `ahv:rental` | `{ rentalId, filmId, rentedAt: epochMs, dueAt: epochMs, lateRecorded: boolean, cursedWatched: boolean }` or absent |
 | `ahv:demo-offset` | `{ offsetMs }` or absent |
 
 `LateRecord = { rentalId, filmId, dueAt, detectedAt }`. "Tear up card" removes every key starting with `ahv:`. Corrupt or unknown-version values are discarded and treated as absent (the visitor lands at the counter rather than seeing a crash).
@@ -126,7 +126,9 @@ export function addLocalDays(dateKey: string, n: number): string;
 export function daysBetween(fromKey: string, toKey: string): number; // calendar days, DST-safe
 
 // Rentals
-export function dueTime(rentedAt: Ms): Ms;                // 12:00 local on day after rentedAt
+export const STORE_DAY_CUTOFF_HOUR = 6;
+export function storeDayKey(t: Ms): string;               // local date, minus 1 day if before 06:00
+export function dueTime(rentedAt: Ms): Ms;                // 12:00 local on day after storeDayKey(rentedAt)
 export function isLate(dueAt: Ms, now: Ms): boolean;      // now > dueAt
 export function timeUntilDue(dueAt: Ms, now: Ms): Ms;     // max(0, dueAt - now)
 
@@ -150,8 +152,9 @@ export function offsetPlusHours(offsetMs: Ms, hours: number): Ms;
 
 ### Rules
 
-- **Due time.** `dueTime(t)` = `atLocalTime(addLocalDays(localDateKey(t), 1), 12)`. A rental at 23:59:59.999 Thursday is due Friday 12:00 (about 12 hours). A rental at 00:00:00.000 Friday is due Saturday 12:00 (36 hours). This is the literal reading of "12:00 the next day"; see Open questions.
-- **Late.** `isLate = now > dueAt`. Once true for some `now`, it is true for every later `now`.
+- **Store day.** `storeDayKey(t)` is `localDateKey(t)` when the local hour is 6 or later, otherwise the previous calendar date. Common DST changes happen between 00:00 and 04:00, inside the pre-cut-off window, so local 06:00 always exists and is unambiguous in the zones we test.
+- **Due time.** `dueTime(t)` = `atLocalTime(addLocalDays(storeDayKey(t), 1), 12)`. A rental at 06:00 Thursday is due Friday 12:00 (30 hours). A rental at 23:59:59.999 Thursday and one at 05:59:59.999 Friday are both due Friday 12:00 (about 12 hours and 6 hours). A rental at 06:00 Friday is due Saturday 12:00. So `dueTime(t) − t` lies in (6 h, 30 h], adjusted by any DST shift in between.
+- **Late.** `isLate = now > dueAt`, so 12:00:00.000 exactly is on time. Once true for some `now`, it is true for every later `now`.
 - **Airing windows.** For night D with runtime r: premiere `[D 20:00, D 20:00 + r)`, repeat `[D 23:00, D 23:00 + r)`. With r ≤ 180 the two never overlap and the repeat always ends before D+1 20:00.
 - **Channel status at `now`.** Check night `localDateKey(now)` and the night before (the previous night's repeat can still be running after midnight). If `now` is inside any of those windows, it is on air with `offsetMs = now - start`. Otherwise the next airing is the first start strictly after `now` among: today's premiere, today's repeat, tomorrow's premiere. `countdownMs = next.start - now`.
 - **Nightly title.** `titleForNight(D) = rotation[mod(daysBetween(epoch, D), rotation.length)]`, using a non-negative modulo so dates before the epoch work.
@@ -170,11 +173,12 @@ A pure reducer over `{ member, rental, offsetMs }`:
 | `join(name, now, number)` | no member | create member, `joinedAt = now` |
 | `rent(filmId, now, rentalId)` | member, no rental | rental with `dueAt = dueTime(now)`, `lateRecorded = false` |
 | `checkLate(now)` | rental, `isLate(dueAt, now)`, `!lateRecorded` | append LateRecord, set `lateRecorded = true` |
-| `return()` | rental | clear rental (late history stays) |
+| `finishCursed()` | rental, `lateRecorded` | set `cursedWatched = true` |
+| `return(now)` | rental, and either not cursed at `now` or `cursedWatched` | clear rental (late history stays) |
 | `setOffset(ms)` | any | set offset |
 | `tearUp()` | any | clear everything |
 
-`checkLate` is idempotent because of `lateRecorded`. Whether a rental shows the cursed tape is derived (`isLate(dueAt, now)`), not stored, so it also covers going late while the browser was closed. Random values (member number, rental id) are generated by the caller with `crypto.getRandomValues` and passed in, keeping the reducer deterministic.
+`checkLate` is idempotent because of `lateRecorded`. A rental is cursed when `lateRecorded || isLate(dueAt, now)`. The `isLate` part catches a tape that went late while the browser was closed (before `checkLate` has run). The `lateRecorded` part keeps it cursed if the demo clock is later reset to before the due time, so judges can't undo a late fee by moving the clock back. `return` checks the same condition at `now` and is rejected while a cursed tape is unwatched, which also covers a tape that turned late between the last tick and the click. Random values (member number, rental id) are generated by the caller with `crypto.getRandomValues` and passed in, keeping the reducer deterministic.
 
 ## UI
 
@@ -188,7 +192,10 @@ CSS-drawn laminated card: rounded corners, a faint plastic sheen, light scuffs (
 Shelf rows of tape boxes (CSS 3D-ish spines, faded red/blue covers with the thumbnail, worn price sticker). Header sign in the condensed display face. Selecting a box opens its detail with "Rent" (or the reason renting is blocked). A rented box shows an empty slot with a handwritten-style due sticker: "DUE FRI 12:00, ALEX". A late rental shows the slot with the cursed tape's label.
 
 ### VHS player (`/tape`)
-A CRT frame with slight curvature, scanlines and colour bleed overlaid on a `<video>`. Monospace OSD shows PLAY ▶, PAUSE, REW ◀◀, FF ▶▶, STOP ■ and a timestamp, fading after 3 s. Controls are buttons with keyboard shortcuts (Space play/pause, ←/→ REW/FF 10 s, S stop). A "Return tape" button and a reminder: "Alex, this one's due back Friday at 12:00." When late, the component swaps to `CursedTape`.
+A CRT frame with slight curvature, scanlines and colour bleed overlaid on a `<video>`. Monospace OSD shows PLAY ▶, PAUSE, REW ◀◀, FF ▶▶, STOP ■ and a timestamp, fading after 3 s. Controls are buttons with keyboard shortcuts (Space play/pause, ←/→ REW/FF 10 s, S stop). A "Return tape" button and a reminder: "Alex, this one's due back Friday at 12:00." When the rental is cursed, the component swaps to `CursedTape`.
+
+### Cursed tape
+Under 45 seconds (`durationSec`, 40 in the starter catalogue). It starts paused with a focused PLAY button so it never auto-plays at the member. Controls are PLAY/PAUSE only (button and Space); there is no seek, REW, FF or skip. Captions from the VTT render on screen in a solid-backed caption bar and are always on. Progress is a timer that only advances while playing and while the tab is visible, so leaving the tab does not count as watching. When it reaches `durationSec`, the app dispatches `finishCursed()` and the "Return tape" button becomes enabled. Until then the button is disabled with the text "Alex, you have to watch it first." A reload restarts the tape from the beginning unless `cursedWatched` is already saved.
 
 MP4 resolution (`archive.ts`): if `mp4File` is set, use `https://archive.org/download/{archiveId}/{mp4File}`. If not, fetch `https://archive.org/metadata/{archiveId}` in the browser and pick the first `.mp4` (preferring the smallest "h.264" derivative). If that fails or the video errors, show `<iframe src="https://archive.org/embed/{archiveId}">` inside the same CRT frame, without custom controls.
 
@@ -224,18 +231,18 @@ Opened with Shift+Alt+D or `?demo=1`. A small fixed panel in plain monospace: cu
 
 ## Testing strategy
 
-Vitest + fast-check, `src/lib/time.test.ts` (plus a small `state.test.ts` for reducer idempotence). `npm test` runs `vitest --run`. `npm run test:tz` runs the suite once per zone: `UTC`, `America/New_York`, `Europe/London`, `Asia/Kolkata`, `Australia/Lord_Howe` (30-minute DST), `Pacific/Chatham` (UTC+12:45/+13:45).
+Vitest + fast-check, `src/lib/time.test.ts` (plus `state.test.ts` for late-record idempotence and the cursed return gate). `npm test` runs `vitest --run`. `npm run test:tz` runs the suite once per zone: `UTC`, `America/New_York`, `Europe/London`, `Asia/Kolkata`, `Australia/Lord_Howe` (30-minute DST), `Pacific/Chatham` (UTC+12:45/+13:45).
 
 ### Generators
 - `instant`: `fc.date` between 1990-01-01 and 2100-12-31, as ms.
-- `edgeInstant`: a random local date (biased to month ends, Dec 31, Feb 28/29, and the zone's DST change dates found by scanning for offset changes) combined with a local time from {00:00:00.000, 23:59:59.999, 11:59:59.999, 12:00:00.000, 12:00:00.001, 19:59:59.999, 20:00:00.000, 22:59:59.999, 23:00:00.000, start + runtime − 1 ms, start + runtime}, plus a small random ms jitter.
+- `edgeInstant`: a random local date (biased to month ends, Dec 31, Feb 28/29, and the zone's DST change dates found by scanning for offset changes) combined with a local time from {00:00:00.000, 23:59:59.999, 05:59:59.999, 06:00:00.000, 11:59:59.999, 12:00:00.000, 12:00:00.001, 19:59:59.999, 20:00:00.000, 22:59:59.999, 23:00:00.000, start + runtime − 1 ms, start + runtime}, plus a small random ms jitter.
 - `runtime`: integer 1..180. `rotation`: non-empty array of ids. `epoch`: date key.
 
 ### Properties
-1. **Due anchor.** For any rental instant t, `dueTime(t)` has local hours/minutes/seconds/ms 12:00:00.000 and `localDateKey(dueTime(t)) = addLocalDays(localDateKey(t), 1)`.
-2. **Due bounds.** `dueTime(t) > t`, and `dueTime(t) − t` lies in (12 h, 36 h], widened by the zone's DST shift on that interval.
-3. **Midnight split.** For any day D, rentals at D 23:59:59.999 and D+1 00:00:00.000 have due times exactly one local calendar day apart.
-4. **Same-day constancy.** Any two rentals on the same local date have the same due time.
+1. **Due anchor.** For any rental instant t, `dueTime(t)` has local hours/minutes/seconds/ms 12:00:00.000 and `localDateKey(dueTime(t)) = addLocalDays(storeDayKey(t), 1)`.
+2. **Due bounds.** `dueTime(t) > t`, and `dueTime(t) − t` lies in (6 h, 30 h], widened by the zone's DST shift on that interval.
+3. **Midnight continuity.** For any day D, rentals at D 23:59:59.999 and D+1 00:00:00.000 have the same due time (both are store day D).
+4. **Same-store-day constancy.** Any two rentals with the same `storeDayKey` have the same due time.
 5. **Late boundary.** `isLate(due, due) = false`, `isLate(due, due + 1) = true`, `isLate(due, due − 1) = false`.
 6. **Late monotonic.** If `isLate(due, a)` and `b ≥ a` then `isLate(due, b)`.
 7. **Window exclusivity.** For any now, schedule and runtimes, `channelStatus` is on air iff now lies in exactly one airing window from the current or previous night. It is never in two.
@@ -246,14 +253,16 @@ Vitest + fast-check, `src/lib/time.test.ts` (plus a small `state.test.ts` for re
 12. **Window edges.** At `start − 1 ms` off air with countdown 1; at `start` on air with offset 0; at `start + r·60000 − 1` on air; at `start + r·60000` off air.
 13. **Rotation.** `titleForNight(addLocalDays(D, len)) = titleForNight(D)`; the result is always a member of rotation; dates before the epoch work.
 14. **Demo jumps.** `storeNow(real, offsetToNextAiring(real, o, slot, …))` is on air in that slot with offset under 5 s; `isLate(due, storeNow(real, offsetPastDue(real, due)))` is true.
-15. **Late recorded once** (`state.test.ts`). Applying `checkLate` any number of times at any late instants yields exactly one LateRecord for a rental.
+15. **Store-day cut-off.** For any local date D and local time τ: τ in [00:00, 06:00) on D+1 gives `dueTime = D+1 12:00`; τ in [06:00, 24:00) on D gives `dueTime = D+1 12:00`. At the cut-off edge, rentals at D 05:59:59.999 and D 06:00:00.000 have due times exactly one local calendar day apart, and rentals at D 23:59:59.999 and D+1 00:00:00.000 have the same due time.
+16. **Late recorded once** (`state.test.ts`). Applying `checkLate` any number of times at any late instants yields exactly one LateRecord for a rental.
+17. **Cursed return gate** (`state.test.ts`). For any action sequence, `return` succeeds on a cursed rental only after `finishCursed`; a rental stays cursed after `setOffset` moves the clock back before the due time.
 
 ## Scaffold approach
 
 `create-next-app` refuses folders that contain files outside its small allow-list (such as `.kiro`), and its template ships its own `README.md` and `.gitignore`. So the scaffold is generated in a temp directory (`npx create-next-app@latest /tmp/ahv --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --no-git`) and only its config and `src/` files are copied in. `README.md`, `.gitignore` and `LICENSE` from the temp project are discarded. The existing `.gitignore` already covers `node_modules`, `.next` and `out`. After the copy, `git status` and `git diff --stat -- LICENSE README.md .gitignore .kiro/steering` must show no changes to protected files.
 
-## Open questions
+## Decisions (resolved open questions)
 
-1. **Rentals after midnight.** The literal rule makes a 00:30 rental due 35.5 hours later. If the store "day" should end at a cut-off (for example 06:00, so a 00:30 rental is due 11.5 hours later), only `dueTime` and properties 1 to 4 change.
-2. **Returning the cursed tape.** This design lets the member return it at any time. An alternative is to require watching the cursed tape to the end before it can be returned.
-3. **Late at exactly 12:00.** This design treats 12:00:00.000 as on time and anything after as late.
+1. **Store-day cut-off at 06:00.** A rental between 00:00 and 05:59 belongs to tonight and is due at 12:00 the same calendar day.
+2. **Cursed tape must be watched to the end** before it can be returned. It is under 45 seconds, keyboard operable, captioned, and has no seek.
+3. **Returning at exactly 12:00:00.000 is on time**; any later instant is late.
