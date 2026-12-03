@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "films": [
+    {
+      "id": "night-of-the-living-dead",
+      "title": "Night of the Living Dead",
+      "year": 1968,
+      "archiveId": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
+      "mp4File": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234_512kb.mp4",
+      "poster": "https://archive.org/services/img/Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
+      "runtime": 96,
+      "licence": "Public Domain",
+      "sourceUrl": "https://archive.org/details/Walkingshadows-NightOfTheLivingDeadSmallerFileSize234"
+    },
+    {
+      "id": "carnival-of-souls",
+      "title": "Carnival of Souls",
+      "year": 1962,
+      "archiveId": "CarnivalOfSouls1962",
+      "mp4File": "Carnival_of_Souls.mp4",
+      "poster": "https://archive.org/services/img/CarnivalOfSouls1962",
+      "runtime": 83,
+      "licence": "CC BY 3.0 (as listed on Archive.org)",
+      "sourceUrl": "https://archive.org/details/CarnivalOfSouls1962"
+    },
+    {
+      "id": "house-on-haunted-hill",
+      "title": "House on Haunted Hill",
+      "year": 1959,
+      "archiveId": "HouseOnHauntedHill1959",
+      "mp4File": "House-On-Haunted-Hill_512kb.mp4",
+      "poster": "https://archive.org/services/img/HouseOnHauntedHill1959",
+      "runtime": 75,
+      "licence": "CC BY 3.0 (as listed on Archive.org)",
+      "sourceUrl": "https://archive.org/details/HouseOnHauntedHill1959"
+    },
+    {
+      "id": "white-zombie",
+      "title": "White Zombie",
+      "year": 1932,
+      "archiveId": "white_zombie",
+      "mp4File": "white_zombie_512kb.mp4",
+      "poster": "https://archive.org/services/img/white_zombie",
+      "runtime": 66,
+      "licence": "Public Domain",
+      "sourceUrl": "https://archive.org/details/white_zombie"
+    },
+    {
+      "id": "the-last-man-on-earth",
+      "title": "The Last Man on Earth",
+      "year": 1964,
+      "archiveId": "TheLastManOnEarth1964_201808",
+      "mp4File": "The Last Man on Earth (1964).mp4",
+      "poster": "https://archive.org/services/img/TheLastManOnEarth1964_201808",
+      "runtime": 87,
+      "licence": "Public Domain Mark 1.0",
+      "sourceUrl": "https://archive.org/details/TheLastManOnEarth1964_201808"
+    }
+  ],
+  "cursedTape": {
+    "id": "cursed-tape",
+    "title": "PLEASE BE KIND",
+    "cursed": true,
+    "src": null,
+    "captions": "/media/cursed-tape.vtt",
+    "durationSec": 40
+  },
+  "channel13": {
+    "epoch": "2026-01-01",
+    "rotation": [
+      "night-of-the-living-dead",
+      "carnival-of-souls",
+      "house-on-haunted-hill",
+      "white-zombie",
+      "the-last-man-on-earth"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+# Requirements: After Hours Video
+
+## Introduction
+
+After Hours Video is a late-night VHS rental store and TV channel in the browser. A visitor becomes a member at the counter, rents one public-domain horror tape at a time, must return it by 12:00 the next day, and can catch Channel 13 when it airs at 20:00 or 23:00. A tape that is not returned on time turns into the cursed tape, and the store remembers.
+
+This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, design.md). Where this document and steering disagree, steering wins and this document should be corrected.
+
+## Glossary
+
+- **Member**: the visitor who has a member card in this browser.
+- **Local time**: the time zone of the visitor's browser.
+- **Store clock**: the single source of "now" for the app. It equals real time plus an optional demo offset.
+- **Store day**: the store's business day. Store day D runs from 06:00:00.000 local time on calendar date D to 05:59:59.999 on D+1. An instant between 00:00 and 05:59:59.999 belongs to the previous calendar date's store day ("tonight").
+- **Due time**: 12:00:00.000 local time on the calendar day after the store day of the rental. A rental from 06:00 to 23:59 on D is due D+1 12:00; a rental from 00:00 to 05:59 on D+1 is also due D+1 12:00.
+- **Late**: the store clock is strictly after the due time and the tape has not been returned. Exactly 12:00:00.000 is on time.
+- **Cursed rental**: a rental that has been detected as late. It stays cursed until returned, even if the store clock later moves back (for example, the demo clock is reset).
+- **Night**: a local calendar date. Night D's broadcasts are the premiere at 20:00 on D and the repeat at 23:00 on D (which may run past midnight into D+1).
+- **Airing window**: the interval `[start, start + runtime)` of a premiere or repeat.
+- **Cursed tape**: the special catalogue entry that replaces a late rental.
+
+## Requirements
+
+### Requirement 1: Membership card
+
+**User story:** As a first-time visitor, I want to give my name at the counter and get a member card, so that the store knows who I am.
+
+#### Acceptance criteria
+
+1. WHEN the app loads AND no member card exists in localStorage, THE app SHALL show the counter and ask for the visitor's name before showing the store, the player or Channel 13.
+2. WHEN the visitor submits a name, THE app SHALL trim it and accept it only if it is 1 to 24 characters long; otherwise THE app SHALL show a readable inline error and keep focus in the name field.
+3. WHEN a valid name is submitted, THE app SHALL create a member card with the name, a member number, and the join date (store clock, local date), save it to localStorage, and show the card.
+4. THE member number SHALL be generated once, have the format `NNNN-NNNN` (digits), and never change for that card.
+5. THE member card SHALL look like a laminated plastic store card with the name typed on it, per design.md.
+6. WHILE a member card exists, THE app SHALL use the member's name in greetings, due-time reminders and late notices.
+7. WHEN the app is reopened in the same browser, THE app SHALL restore the member card, rental and late history from localStorage.
+8. WHEN the member chooses "Tear up card" AND confirms, THE app SHALL delete every After Hours Video key from localStorage (member, rental, late history, demo offset) and return to the counter.
+9. THE "Tear up card" action SHALL require an explicit confirmation step so it cannot be triggered by a single accidental key press or click.
+
+### Requirement 2: Store front
+
+**User story:** As a member, I want to browse a dim video store shelf, so that I can pick a tape.
+
+#### Acceptance criteria
+
+1. THE store front SHALL show every rentable title from `/data/catalogue.json` as a VHS tape box on a shelf, showing title, year and runtime.
+2. THE cursed tape SHALL NOT appear on the shelf.
+3. WHILE the member has a tape out, THE shelf SHALL show that title's slot as empty or marked "rented" and SHALL show the due time on a sticker-style label in local time.
+4. THE store front SHALL follow design.md: near-black background, fluorescent green-white light, faded VHS-box reds and blues, condensed display type for signage, no emoji, no glassmorphism, no purple gradients.
+5. THE shelf SHALL be fully usable by keyboard, with a visible focus state on each tape box.
+6. IF `/data/catalogue.json` fails validation, THEN THE build or dev server SHALL fail with a message that names the invalid entry and field.
+
+### Requirement 3: Rentals
+
+**User story:** As a member, I want to rent one tape and watch it until it is due, so that I have one film for the night.
+
+#### Acceptance criteria
+
+1. WHEN a member rents a tape AND has no tape out, THE app SHALL record the title, the rental time and the due time from the store clock and save them to localStorage.
+2. WHILE the member has a tape out (on time or cursed), THE app SHALL prevent renting another tape and SHALL tell the member, by name, which tape to return first.
+3. THE due time SHALL be 12:00:00.000 local time on the calendar day after the rental's store day (06:00 cut-off). A rental between 00:00:00.000 and 05:59:59.999 SHALL be due at 12:00 the same calendar day; a rental from 06:00:00.000 onwards SHALL be due at 12:00 the next calendar day. This holds across midnight, month and year ends, and daylight-saving changes.
+4. WHILE the rental is not late, THE app SHALL play the rented title in a VHS-styled player with keyboard-operable PLAY, PAUSE, REW, FF and STOP controls and a monospace on-screen display.
+5. WHILE the rental is not late, THE member SHALL be able to watch the tape any number of times.
+6. WHEN the member returns a tape that is not cursed, THE app SHALL clear the rental and allow a new rental. Returning at exactly the due time counts as on time.
+7. THE player SHALL show a due-time reminder that uses the member's name and the due time in local time.
+8. THE player SHALL stream from the Archive.org MP4 file in a `<video>` element; IF no MP4 can be resolved, THEN THE player SHALL fall back to the Archive.org embed for that identifier.
+9. Films SHALL NOT be stored in the repository.
+
+### Requirement 4: Channel 13
+
+**User story:** As a member, I want one film to air each night at a fixed time, so that I have something to look forward to and a repeat if I miss it.
+
+#### Acceptance criteria
+
+1. THE Channel 13 schedule SHALL live in `/data/catalogue.json` as an ordered rotation of rentable title IDs.
+2. THE title for night D SHALL be `rotation[n mod rotation.length]`, where n is the number of local calendar days from a fixed epoch date in the JSON to D.
+3. THE premiere of night D SHALL start at 20:00:00.000 local time on D, and the repeat SHALL start at 23:00:00.000 local time on D. Each airing lasts the title's runtime.
+4. WHILE the store clock is inside an airing window, THE channel SHALL play that night's title positioned at `now - start`, like live TV, with no seek, rewind or fast-forward controls.
+5. WHILE the store clock is inside the repeat window after midnight, THE channel SHALL keep airing the previous night's title.
+6. WHILE the store clock is outside every airing window, THE channel SHALL show static and a countdown (hours, minutes, seconds) to the next airing start, naming the title and whether it is the premiere or repeat.
+7. WHEN a countdown reaches zero, THE channel SHALL switch to the broadcast without a page reload.
+8. THE on-screen display SHALL show "CH 13", "LIVE" during airings, and the local time.
+9. IF a title's runtime is longer than 180 minutes, THEN catalogue validation SHALL reject it, so premiere and repeat cannot overlap.
+
+### Requirement 5: Late fee
+
+**User story:** As the store, I want late tapes to be replaced by the cursed tape and remembered, so that the rules have consequences.
+
+#### Acceptance criteria
+
+1. THE rental SHALL be late when the store clock is strictly after the due time and the tape has not been returned. Returning at exactly 12:00:00.000 is on time.
+2. WHEN the app loads, or the store clock passes the due time while the app is open, AND the rental is late, THE app SHALL mark the rental cursed and replace the rented title with the cursed tape in the player and on the shelf label. A cursed rental SHALL stay cursed until it is returned, even if the store clock moves back before the due time.
+3. WHEN a rental first becomes late, THE app SHALL append a late record (title, due time, time the lateness was detected) to the member's late history and save it. This SHALL happen exactly once per rental, however many times the app reloads or re-checks.
+4. THE late check SHALL be derived from the stored due time and the store clock, so a tape that went late while the browser was closed is detected on the next visit.
+5. WHILE the member has a late history, THE store SHALL acknowledge it by name in greetings and on the member card (for example, a stamped "LATE" mark and a count).
+6. THE cursed tape SHALL be under 45 seconds long, SHALL show captions for any voiceover, and SHALL be playable and pausable by keyboard. It SHALL NOT offer seek, rewind or fast-forward.
+7. WHILE the cursed tape has not been watched to the end, THE app SHALL block returning it and SHALL tell the member, by name, that it must be watched first.
+8. WHEN the cursed tape plays to its end, THE app SHALL record that it was watched and save it, so a reload does not require watching it again.
+9. WHEN the member returns a cursed tape that has been watched to the end, THE app SHALL clear the rental and allow a new rental, and SHALL keep the late history.
+10. THE late fee SHALL be unsettling through the store's rules and words, not through jump scares or gore.
+
+### Requirement 6: Demo controls
+
+**User story:** As a judge, I want a hidden panel to fake the current time, so that I can see airtime and the late fee without waiting.
+
+#### Acceptance criteria
+
+1. THE demo panel SHALL be hidden by default and open with a keyboard shortcut (Shift+Alt+D) or by visiting any page with `?demo=1`.
+2. THE demo panel SHALL offer: jump to the next premiere, jump to the next repeat, jump past the due time (only when a tape is out), advance one hour, and reset to real time.
+3. THE demo panel SHALL change only the store clock offset; it SHALL NOT edit the rental, member or late history directly.
+4. WHEN a jump is applied, every time-dependent view (shelf label, player, Channel 13, late check) SHALL update within one second without a reload.
+5. THE demo offset SHALL persist in localStorage so a reload keeps the faked time, and SHALL be cleared by "reset to real time" and by "Tear up card".
+6. WHILE a demo offset is active, THE app SHALL show a small, readable "DEMO CLOCK" indicator with the faked local time.
+
+### Requirement 7: Starter catalogue
+
+**User story:** As a store owner, I want a JSON catalogue, so that anyone can run their own store.
+
+#### Acceptance criteria
+
+1. THE repository SHALL contain `/data/catalogue.json` with exactly these 5 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932) and The Last Man on Earth (1964).
+2. EACH film entry SHALL have: id, title, year, Archive.org identifier, MP4 file name, poster, runtime in minutes, licence (as listed on Archive.org), and sourceUrl (the item's `https://archive.org/details/{archiveId}` page). Catalogue validation SHALL reject a missing licence or a sourceUrl that does not match the identifier.
+3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source, a duration in seconds (1 to 44), and a captions file in `/public/media`. Catalogue validation SHALL reject a cursed tape of 45 seconds or longer.
+4. THE catalogue SHALL contain the Channel 13 rotation and its epoch date.
+5. THE cursed tape media in `/public/media` SHALL stay small (under 2 MB in total).
+
+### Requirement 8: Project scaffold
+
+**User story:** As the maintainer, I want Next.js added to the existing repo, so that I keep my licence, readme and steering.
+
+#### Acceptance criteria
+
+1. THE project SHALL use Next.js (App Router), TypeScript and Tailwind CSS, deployable on Vercel from main.
+2. THE scaffold SHALL NOT delete or modify `LICENSE`, `README.md`, `.gitignore` or anything under `.kiro/` (other than adding this spec).
+3. `.kiro` SHALL NOT be added to `.gitignore`.
+4. THE app SHALL have no backend, accounts or passwords; all state lives in localStorage.
+
+### Requirement 9: Time logic and testing
+
+**User story:** As the maintainer, I want all time rules in one tested module, so that the store's rules are trustworthy.
+
+#### Acceptance criteria
+
+1. ALL time logic (store clock, store day, due time, late status, nightly title, airing windows, next airing, countdown, demo jumps) SHALL live in one module, `src/lib/time.ts`, as pure functions that take "now" as an argument.
+2. THE module SHALL be tested with property-based tests using fast-check and Vitest.
+3. THE tests SHALL cover due times (including the 06:00 store-day cut-off), airing and repeat windows, and late status, including instants at and around midnight, 06:00, 12:00, 20:00, 23:00, the end of each airing, month and year ends, leap days, and daylight-saving transitions.
+4. THE test suite SHALL pass when run under several time zones (at least UTC, America/New_York, Europe/London, Asia/Kolkata, Australia/Lord_Howe and Pacific/Chatham).
+
+### Requirement 10: Accessibility and motion
+
+**User story:** As any visitor, I want the store to be readable and usable, so that the effects never get in the way.
+
+#### Acceptance criteria
+
+1. EVERY action SHALL be operable by keyboard with a visible focus state.
+2. Text SHALL keep at least WCAG AA contrast against its background with scanline, noise and flicker effects on.
+3. WHEN the user prefers reduced motion, THE app SHALL disable flicker, tracking-noise animation and screen jitter, and replace animated static with a still frame.
+4. Countdown and late notices SHALL be announced to screen readers through a polite live region, updating no more than once a minute for the countdown.
+
+### Requirement 11: Credits
+
+**User story:** As a viewer and as the maintainer, I want every film credited with its source and licence, so that the store respects the terms the films are shared under.
+
+#### Acceptance criteria
+
+1. THE app SHALL have a Credits screen at `/credits`, reachable from the store's navigation by keyboard, and viewable without a member card.
+2. THE Credits screen SHALL list every film in the catalogue with its title, year, a link to its Archive.org item page, and its licence, read from `/data/catalogue.json`.
+3. THE Credits screen SHALL state that the films stream from Archive.org and that the cursed tape is original work made for this project.
+4. `README.md` SHALL contain a Credits section with the same films, links and licences.
