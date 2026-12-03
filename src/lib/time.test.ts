@@ -16,6 +16,7 @@ import {
   offsetPastDue,
   offsetPlusHours,
   offsetToNextAiring,
+  partOfDay,
   storeDayKey,
   storeNow,
   titleForNight,
@@ -475,6 +476,19 @@ describe(`time logic (TZ=${TZ})`, () => {
           expect(daysBetween(d, moved)).toBe(n);
           expect(addLocalDays(moved, -n)).toBe(d);
           expect(localDateKey(atLocalTime(moved, 12))).toBe(moved);
+        }),
+        RUNS,
+      );
+    });
+
+    it("names the part of the day from the local hour", () => {
+      fc.assert(
+        fc.property(instant, (t) => {
+          const h = new Date(t).getHours();
+          const expected = h < 6 ? "small-hours" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+          expect(partOfDay(t)).toBe(expected);
+          // The small hours are exactly the part of the store day after midnight.
+          expect(partOfDay(t) === "small-hours").toBe(storeDayKey(t) !== localDateKey(t));
         }),
         RUNS,
       );

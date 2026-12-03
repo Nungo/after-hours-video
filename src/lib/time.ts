@@ -71,6 +71,17 @@ export function daysBetween(fromKey: string, toKey: string): number {
   return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / (24 * HOUR));
 }
 
+export type PartOfDay = "small-hours" | "morning" | "afternoon" | "evening";
+
+/** For greetings: 00–05 small hours, 06–11 morning, 12–17 afternoon, 18–23 evening (local). */
+export function partOfDay(t: Ms): PartOfDay {
+  const h = new Date(t).getHours();
+  if (h < STORE_DAY_CUTOFF_HOUR) return "small-hours";
+  if (h < DUE_HOUR) return "morning";
+  if (h < 18) return "afternoon";
+  return "evening";
+}
+
 // ---------------------------------------------------------------------------
 // Rentals
 

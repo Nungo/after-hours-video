@@ -1,18 +1,222 @@
 @import "tailwindcss";
 
-/* Palette and effects are defined in task 8. */
-:root {
-  --background: #0a0b0a;
-  --foreground: #e6f5e8;
+/*
+ * After Hours Video visual system. See .kiro/steering/design.md.
+ * Contrast (WCAG): tube on void 17.4, tube-dim on void 9.8, muted on void 5.9,
+ * tube on vhs-red 5.9, tube on vhs-blue 7.5, ink on card 13.9, stamp on card 5.3.
+ */
+@theme {
+  --color-void: #0a0b0a;
+  --color-panel: #151816;
+  --color-panel-edge: #2a302c;
+  --color-tube: #e6f5e8;
+  --color-tube-dim: #9fbfa6;
+  --color-muted: #84a08b;
+  --color-vhs-red: #a8322d;
+  --color-vhs-red-deep: #6e1f1c;
+  --color-vhs-blue: #2f4e7a;
+  --color-vhs-blue-deep: #1b2f4d;
+  --color-crt-amber: #ffb347;
+  --color-sticker: #efe2b4;
+  --color-ink: #1d1a16;
+  --color-card: #ece6d6;
+  --color-stamp: #b3261e;
+  --color-warn: #ec7a73;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sign: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-osd: var(--font-vt323), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+  --font-typed: "Courier New", Courier, ui-monospace, monospace;
+}
+
+/* ------------------------------------------------------------------ base */
+
+html {
+  color-scheme: dark;
+  background: var(--color-void);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-monospace, monospace;
+  color: var(--color-tube);
+  font-family: var(--font-osd);
+  font-size: 1.3rem;
+  line-height: 1.35;
+  /* Light falling from the fluorescent tubes at the top of the store. */
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(205 240 215 / 0.09), transparent 70%),
+    var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tube);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-tube);
+  color: var(--color-void);
+}
+
+/* ---------------------------------------------------------- effects layer */
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.fx-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.12) 2px 3px);
+}
+
+.fx-noise {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fx-grain 0.9s steps(5) infinite;
+}
+
+.fx-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+
+@keyframes fx-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* A fluorescent tube. It flickers once every 23 seconds, briefly, so it lands. */
+.tube-light {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #fbfffb, #cfe9d6);
+  box-shadow:
+    0 0 10px 2px rgb(220 245 228 / 0.55),
+    0 0 50px 12px rgb(200 240 212 / 0.16);
+  animation: fx-flicker 23s infinite;
+}
+
+@keyframes fx-flicker {
+  0%, 95.9%, 96.4%, 97.3%, 100% { opacity: 1; }
+  96% { opacity: 0.45; }
+  97% { opacity: 0.7; }
+}
+
+/* Slight colour bleed for on-screen-display text. */
+.osd-bleed {
+  text-shadow:
+    1px 0 rgb(255 60 60 / 0.35),
+    -1px 0 rgb(60 190 255 / 0.35);
+}
+
+.sign-glow {
+  text-shadow:
+    0 0 1px rgb(255 255 255 / 0.6),
+    0 0 14px rgb(200 240 212 / 0.35);
+}
+
+/* ------------------------------------------------------------ store parts */
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-edge);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+/* A sticker label with a handwritten note. */
+.sticker {
+  background: var(--color-sticker);
+  color: var(--color-ink);
+  font-family: var(--font-hand);
+  line-height: 1.05;
+  box-shadow: 1px 2px 0 rgb(0 0 0 / 0.35);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--color-tube-dim);
+  background: transparent;
+  color: var(--color-tube);
+  font-family: var(--font-osd);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.btn:hover:not([aria-disabled="true"]) {
+  background: var(--color-tube);
+  color: var(--color-void);
+}
+
+.btn-primary {
+  background: var(--color-tube);
+  color: var(--color-void);
+  border-color: var(--color-tube);
+}
+
+.btn-primary:hover:not([aria-disabled="true"]) {
+  background: var(--color-tube-dim);
+}
+
+.btn[aria-disabled="true"] {
+  border-style: dashed;
+  color: var(--color-muted);
+  border-color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  border-color: var(--color-warn);
+  color: var(--color-warn);
+}
+
+.btn-danger:hover {
+  background: var(--color-stamp);
+  border-color: var(--color-stamp);
+  color: var(--color-tube);
+}
+
+/* --------------------------------------------------------- motion */
+
+.card-issue {
+  animation: card-issue 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes card-issue {
+  from { transform: translateY(2.5rem) rotate(-2deg); opacity: 0; }
+  to { transform: translateY(0) rotate(-1deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fx-noise,
+  .tube-light {
+    animation: none !important;
+  }
 }

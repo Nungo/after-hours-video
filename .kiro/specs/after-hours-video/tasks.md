@@ -46,7 +46,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Mount gate that renders a neutral frame until client state is loaded.
   - _Requirements: 1.7, 5.2, 5.4, 6.4_
 
-- [ ] 8. Visual system and effects layer
+- [x] 8. Visual system and effects layer
   - Palette tokens and fonts (Anton, VT323) in `layout.tsx` and `globals.css`.
   - Scanline, noise and rare-flicker overlay; `Static` canvas component with a still frame under `prefers-reduced-motion`.
   - _Requirements: 2.4, 10.2, 10.3_

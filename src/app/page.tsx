@@ -1,8 +1,8 @@
-// Placeholder until the store front (task 10) replaces it.
+// Placeholder until the counter and store front (tasks 9 and 10) replace it.
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center p-8">
-      <h1 className="text-2xl tracking-widest uppercase">After Hours Video</h1>
-    </main>
+    <div className="flex flex-1 items-center justify-center p-8">
+      <h1 className="font-sign text-3xl tracking-widest uppercase">The shelves are being stocked</h1>
+    </div>
   );
 }

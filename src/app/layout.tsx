@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { StoreGate, StoreProvider } from "@/components/StoreProvider";
+import { Effects } from "@/components/Effects";
+import { SiteHeader } from "@/components/SiteHeader";
+import { StoreProvider } from "@/components/StoreProvider";
+import { anton, caveat, vt323 } from "./fonts";
 import "./globals.css";
 
-// Fonts, the demo panel and the effects layer arrive in tasks 8 and 13.
+// The demo panel arrives in task 13.
 
 export const metadata: Metadata = {
   title: "After Hours Video",
@@ -11,11 +14,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${anton.variable} ${vt323.variable} ${caveat.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="sr-only z-70 bg-tube px-3 py-1 text-void focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Skip to content
+        </a>
         <StoreProvider>
-          <StoreGate>{children}</StoreGate>
+          <SiteHeader />
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+            {children}
+          </main>
         </StoreProvider>
+        <Effects />
       </body>
     </html>
   );
