@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SoundToggle } from "./SoundProvider";
 
-// Player (task 11) and Channel 13 (task 12) join this list when they exist.
 const LINKS = [
   { href: "/", label: "Shelves" },
+  { href: "/tape", label: "Player" },
+  { href: "/channel-13", label: "Channel 13" },
   { href: "/credits", label: "Credits" },
 ];
 
@@ -23,8 +25,9 @@ export function SiteHeader() {
             Open late &middot; Rentals &middot; Channel 13
           </span>
         </Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <nav aria-label="Store">
-          <ul className="flex gap-5 text-lg tracking-[0.2em] uppercase">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-lg tracking-[0.2em] uppercase">
             {LINKS.map(({ href, label }) => {
               const current = pathname === href;
               return (
@@ -45,6 +48,8 @@ export function SiteHeader() {
             })}
           </ul>
         </nav>
+        <SoundToggle />
+        </div>
       </div>
     </header>
   );

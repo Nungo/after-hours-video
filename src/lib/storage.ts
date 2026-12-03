@@ -11,6 +11,7 @@ export const KEYS = {
   member: `${PREFIX}member`,
   rental: `${PREFIX}rental`,
   offset: `${PREFIX}demo-offset`,
+  sound: `${PREFIX}sound`,
 } as const;
 
 const VERSION = 1;
@@ -139,4 +140,15 @@ export function clearAll(store: KeyValueStore): void {
     if (key?.startsWith(PREFIX)) ours.push(key);
   }
   ours.forEach((key) => store.removeItem(key));
+}
+
+// ---------------------------------------------------------------------------
+// Sound preference. Off by default, so the key only exists while sound is on.
+
+export function loadSoundOn(store: KeyValueStore): boolean {
+  return read(store, KEYS.sound, (v) => (v.on === true ? true : null)) ?? false;
+}
+
+export function saveSoundOn(store: KeyValueStore, on: boolean): void {
+  write(store, KEYS.sound, on ? { on: true } : null);
 }

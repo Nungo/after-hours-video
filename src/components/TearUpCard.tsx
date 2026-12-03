@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef } from "react";
+import { useSound } from "./SoundProvider";
 import { useStore } from "./StoreProvider";
 
 /**
@@ -9,6 +10,7 @@ import { useStore } from "./StoreProvider";
  */
 export function TearUpCard() {
   const { tearUp, state } = useStore();
+  const sound = useSound();
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const bodyId = useId();
@@ -41,6 +43,7 @@ export function TearUpCard() {
             className="btn btn-danger"
             onClick={() => {
               dialog.current?.close();
+              sound.reset();
               tearUp();
             }}
           >
