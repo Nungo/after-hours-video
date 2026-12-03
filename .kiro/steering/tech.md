@@ -2,8 +2,14 @@
 
 ## Stack
 - Next.js (App Router), TypeScript, Tailwind CSS.
-- No backend and no accounts. Rental and late-fee state live in the browser (localStorage), so anyone can test without logging in.
+- No backend, no accounts and no passwords. All member, rental and late-fee state lives in the browser (localStorage), so anyone can test without logging in.
 - Deployed on Vercel from the main branch.
+
+## Membership card
+- On first visit, the user gives their name at the counter and receives a member card (name, member number, join date).
+- The store uses their name throughout: greetings, due-time reminders, late notices.
+- The card persists in that browser until the user clears it. A "tear up card" option resets everything.
+- Use localStorage, not sessionStorage, so rentals survive closing the tab.
 
 ## Content
 - The catalogue and Channel 13 schedule live in /data/catalogue.json: title, year, Archive.org identifier, poster, runtime.
