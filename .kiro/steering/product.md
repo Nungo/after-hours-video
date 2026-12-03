@@ -1,25 +1,27 @@
 # Product
 
 ## What this is
-A haunted, late-night video rental store, rebuilt for the browser. It brings back the dead ritual of renting a movie and having to return it by 12pm the next day.
+After Hours Video: a late-night video store and TV channel, rebuilt for the browser. It brings back intentional watching: one film a night, a show you have to catch when it airs, and a tape you must return by 12pm tomorrow.
+
+## Why it matters
+Streaming made everything instant. We binge, we scroll, and nothing feels special. Back then you looked forward to one hour of entertainment a night, you had a watch schedule, and if you missed it you waited for the repeat. After Hours Video brings back anticipation and attention.
 
 ## Core experience
-- The user browses a dim, slightly wrong video store and rents a tape.
-- Renting sets a real due time: 12:00 the next day, in the user's local time.
-- The tape plays in a VHS player interface as a branching, Bandersnatch-style story. The user picks choices at decision points.
-- "Be Kind, Rewind": rewinding loops the user back to an earlier scene, and the story remembers past choices, so new paths open up.
-- Returning the tape on time ends the rental cleanly. Returning it late (or never) makes the tape rot: glitches, corrupted footage, changed scenes and a "late fee" ending.
+- The store: a shelf of classic public-domain horror films. You can rent one tape at a time.
+- The rental: renting sets a due time of 12:00 the next day, in the user's local time. Watch it as often as you like until then.
+- Channel 13: one title airs each night at 20:00, with a repeat at 23:00. Outside those times the channel shows static and a countdown to the next airing.
+- The late fee: if the tape isn't returned by its due time, the film is gone. In its place is a short, haunted "cursed tape". The store remembers you were late.
+- Demo controls: a hidden panel lets judges jump to airtime or past the due time without waiting.
 
-## Scope for the hackathon
-- One fully playable tape. Other tapes on the shelf show "All copies rented."
-- About 10 to 12 scenes, 3 to 4 endings, at least one loop and one late ending.
-- A hidden fast-forward control so judges can see the late version without waiting.
+## Content
+- Only public-domain films, streamed from Archive.org (never stored in the repo).
+- The cursed tape is original footage made for this project.
+- The catalogue and channel schedule live in a JSON file, so anyone could run their own store.
 
 ## Tone and look
 - Nostalgic first, unsettling second. Warm VHS memories that slowly go wrong.
 - Cinematic and handmade, never generic or "AI-looking."
-- Analog textures: tracking lines, colour bleed, CRT glow, worn tape labels, fluorescent store lighting.
-- The horror should come from the rules of the store and the tape, not from cheap jump scares.
+- The horror comes from the rules of the store, not jump scares.
 
 ## Origin
 Inspired by renting DVDs as a kid with my older brother and racing to return them by 12pm the next day.
