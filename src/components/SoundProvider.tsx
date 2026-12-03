@@ -25,14 +25,22 @@ import { KEYS, loadSoundOn, openStore, saveSoundOn } from "@/lib/storage";
  */
 
 const BASE = "/media/audio";
-const AMBIENCE_VOLUME = 0.22;
+/*
+ * Volumes, set against the files as supplied (RMS measured while sounding):
+ * ambience -17 dB, static -16.5 dB, music box -31.6 dB, door bell -14.8 dB,
+ * tape in -24 dB, tape out -32.6 dB. The beds stay at 25-35% so they sit under
+ * the films: the static is the harshest, so it gets the bottom of the range,
+ * and the music box is 15 dB quieter as recorded, so it gets the top. The
+ * door bell and tape sounds play at 60%.
+ */
+const AMBIENCE_VOLUME = 0.3;
 
 export type Effect = "tape-in" | "tape-out" | "door-bell";
 export type Loop = "tv-static" | "music-box";
 
-const EFFECT_VOLUME: Record<Effect, number> = { "tape-in": 0.6, "tape-out": 0.6, "door-bell": 0.45 };
+const EFFECT_VOLUME: Record<Effect, number> = { "tape-in": 0.6, "tape-out": 0.6, "door-bell": 0.6 };
 /** Scene loops sit under the picture, so they are quiet. */
-const LOOP_VOLUME: Record<Loop, number> = { "tv-static": 0.1, "music-box": 0.25 };
+const LOOP_VOLUME: Record<Loop, number> = { "tv-static": 0.25, "music-box": 0.35 };
 const LOOPS: readonly Loop[] = ["tv-static", "music-box"];
 const NO_LOOPS: Record<Loop, number> = { "tv-static": 0, "music-box": 0 };
 const DOOR_BELL_RETRY_MS = 15_000;
