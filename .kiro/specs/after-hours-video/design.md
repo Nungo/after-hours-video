@@ -228,7 +228,7 @@ Under 45 seconds (`durationSec`, 40 in the starter catalogue). It starts paused 
 MP4 resolution (`archive.ts`): if `mp4File` is set, use `https://archive.org/download/{archiveId}/{mp4File}`, with each path segment passed through `encodeURIComponent` (The Last Man on Earth's file name has spaces and brackets). If not, fetch `https://archive.org/metadata/{archiveId}` in the browser and pick the first `.mp4` (preferring the smallest "h.264" derivative). If that fails or the video errors, show `<iframe src="https://archive.org/embed/{archiveId}">` inside the same CRT frame, without custom controls.
 
 ### Channel 13 (`/channel-13`)
-If the browser blocks playback with sound, a "Tune in" button appears over the picture; it is focused and starts the broadcast at the live position. When a broadcast's file is shorter than its listed runtime, the end shows static and "Please stand by". Below the TV, a "Tonight on Channel 13" listing shows the night's film with its premiere and repeat times.
+If the browser blocks playback with sound, a "Tune in" button appears over the picture; it is focused and starts the broadcast at the live position. When a broadcast's file is shorter than its listed runtime, the end shows static and "Please stand by". Below the TV, a "Tonight on Channel 13" listing shows the night's film with its premiere and repeat times. Under it, "Tomorrow on Channel 13" teases the next night's film: `titleForNight(addLocalDays(night, 1), …)` with its weekday, premiere and repeat times ("Fri 20:00 premiere · 23:00 repeat"), so there is always something to look forward to. "Tonight" is the night of the current or next airing, so after the repeat ends at 01:00 the listing has already moved on and "tomorrow" is the night after that.
 
 The same CRT frame. On air: video seeked to `offsetMs`, no transport controls, OSD "CH 13 LIVE" and local time; it re-syncs if drift exceeds 5 s. Off air: `Static` plus "NEXT ON CH 13: CARNIVAL OF SOULS, 20:00" and an `HH:MM:SS` countdown. In embed fallback mode, a broadcast can't be seeked, so the embed starts at the beginning with a note "joined in progress at 00:42:10".
 
@@ -243,8 +243,18 @@ Off by default. The header has a `Sound: off / on` toggle button with `aria-pres
 - Failure is silent: an `error` event marks that file missing and it is never requested again in the session; rejected `play()` promises are swallowed.
 - Files come from Pixabay (Pixabay Content License) and are added to `/public/media/audio/` by the maintainer; they are credited on `/credits` and in README.
 
+### Fullscreen TV
+The player (`VhsPlayer` and `CursedTape`) and Channel 13 have a "Fullscreen" button (it reads "Exit fullscreen" while active) and the F shortcut. Fullscreen fills the screen with the whole TV set: the CRT bezel, the scanline and vignette layer, the OSD, captions and the controls row. Nothing else from the page is shown.
+
+- `useFullscreen(ref)` calls `requestFullscreen()` on the wrapper around the TV and its controls, so Escape exits natively and the browser's own exit gestures work.
+- Where the Fullscreen API isn't available on that element (iPhone Safari only allows it on `<video>`), or the request is refused, it falls back to screen mode: the same wrapper is fixed over the viewport (z-index 65, above the rental bar, below the demo panel), page scrolling is locked, and Escape exits. Both modes add the `.tv-full` class, so the layout is the same.
+- `.tv-full` centres a 4:3 TV sized as `min(100%, (100dvh − chrome) × 4/3)`, with the controls row under it at the same width. The OSD and captions use container units (`cqi`) in fullscreen, so they scale with the picture rather than the window.
+- On short screens (max-height 500px, a phone on its side) the controls move to a column beside the TV, the bezel gets thinner and the shortcut hints are hidden, so the picture gets the full height.
+- Focus stays on the button that was pressed; its name changes between "Fullscreen" and "Exit fullscreen". Leaving the page while in fullscreen exits it.
+- The Archive.org embed fallback keeps the Fullscreen button (F still works), so the TV frame can fill the screen around the embed.
+
 ### Deck shortcuts
-`useDeckKeys` listens on the window: Space play/pause, ← and → 10 seconds, S stop. It ignores keys while typing, while a modal dialog is open, when any modifier is held (so Shift+Alt+D stays free), and Space on a focused button or link (the button already handles it). Transport symbols are SVG (`DeckGlyph`), because the OSD font has no ▶ ❚❚ ■ characters.
+`useDeckKeys` listens on the window: Space play/pause, ← and → 10 seconds, S stop, F fullscreen (also on Channel 13 and the cursed tape, where it is the only other key). It ignores keys while typing, while a modal dialog is open, when any modifier is held (so Shift+Alt+D stays free), and Space on a focused button or link (the button already handles it). Transport symbols are SVG (`DeckGlyph`), because the OSD font has no ▶ ❚❚ ■ characters.
 
 ### Demo panel
 Opened with Shift+Alt+D or `?demo=1`; Esc or Close hides it. A small fixed panel in plain monospace: current store time, buttons "Jump to 20:00 premiere", "Jump to 23:00 repeat", "Jump past due time" (disabled with a reason if no tape is out), "+1 hour", "Back to real time". It only sets `offsetMs`. A "DEMO CLOCK 23:00:04" tag stays visible while an offset is active.
