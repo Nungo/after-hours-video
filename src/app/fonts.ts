@@ -18,6 +18,16 @@ export const vt323 = localFont({
   display: "swap",
 });
 
+/** Typewriter face for the name typed on the member card. */
+export const courierPrime = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2", weight: "400" },
+    { path: "../../node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-courier-prime",
+  display: "swap",
+});
+
 /** Handwritten due dates on sticker labels. */
 export const caveat = localFont({
   src: "../../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2",

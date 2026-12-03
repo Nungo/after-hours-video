@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Effects } from "@/components/Effects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StoreProvider } from "@/components/StoreProvider";
-import { anton, caveat, vt323 } from "./fonts";
+import { anton, caveat, courierPrime, vt323 } from "./fonts";
 import "./globals.css";
 
 // The demo panel arrives in task 13.
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anton.variable} ${vt323.variable} ${caveat.variable} h-full antialiased`}>
+    <html lang="en" className={`${anton.variable} ${vt323.variable} ${caveat.variable} ${courierPrime.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

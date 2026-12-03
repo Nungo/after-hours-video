@@ -19,7 +19,7 @@ export function SiteHeader() {
           <span className="sign-glow block font-sign text-4xl leading-none tracking-[0.06em] uppercase sm:text-5xl">
             After Hours Video
           </span>
-          <span className="mt-1 block text-base tracking-[0.35em] text-tube-dim uppercase">
+          <span className="mt-1 block text-base tracking-[0.2em] text-tube-dim uppercase sm:tracking-[0.35em]">
             Open late &middot; Rentals &middot; Channel 13
           </span>
         </Link>
