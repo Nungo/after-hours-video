@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { StoreGate, StoreProvider } from "@/components/StoreProvider";
 import "./globals.css";
 
-// Fonts, StoreProvider, demo panel and the effects layer arrive in tasks 7, 8 and 13.
+// Fonts, the demo panel and the effects layer arrive in tasks 8 and 13.
 
 export const metadata: Metadata = {
   title: "After Hours Video",
@@ -11,7 +12,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <StoreProvider>
+          <StoreGate>{children}</StoreGate>
+        </StoreProvider>
+      </body>
     </html>
   );
 }

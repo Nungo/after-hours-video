@@ -39,7 +39,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Write `src/lib/state.test.ts` with properties 16 (late recorded once) and 17 (cursed return gate) and the one-tape-at-a-time rule.
   - _Requirements: 1.3, 1.4, 1.7, 1.8, 3.1, 3.2, 3.6, 5.2, 5.3, 5.7, 5.8, 5.9, 6.3, 6.5_
 
-- [ ] 7. StoreProvider and store clock
+- [x] 7. StoreProvider and store clock
   - Client context holding state, `offsetMs` and `now`; 1 s tick; `visibilitychange` re-tick; runs `checkLate` each tick; persists on change.
   - Mount gate that renders a neutral frame until client state is loaded.
   - _Requirements: 1.7, 5.2, 5.4, 6.4_
