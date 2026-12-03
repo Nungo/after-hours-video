@@ -14,30 +14,53 @@ import {
 import { KEYS, loadSoundOn, openStore, saveSoundOn } from "@/lib/storage";
 
 /**
- * Store sound: an ambience loop and two tape effects. Off by default.
+ * Store sound, off by default: the store ambience loop, one-shot effects
+ * (tape in, tape out, the door bell) and scene loops (TV static on Channel 13
+ * while off air, a music box under the cursed tape).
  *
- * Files live in /public/media/audio/ and are supplied separately, so every
- * failure (missing file, unsupported format, autoplay blocked) is silent.
- * Nothing is requested from the network until sound is turned on.
+ * Files live in /public/media/audio/, so every failure (missing file,
+ * unsupported format, autoplay blocked) is silent. Nothing is requested from
+ * the network until sound is turned on, and a scene loop's file is only
+ * requested once that scene is first shown with sound on.
  */
 
 const BASE = "/media/audio";
 const AMBIENCE_VOLUME = 0.22;
-const EFFECT_VOLUME = 0.6;
 
-export type Effect = "tape-in" | "tape-out";
+export type Effect = "tape-in" | "tape-out" | "door-bell";
+export type Loop = "tv-static" | "music-box";
+
+const EFFECT_VOLUME: Record<Effect, number> = { "tape-in": 0.6, "tape-out": 0.6, "door-bell": 0.45 };
+/** Scene loops sit under the picture, so they are quiet. */
+const LOOP_VOLUME: Record<Loop, number> = { "tv-static": 0.1, "music-box": 0.25 };
+const LOOPS: readonly Loop[] = ["tv-static", "music-box"];
+const NO_LOOPS: Record<Loop, number> = { "tv-static": 0, "music-box": 0 };
+const DOOR_BELL_RETRY_MS = 15_000;
+
+/** Whether the door bell has rung this page load. Tearing up the card resets it, so a new member hears it. */
+let rungThisVisit = false;
 
 interface SoundContextValue {
   enabled: boolean;
   toggle(): void;
   /** Turns sound off and forgets the preference (used by "Tear up card"). */
   reset(): void;
-  play(effect: Effect): void;
+  /**
+   * Plays a one-shot effect. With `retryWithinMs`, if the browser blocks it
+   * (no click or key press yet on a fresh page load), it plays on the first
+   * click or key press within that window instead, or not at all.
+   */
+  play(effect: Effect, opts?: { retryWithinMs?: number }): void;
   /**
    * Silences the ambience while a film or broadcast plays. Returns a release
    * function; ambience resumes once every holder has released.
    */
   holdAmbience(): () => void;
+  /**
+   * Plays a scene loop until the returned release function is called. The
+   * store ambience pauses while any scene loop is held, so the two don't mix.
+   */
+  holdLoop(loop: Loop): () => void;
 }
 
 const SoundContext = createContext<SoundContextValue | null>(null);
@@ -81,8 +104,11 @@ function quietly(promise: Promise<void> | undefined) {
 export function SoundProvider({ children }: { children: ReactNode }) {
   const enabled = useSyncExternalStore(subscribe, readPreference, () => false);
   const [holds, setHolds] = useState(0);
+  const [loopHolds, setLoopHolds] = useState(NO_LOOPS);
   const ambience = useRef<HTMLAudioElement | null>(null);
   const effects = useRef<Partial<Record<Effect, HTMLAudioElement>>>({});
+  const loops = useRef<Partial<Record<Loop, HTMLAudioElement>>>({});
+  const ambienceHeld = holds > 0 || LOOPS.some((l) => loopHolds[l] > 0);
   const missing = useRef(new Set<string>());
 
   const load = useCallback((name: string, loop = false): HTMLAudioElement | null => {
@@ -106,7 +132,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     el.volume = AMBIENCE_VOLUME;
 
     const sync = () => {
-      if (holds > 0 || document.visibilityState !== "visible" || missing.current.has("ambience")) el.pause();
+      if (ambienceHeld || document.visibilityState !== "visible" || missing.current.has("ambience")) el.pause();
       else quietly(el.play());
     };
     // After a reload the browser may block audio until the visitor interacts.
@@ -120,25 +146,86 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("pointerdown", onFirstGesture);
       window.removeEventListener("keydown", onFirstGesture);
     };
-  }, [enabled, holds, load]);
+  }, [enabled, ambienceHeld, load]);
+
+  // Scene loops: each plays while it is held, sound is on and the tab is visible.
+  useEffect(() => {
+    const els = loops.current;
+    if (!enabled) {
+      LOOPS.forEach((l) => els[l]?.pause());
+      return;
+    }
+    for (const l of LOOPS) if (loopHolds[l] > 0) els[l] ??= load(l, true) ?? undefined;
+
+    const sync = () => {
+      for (const l of LOOPS) {
+        const el = els[l];
+        if (!el) continue;
+        if (loopHolds[l] > 0 && document.visibilityState === "visible" && !missing.current.has(l)) {
+          el.volume = LOOP_VOLUME[l];
+          quietly(el.play());
+        } else {
+          el.pause();
+        }
+      }
+    };
+    const onFirstGesture = () => sync();
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pointerdown", onFirstGesture, { once: true });
+    window.addEventListener("keydown", onFirstGesture, { once: true });
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
+    };
+  }, [enabled, loopHolds, load]);
 
   // Stop everything when the provider unmounts.
-  useEffect(() => () => ambience.current?.pause(), []);
+  useEffect(() => {
+    const els = loops.current;
+    return () => {
+      ambience.current?.pause();
+      LOOPS.forEach((l) => els[l]?.pause());
+    };
+  }, []);
 
   const toggle = useCallback(() => writePreference(!enabled), [enabled]);
-  const reset = useCallback(() => writePreference(false), []);
+  const reset = useCallback(() => {
+    rungThisVisit = false;
+    writePreference(false);
+  }, []);
 
   const play = useCallback(
-    (effect: Effect) => {
-      if (!enabled) return;
+    (effect: Effect, opts?: { retryWithinMs?: number }) => {
+      // Read the stored preference, not the render snapshot: an effect can fire
+      // from a mount effect before hydration has picked up the saved value.
+      if (!readPreference()) return;
       effects.current[effect] ??= load(effect) ?? undefined;
       const el = effects.current[effect];
       if (!el || missing.current.has(effect)) return;
-      el.volume = EFFECT_VOLUME;
+      el.volume = EFFECT_VOLUME[effect];
       el.currentTime = 0;
-      quietly(el.play());
+      const attempt = el.play();
+      const within = opts?.retryWithinMs;
+      if (!within) return quietly(attempt);
+      attempt?.catch((err: unknown) => {
+        if (!(err instanceof DOMException && err.name === "NotAllowedError")) return;
+        const deadline = Date.now() + within;
+        const retry = () => {
+          window.removeEventListener("pointerdown", retry);
+          window.removeEventListener("keydown", retry);
+          if (Date.now() <= deadline && readPreference() && !missing.current.has(effect)) quietly(el.play());
+        };
+        window.addEventListener("pointerdown", retry, { once: true });
+        window.addEventListener("keydown", retry, { once: true });
+        window.setTimeout(() => {
+          window.removeEventListener("pointerdown", retry);
+          window.removeEventListener("keydown", retry);
+        }, within);
+      });
     },
-    [enabled, load],
+    [load],
   );
 
   const holdAmbience = useCallback(() => {
@@ -151,7 +238,20 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const value = useMemo(() => ({ enabled, toggle, reset, play, holdAmbience }), [enabled, toggle, reset, play, holdAmbience]);
+  const holdLoop = useCallback((loop: Loop) => {
+    setLoopHolds((h) => ({ ...h, [loop]: h[loop] + 1 }));
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      setLoopHolds((h) => ({ ...h, [loop]: h[loop] - 1 }));
+    };
+  }, []);
+
+  const value = useMemo(
+    () => ({ enabled, toggle, reset, play, holdAmbience, holdLoop }),
+    [enabled, toggle, reset, play, holdAmbience, holdLoop],
+  );
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }
 
@@ -165,6 +265,27 @@ export function useSound(): SoundContextValue {
 export function useAmbienceHold(active: boolean) {
   const { holdAmbience } = useSound();
   useEffect(() => (active ? holdAmbience() : undefined), [active, holdAmbience]);
+}
+
+/** Plays a scene loop for as long as `active` is true. */
+export function useSoundLoop(loop: Loop, active: boolean) {
+  const { holdLoop } = useSound();
+  useEffect(() => (active ? holdLoop(loop) : undefined), [loop, active, holdLoop]);
+}
+
+/**
+ * The door bell rings once per visit, when the member steps inside: straight
+ * after joining, or on the first look at the shelves after the page loads.
+ * Moving between pages inside the store doesn't ring it again.
+ */
+
+export function useDoorBell() {
+  const { play } = useSound();
+  return useCallback(() => {
+    if (rungThisVisit) return;
+    rungThisVisit = true;
+    play("door-bell", { retryWithinMs: DOOR_BELL_RETRY_MS });
+  }, [play]);
 }
 
 /** The header toggle. A real button with a pressed state, so it works by keyboard and screen reader. */

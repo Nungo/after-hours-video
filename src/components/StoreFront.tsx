@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { greeting, greetingFollowUp } from "@/lib/copy";
 import { MemberCard } from "./MemberCard";
 import { MemberStrip } from "./MemberStrip";
 import { RentalPanel } from "./RentalPanel";
 import { Shelf } from "./Shelf";
+import { useDoorBell } from "./SoundProvider";
 import { useStore } from "./StoreProvider";
 import { TapeDetail, TapeSheet } from "./TapeDetail";
 import { TearUpCard } from "./TearUpCard";
@@ -23,6 +24,14 @@ export function StoreFront() {
   const mobile = useMediaQuery(MOBILE_QUERY);
   const detail = useRef<{ reveal(): void }>(null);
   const member = state.member;
+
+  // Stepping onto the shop floor rings the door bell (once per visit).
+  const ringDoorBell = useDoorBell();
+  const hasMember = member !== null;
+  useEffect(() => {
+    if (hasMember) ringDoorBell();
+  }, [hasMember, ringDoorBell]);
+
   if (!member) return null;
 
   const select = (id: string) => {

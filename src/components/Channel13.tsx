@@ -6,7 +6,7 @@ import { filmById, runtimeOf, schedule, type Film } from "@/lib/catalogue";
 import { formatClock, formatDueShort, formatTapePosition, formatTimeLeft } from "@/lib/format";
 import { addLocalDays, airingsForNight, channelStatus, formatCountdown, titleForNight, type Airing, type Ms } from "@/lib/time";
 import { useAnnounce } from "./Announcer";
-import { useAmbienceHold } from "./SoundProvider";
+import { useAmbienceHold, useSoundLoop } from "./SoundProvider";
 import { FullscreenButton } from "./FullscreenButton";
 import { Static } from "./Static";
 import { useStore } from "./StoreProvider";
@@ -34,6 +34,8 @@ export function Channel13() {
   const tvRef = useRef<HTMLDivElement>(null);
   const tv = useFullscreen(tvRef);
   useDeckKeys(tv.toggle, ["fullscreen"]);
+  // Off air: the static hisses quietly under the countdown. It stops when the broadcast starts.
+  useSoundLoop("tv-static", status.kind === "off-air");
 
   // Screen reader announcements: the state on arrival, a few countdown points, and going live.
   const announce = useAnnounce();
@@ -142,6 +144,8 @@ function Broadcast({ film, airing, now }: { film: Film; airing: Airing; now: Ms 
   const livePosition = (now - airing.start) / 1000;
 
   useAmbienceHold(playing);
+  // A file shorter than its listed runtime ends in static too ("Please stand by").
+  useSoundLoop("tv-static", ended);
 
   useEffect(() => {
     const controller = new AbortController();
