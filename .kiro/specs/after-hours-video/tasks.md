@@ -27,7 +27,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Use local calendar fields for 12:00, 20:00 and 23:00 anchors; use absolute ms for durations.
   - _Requirements: 3.3, 4.2, 4.3, 4.5, 4.6, 5.1, 5.4, 6.2, 9.1_
 
-- [ ] 5. Property-based tests for time logic
+- [x] 5. Property-based tests for time logic
   - Write `src/lib/time.test.ts` with the generators and properties 1 to 15 from design.md (due anchor, due bounds, midnight continuity, same-store-day constancy, store-day cut-off, late boundary and monotonicity, window exclusivity, airing anchors, after-midnight repeat, offset range, next airing, window edges, rotation, demo jumps).
   - Include DST-transition, month-end, year-end and leap-day dates in the edge generator.
   - Run `npm test` and `npm run test:tz`; all zones must pass.
