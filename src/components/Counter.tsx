@@ -4,10 +4,12 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { formatClock } from "@/lib/format";
 import { NAME_MAX_LENGTH, normaliseName } from "@/lib/state";
 import { MemberCard } from "./MemberCard";
+import { useStoreAmbience } from "./SoundProvider";
 import { useStore } from "./StoreProvider";
 
 /** The counter on a first visit: one tube, one clerk, one question. */
 export function Counter({ onJoined }: { onJoined: () => void }) {
+  useStoreAmbience();
   const { join, persistent, now } = useStore();
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -85,6 +87,7 @@ export function Counter({ onJoined }: { onJoined: () => void }) {
 
 /** Straight after joining: the card slides across the counter. */
 export function CardIssued({ onContinue }: { onContinue: () => void }) {
+  useStoreAmbience();
   const { state } = useStore();
   const heading = useRef<HTMLHeadingElement>(null);
 
