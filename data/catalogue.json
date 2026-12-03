@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "films": [
+    {
+      "id": "night-of-the-living-dead",
+      "title": "Night of the Living Dead",
+      "year": 1968,
+      "archiveId": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
+      "mp4File": null,
+      "poster": "https://archive.org/services/img/Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
+      "runtime": 96
+    },
+    {
+      "id": "nosferatu",
+      "title": "Nosferatu",
+      "year": 1922,
+      "archiveId": "Nosferatu_DVD_quality",
+      "mp4File": null,
+      "poster": "https://archive.org/services/img/Nosferatu_DVD_quality",
+      "runtime": 94
+    },
+    {
+      "id": "carnival-of-souls",
+      "title": "Carnival of Souls",
+      "year": 1962,
+      "archiveId": "CarnivalOfSouls1962",
+      "mp4File": null,
+      "poster": "https://archive.org/services/img/CarnivalOfSouls1962",
+      "runtime": 78
+    },
+    {
+      "id": "house-on-haunted-hill",
+      "title": "House on Haunted Hill",
+      "year": 1959,
+      "archiveId": "HouseOnHauntedHill1959",
+      "mp4File": null,
+      "poster": "https://archive.org/services/img/HouseOnHauntedHill1959",
+      "runtime": 75
+    },
+    {
+      "id": "cabinet-of-dr-caligari",
+      "title": "The Cabinet of Dr. Caligari",
+      "year": 1920,
+      "archiveId": "the-cabinet-of-dr-caligari-1920",
+      "mp4File": null,
+      "poster": "https://archive.org/services/img/the-cabinet-of-dr-caligari-1920",
+      "runtime": 76
+    }
+  ],
+  "cursedTape": {
+    "id": "cursed-tape",
+    "title": "PLEASE BE KIND",
+    "cursed": true,
+    "src": null,
+    "captions": "/media/cursed-tape.vtt",
+    "durationSec": 40
+  },
+  "channel13": {
+    "epoch": "2026-01-01",
+    "rotation": [
+      "night-of-the-living-dead",
+      "nosferatu",
+      "carnival-of-souls",
+      "house-on-haunted-hill",
+      "cabinet-of-dr-caligari"
+    ]
+  }
+}
