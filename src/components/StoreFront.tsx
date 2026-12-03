@@ -1,25 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { greeting, greetingFollowUp } from "@/lib/copy";
 import { MemberCard } from "./MemberCard";
+import { MemberStrip } from "./MemberStrip";
 import { RentalPanel } from "./RentalPanel";
 import { Shelf } from "./Shelf";
 import { useStore } from "./StoreProvider";
-import { TapeDetail } from "./TapeDetail";
+import { TapeDetail, TapeSheet } from "./TapeDetail";
 import { TearUpCard } from "./TearUpCard";
+import { MOBILE_QUERY, useMediaQuery } from "./useMediaQuery";
 
+/**
+ * Desktop: shelf and detail panel, with the card and rental in a sidebar.
+ * Phone (under 768px): one screen. Card strip, greeting, a swipeable shelf,
+ * the back of the box in a bottom sheet, and the rental bar at the bottom.
+ */
 export function StoreFront() {
   const { state, now, cursed, persistent } = useStore();
   const [selected, setSelected] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<string | null>(null);
+  const mobile = useMediaQuery(MOBILE_QUERY);
+  const detail = useRef<{ reveal(): void }>(null);
   const member = state.member;
   if (!member) return null;
 
+  const select = (id: string) => {
+    setSelected(id);
+    if (mobile) setSheet(id);
+    else detail.current?.reveal();
+  };
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-4 pb-20 sm:px-8">
-      <div className="mb-10">
-        <h1 className="text-3xl sm:text-4xl">{greeting(member.name, now)}</h1>
-        <p className={`mt-1 text-xl ${member.lateHistory.length > 0 || cursed ? "text-crt-amber" : "text-tube-dim"}`}>
+    <div className="mx-auto w-full max-w-6xl px-4 pt-1 pb-6 sm:px-8 md:pt-4 md:pb-20">
+      <MemberStrip member={member} />
+
+      <div className="mt-4 mb-4 md:mt-0 md:mb-10">
+        <h1 className="text-2xl md:text-4xl">{greeting(member.name, now)}</h1>
+        <p
+          className={`mt-1 text-lg md:text-xl ${member.lateHistory.length > 0 || cursed ? "text-crt-amber" : "text-tube-dim"}`}
+        >
           {greetingFollowUp(member, cursed)}
         </p>
         {!persistent && (
@@ -29,10 +49,10 @@ export function StoreFront() {
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div>
-          <Shelf selectedId={selected} onSelect={setSelected} />
-          <TapeDetail filmId={selected} />
+          <Shelf selectedId={selected} onSelect={select} />
+          <TapeDetail ref={detail} filmId={selected} />
         </div>
-        <aside aria-label="Your card and rental" className="flex flex-col gap-6">
+        <aside aria-label="Your card and rental" className="hidden flex-col gap-6 md:flex">
           <MemberCard member={member} />
           <RentalPanel />
           <div>
@@ -40,6 +60,8 @@ export function StoreFront() {
           </div>
         </aside>
       </div>
+
+      {mobile && <TapeSheet filmId={sheet} onClose={() => setSheet(null)} />}
     </div>
   );
 }
