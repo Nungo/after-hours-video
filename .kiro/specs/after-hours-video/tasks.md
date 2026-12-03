@@ -63,18 +63,23 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Rent action with blocked-state reason; rented slot with due sticker in local time and the member's name; late slot shows the cursed label.
   - _Requirements: 2.1, 2.2, 2.3, 2.5, 3.1, 3.2, 5.2_
 
-- [ ] 11. VHS player and cursed tape
+- [x] 10.1 Sound
+  - `SoundProvider` with off-by-default toggle in the header, `ahv:sound` preference, ambience loop held while video plays, tape-in and tape-out effects, silent on missing files. Audio credits on `/credits` and in README.
+  - Player and Channel 13 pages show the counter first for visitors without a card.
+  - _Requirements: 1.1, 12.1 to 12.7_
+
+- [x] 11. VHS player and cursed tape
   - `archive.ts`: MP4 URL from `mp4File`, else metadata lookup, else embed URL.
   - `VhsPlayer` with CRT frame, OSD, PLAY/PAUSE/REW/FF/STOP buttons and shortcuts, "TRACKING..." on stall, due reminder by name, "Return tape".
   - `CursedTape` placeholder playback (under 45 s) with always-on captions from the VTT and PLAY/PAUSE only, shown whenever the rental is cursed; progress counts only while playing and visible; `finishCursed` at the end unlocks "Return tape"; returning keeps late history.
   - _Requirements: 3.4, 3.5, 3.6, 3.7, 3.8, 5.2, 5.6, 5.7, 5.8, 5.9, 5.10_
 
-- [ ] 12. Channel 13
+- [x] 12. Channel 13
   - `Channel13` using `channelStatus`: live playback seeked to the offset with drift re-sync and no transport controls; static and countdown with title and slot when off air; automatic switch at zero; embed fallback note.
   - OSD with "CH 13", "LIVE" and local time.
   - _Requirements: 4.4, 4.5, 4.6, 4.7, 4.8_
 
-- [ ] 13. Demo panel
+- [x] 13. Demo panel
   - Hidden panel opened by Shift+Alt+D or `?demo=1`; jump to premiere, jump to repeat, jump past due (disabled with reason without a rental), +1 hour, back to real time.
   - "DEMO CLOCK" indicator while an offset is active.
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
