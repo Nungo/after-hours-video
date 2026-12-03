@@ -2,7 +2,7 @@
 
 Each task lists the requirements it covers. Tasks are ordered so the time logic and its tests exist before any UI depends on them.
 
-- [ ] 1. Scaffold Next.js without touching protected files
+- [x] 1. Scaffold Next.js without touching protected files
   - Generate the app in `/tmp/ahv` with `create-next-app` (App Router, TypeScript, Tailwind, ESLint, `src/`, `@/*` alias, npm, no git).
   - Copy `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `next-env.d.ts` (if present), `public/` and `src/` into the repo. Do not copy `README.md`, `.gitignore` or `LICENSE`.
   - Add dev dependencies `vitest` and `fast-check`; add scripts `test` (`vitest --run`) and `test:tz` (runs `vitest --run` under each zone listed in Requirement 9.4).
