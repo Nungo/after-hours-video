@@ -28,7 +28,7 @@
   --font-sign: var(--font-anton), Impact, "Arial Narrow", sans-serif;
   --font-osd: var(--font-vt323), ui-monospace, monospace;
   --font-hand: var(--font-caveat), "Segoe Print", cursive;
-  --font-typed: "Courier New", Courier, ui-monospace, monospace;
+  --font-typed: var(--font-courier-prime), "Courier New", Courier, ui-monospace, monospace;
 }
 
 /* ------------------------------------------------------------------ base */
@@ -52,6 +52,11 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-tube);
   outline-offset: 3px;
+}
+
+/* Headings and regions that receive focus from code, not from the user, don't need a ring. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 ::selection {
@@ -194,6 +199,135 @@ body {
   background: var(--color-stamp);
   border-color: var(--color-stamp);
   color: var(--color-tube);
+}
+
+/* ------------------------------------------------------------ the shelf */
+
+.aisle-sign {
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+}
+
+.shelf-board {
+  height: 16px;
+  margin-top: -2px;
+  background: linear-gradient(to bottom, #4a524c 0, #2c322e 35%, #171a18 100%);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.12) inset,
+    0 14px 24px rgb(0 0 0 / 0.75);
+}
+
+.shelf-back {
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025), transparent 40%),
+    repeating-linear-gradient(to right, #101311 0 62px, #0d0f0e 62px 64px);
+}
+
+.tape-box {
+  --cover: var(--color-vhs-red);
+  --cover-deep: var(--color-vhs-red-deep);
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.58;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tape-box:hover,
+.tape-box:focus-visible {
+  transform: translateY(-6px);
+}
+
+.tape-box[aria-pressed="true"] {
+  transform: translateY(-12px);
+}
+
+.tape-box[aria-pressed="true"] .tape-cover {
+  outline: 2px solid var(--color-tube);
+  outline-offset: 3px;
+}
+
+.tape-box--blue {
+  --cover: var(--color-vhs-blue);
+  --cover-deep: var(--color-vhs-blue-deep);
+}
+
+.tape-box--cursed {
+  --cover: #0d0d0d;
+  --cover-deep: #050505;
+}
+
+.tape-spine {
+  position: absolute;
+  top: 1.5%;
+  bottom: 1.5%;
+  left: 0;
+  width: 8%;
+  background: linear-gradient(to right, color-mix(in srgb, var(--cover-deep) 55%, black), var(--cover-deep));
+  border-radius: 2px 0 0 2px;
+}
+
+.tape-cover {
+  position: absolute;
+  inset: 0 0 0 7%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+  /* Faded print: the colour has sat under fluorescent light for years. */
+  background: color-mix(in srgb, var(--cover) 82%, #6b6658);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 0 18px rgb(0 0 0 / 0.45),
+    6px 0 14px rgb(0 0 0 / 0.5);
+}
+
+/* Worn edges and print grain. */
+.tape-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .22  0 0 0 0 .2  0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
+.cover-art-frame {
+  background:
+    repeating-linear-gradient(135deg, rgb(0 0 0 / 0.25) 0 6px, transparent 6px 12px),
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--cover) 60%, white) 0, var(--cover-deep) 70%);
+}
+
+.cover-art {
+  filter: grayscale(0.55) sepia(0.35) contrast(1.1) brightness(0.8);
+  mix-blend-mode: luminosity;
+}
+
+/* An empty slot where a rented tape used to stand. */
+.tape-slot-empty {
+  position: absolute;
+  inset: 0 0 0 7%;
+  border: 1px dashed rgb(159 191 166 / 0.35);
+  background: linear-gradient(to bottom, #080908, #0f1210);
+  box-shadow: inset 0 10px 24px rgb(0 0 0 / 0.8);
+}
+
+.tape-cover--cursed {
+  background: #0d0d0d;
+}
+
+/* Member card textures */
+.card-stamp {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.card-scuffs {
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .25  0 0 0 1.4 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------- motion */

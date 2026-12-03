@@ -51,14 +51,14 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Scanline, noise and rare-flicker overlay; `Static` canvas component with a still frame under `prefers-reduced-motion`.
   - _Requirements: 2.4, 10.2, 10.3_
 
-- [ ] 9. Counter and member card
+- [x] 9. Counter and member card
   - `Counter` name form with trimming, 1 to 24 character validation and inline error.
   - `MemberCard` laminated card with name, number, join date, late stamp and count.
   - "Tear up card" with a focus-trapped confirmation dialog that calls `clearAll` and returns to the counter.
   - Greetings use the member's name, and change once there is late history.
   - _Requirements: 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 1.9, 5.5_
 
-- [ ] 10. Store front
+- [x] 10. Store front
   - `Shelf` and `TapeBox` rendering rentable films; keyboard navigation and focus states.
   - Rent action with blocked-state reason; rented slot with due sticker in local time and the member's name; late slot shows the cursed label.
   - _Requirements: 2.1, 2.2, 2.3, 2.5, 3.1, 3.2, 5.2_

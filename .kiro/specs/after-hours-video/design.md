@@ -195,6 +195,8 @@ A dim counter under a single fluorescent tube. A clerk line ("Name for the card?
 CSS-drawn laminated card: rounded corners, a faint plastic sheen, light scuffs (SVG noise), store logo, typed name, member number, "MEMBER SINCE" join date. With late history, a red rubber-stamp "LATE" mark and "LATE RETURNS: n". "Tear up card" opens a confirm dialog (focus trapped, Escape cancels) with the copy "This can't be undone. The store forgets you." Confirming clears storage.
 
 ### Store front
+The page is the shelf, a detail panel for the selected box, and a sidebar with the member card, an "On loan" panel and "Tear up card". The "On loan" panel also has a "Return tape" button, so a tape can be returned at the counter as well as from the player. It uses the same `canReturn` gate: a cursed tape stays blocked with "You have to watch it first" until `finishCursed`.
+
 Shelf rows of tape boxes (CSS 3D-ish spines, faded red/blue covers with the thumbnail, worn price sticker). Header sign in the condensed display face. Selecting a box opens its detail with "Rent" (or the reason renting is blocked). A rented box shows an empty slot with a handwritten-style due sticker: "DUE FRI 12:00, ALEX". A late rental shows the slot with the cursed tape's label.
 
 ### VHS player (`/tape`)
@@ -216,7 +218,7 @@ Opened with Shift+Alt+D or `?demo=1`. A small fixed panel in plain monospace: cu
 
 ### Visual system
 - Palette tokens in `globals.css` (Tailwind v4 `@theme`): `--color-void #0a0b0a`, `--color-tube #e6f5e8`, `--color-tube-dim #9fbfa6`, `--color-vhs-red #a8322d`, `--color-vhs-blue #2f4e7a`, `--color-crt-amber #ffb347`. Final values are checked for AA contrast in task 13.
-- Fonts via `next/font/google`: **Anton** (condensed signage) and **VT323** (VHS OSD). Body copy uses VT323 at a size that stays readable, or a system monospace fallback.
+- Fonts are self-hosted from `@fontsource` packages through `next/font/local` (Google Fonts is not reachable from every build environment): **Anton** (condensed signage), **VT323** (VHS OSD and body copy at 1.3rem), **Caveat** (handwritten sticker labels) and **Courier Prime** (the name typed on the member card). All are SIL Open Font License and credited on `/credits`.
 - Effects are CSS overlays (repeating-linear-gradient scanlines, an SVG noise filter, a rare flicker keyframe) on a layer with `pointer-events: none`. Under `prefers-reduced-motion: reduce` the flicker and jitter animations are removed and `Static` draws one still frame.
 - No emoji. The ▶ ◀◀ ■ glyphs are rendered from the monospace font as text with `aria-label`s.
 
