@@ -77,6 +77,8 @@ function asMember(v: Obj): Member | null {
 function asRental(v: Obj): Rental | null {
   if (!isStr(v.rentalId) || !isStr(v.filmId) || !isTime(v.rentedAt) || !isTime(v.dueAt)) return null;
   if (!isBool(v.lateRecorded) || !isBool(v.cursedWatched)) return null;
+  // Added later: rentals saved before it existed load as not rewound.
+  if (v.cursedRewound !== undefined && !isBool(v.cursedRewound)) return null;
   return {
     rentalId: v.rentalId,
     filmId: v.filmId,
@@ -84,6 +86,7 @@ function asRental(v: Obj): Rental | null {
     dueAt: v.dueAt,
     lateRecorded: v.lateRecorded,
     cursedWatched: v.cursedWatched,
+    cursedRewound: v.cursedRewound === true,
   };
 }
 

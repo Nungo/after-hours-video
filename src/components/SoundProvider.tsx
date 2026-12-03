@@ -12,28 +12,31 @@ import {
   type ReactNode,
 } from "react";
 import { KEYS, loadSoundOn, openStore, saveSoundOn } from "@/lib/storage";
+import { LoopEngine } from "./loopEngine";
 
 /**
- * Store sound, off by default: the store ambience loop, one-shot effects
- * (tape in, tape out, the door bell) and scene loops (TV static on Channel 13
- * while off air, a music box under the cursed tape).
+ * Store sound, off by default: one-shot effects (tape in, tape out, the door
+ * bell) and looping beds (the store ambience on the shop floor, TV static on
+ * Channel 13 while off air, a music box under the cursed tape). Beds fade in
+ * and out over 1.5 s and resume where they paused (see loopEngine.ts).
  *
  * Files live in /public/media/audio/, so every failure (missing file,
  * unsupported format, autoplay blocked) is silent. Nothing is requested from
- * the network until sound is turned on, and a scene loop's file is only
- * requested once that scene is first shown with sound on.
+ * the network until sound is turned on, and a bed's file is only requested
+ * once its scene is first shown with sound on.
  */
 
 const BASE = "/media/audio";
 /*
  * Volumes, set against the files as supplied (RMS measured while sounding):
  * ambience -17 dB, static -16.5 dB, music box -31.6 dB, door bell -14.8 dB,
- * tape in -24 dB, tape out -32.6 dB. The beds stay at 25-35% so they sit under
- * the films: the static is the harshest, so it gets the bottom of the range,
+ * tape in -24 dB, tape out -32.6 dB. The ambience is a faint room tone at 15%,
+ * heard only on the shop floor. The static and music box sit at 25-35% under
+ * the picture: the static is the harshest, so it gets the bottom of the range,
  * and the music box is 15 dB quieter as recorded, so it gets the top. The
  * door bell and tape sounds play at 60%.
  */
-const AMBIENCE_VOLUME = 0.3;
+const AMBIENCE_VOLUME = 0.15;
 
 export type Effect = "tape-in" | "tape-out" | "door-bell";
 export type Loop = "tv-static" | "music-box";
@@ -60,15 +63,12 @@ interface SoundContextValue {
    */
   play(effect: Effect, opts?: { retryWithinMs?: number }): void;
   /**
-   * Silences the ambience while a film or broadcast plays. Returns a release
-   * function; ambience resumes once every holder has released.
-   */
-  holdAmbience(): () => void;
-  /**
    * Plays a scene loop until the returned release function is called. The
    * store ambience pauses while any scene loop is held, so the two don't mix.
    */
   holdLoop(loop: Loop): () => void;
+  /** Asks for the store ambience while a shop-floor page (shelves, counter) is shown. */
+  wantAmbienceHere(): () => void;
 }
 
 const SoundContext = createContext<SoundContextValue | null>(null);
@@ -105,98 +105,77 @@ function writePreference(on: boolean) {
   listeners.forEach((l) => l());
 }
 
+function subscribeVisibility(listener: () => void) {
+  document.addEventListener("visibilitychange", listener);
+  return () => document.removeEventListener("visibilitychange", listener);
+}
+
+function readVisible() {
+  return document.visibilityState === "visible";
+}
+
 function quietly(promise: Promise<void> | undefined) {
   promise?.catch(() => {});
 }
 
 export function SoundProvider({ children }: { children: ReactNode }) {
   const enabled = useSyncExternalStore(subscribe, readPreference, () => false);
-  const [holds, setHolds] = useState(0);
+  const [ambienceWants, setAmbienceWants] = useState(0);
   const [loopHolds, setLoopHolds] = useState(NO_LOOPS);
-  const ambience = useRef<HTMLAudioElement | null>(null);
+  const visible = useSyncExternalStore(subscribeVisibility, readVisible, () => true);
   const effects = useRef<Partial<Record<Effect, HTMLAudioElement>>>({});
-  const loops = useRef<Partial<Record<Loop, HTMLAudioElement>>>({});
-  const ambienceHeld = holds > 0 || LOOPS.some((l) => loopHolds[l] > 0);
   const missing = useRef(new Set<string>());
+  const engine = useRef<LoopEngine | null>(null);
 
-  const load = useCallback((name: string, loop = false): HTMLAudioElement | null => {
+  const load = useCallback((name: string): HTMLAudioElement | null => {
     if (missing.current.has(name)) return null;
     const el = new Audio(`${BASE}/${name}.mp3`);
-    el.loop = loop;
     el.preload = "auto";
     el.addEventListener("error", () => missing.current.add(name), { once: true });
     return el;
   }, []);
 
-  // Ambience: plays while enabled, not held by a film, and the tab is visible.
+  // Which beds should be audible right now. The ambience belongs to the shop
+  // floor (shelves and counter); it gives way to a film or a scene loop.
+  const sceneLoop = LOOPS.some((l) => loopHolds[l] > 0);
+  const wantAmbience = ambienceWants > 0 && !sceneLoop;
+  const wantStatic = loopHolds["tv-static"] > 0;
+  const wantMusicBox = loopHolds["music-box"] > 0;
+
   useEffect(() => {
     if (!enabled) {
-      ambience.current?.pause();
+      engine.current?.stopAll();
       return;
     }
-    ambience.current ??= load("ambience", true);
-    const el = ambience.current;
-    if (!el) return;
-    el.volume = AMBIENCE_VOLUME;
+    engine.current ??= new LoopEngine(
+      (name) => `${BASE}/${name}.mp3`,
+      (name) => missing.current.add(name),
+    );
+    const e = engine.current;
+    const on = (name: string, wanted: boolean) => wanted && visible && !missing.current.has(name);
+    e.set("ambience", on("ambience", wantAmbience), AMBIENCE_VOLUME);
+    e.set("tv-static", on("tv-static", wantStatic), LOOP_VOLUME["tv-static"]);
+    e.set("music-box", on("music-box", wantMusicBox), LOOP_VOLUME["music-box"]);
+  }, [enabled, visible, wantAmbience, wantStatic, wantMusicBox]);
 
-    const sync = () => {
-      if (ambienceHeld || document.visibilityState !== "visible" || missing.current.has("ambience")) el.pause();
-      else quietly(el.play());
-    };
-    // After a reload the browser may block audio until the visitor interacts.
-    const onFirstGesture = () => sync();
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("pointerdown", onFirstGesture, { once: true });
-    window.addEventListener("keydown", onFirstGesture, { once: true });
-    return () => {
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("pointerdown", onFirstGesture);
-      window.removeEventListener("keydown", onFirstGesture);
-    };
-  }, [enabled, ambienceHeld, load]);
-
-  // Scene loops: each plays while it is held, sound is on and the tab is visible.
+  // Browsers may block audio after a reload until the visitor interacts;
+  // keep the place for the next page load when this one goes away.
   useEffect(() => {
-    const els = loops.current;
-    if (!enabled) {
-      LOOPS.forEach((l) => els[l]?.pause());
-      return;
-    }
-    for (const l of LOOPS) if (loopHolds[l] > 0) els[l] ??= load(l, true) ?? undefined;
-
-    const sync = () => {
-      for (const l of LOOPS) {
-        const el = els[l];
-        if (!el) continue;
-        if (loopHolds[l] > 0 && document.visibilityState === "visible" && !missing.current.has(l)) {
-          el.volume = LOOP_VOLUME[l];
-          quietly(el.play());
-        } else {
-          el.pause();
-        }
-      }
-    };
-    const onFirstGesture = () => sync();
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("pointerdown", onFirstGesture, { once: true });
-    window.addEventListener("keydown", onFirstGesture, { once: true });
+    if (!enabled) return;
+    const retry = () => engine.current?.retryBlocked();
+    const save = () => engine.current?.savePositions();
+    window.addEventListener("pointerdown", retry);
+    window.addEventListener("keydown", retry);
+    window.addEventListener("pagehide", save);
     return () => {
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("pointerdown", onFirstGesture);
-      window.removeEventListener("keydown", onFirstGesture);
+      window.removeEventListener("pointerdown", retry);
+      window.removeEventListener("keydown", retry);
+      window.removeEventListener("pagehide", save);
     };
-  }, [enabled, loopHolds, load]);
+  }, [enabled]);
 
   // Stop everything when the provider unmounts.
-  useEffect(() => {
-    const els = loops.current;
-    return () => {
-      ambience.current?.pause();
-      LOOPS.forEach((l) => els[l]?.pause());
-    };
-  }, []);
+  useEffect(() => () => engine.current?.stopAll(), []);
 
   const toggle = useCallback(() => writePreference(!enabled), [enabled]);
   const reset = useCallback(() => {
@@ -236,13 +215,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     [load],
   );
 
-  const holdAmbience = useCallback(() => {
-    setHolds((n) => n + 1);
+  const wantAmbienceHere = useCallback(() => {
+    setAmbienceWants((n) => n + 1);
     let released = false;
     return () => {
       if (released) return;
       released = true;
-      setHolds((n) => n - 1);
+      setAmbienceWants((n) => n - 1);
     };
   }, []);
 
@@ -257,8 +236,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ enabled, toggle, reset, play, holdAmbience, holdLoop }),
-    [enabled, toggle, reset, play, holdAmbience, holdLoop],
+    () => ({ enabled, toggle, reset, play, holdLoop, wantAmbienceHere }),
+    [enabled, toggle, reset, play, holdLoop, wantAmbienceHere],
   );
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }
@@ -269,10 +248,10 @@ export function useSound(): SoundContextValue {
   return value;
 }
 
-/** Holds the ambience for as long as `active` is true. */
-export function useAmbienceHold(active: boolean) {
-  const { holdAmbience } = useSound();
-  useEffect(() => (active ? holdAmbience() : undefined), [active, holdAmbience]);
+/** The store ambience plays on this page (the shelves and the counter only). */
+export function useStoreAmbience() {
+  const { wantAmbienceHere } = useSound();
+  useEffect(() => wantAmbienceHere(), [wantAmbienceHere]);
 }
 
 /** Plays a scene loop for as long as `active` is true. */

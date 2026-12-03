@@ -115,3 +115,21 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - `tv-static.mp3` looping quietly on Channel 13 while off air; `music-box.mp3` looping quietly under the cursed tape while it plays. The ambience pauses under both.
   - Audio credits by creator on `/credits` and in README.
   - _Requirements: 12.1 to 12.7, 13.6 to 13.9_
+
+- [x] 18. Sound feel
+  - `LoopEngine`: 1.5 s fades for every bed, one reused element per bed, positions kept in sessionStorage so beds resume after jumps, page changes, reloads and tab switches.
+  - Ambience at 15%, only on the shelves and counter (`useStoreAmbience`). Removed the unused film holds.
+  - Removed the tracked `.DS_Store` files and ignored `.DS_Store`.
+  - _Requirements: 14.1 to 14.5_
+
+- [x] 19. Cursed tape consequences
+  - `lib/cursed.ts` playback step function; "You looked away, [name]." on hidden tab or window blur while playing; rewind to 0:00 on leaving part-way with "Be kind. Rewind." next time (`leaveCursed` / `startCursed`, saved synchronously on pagehide).
+  - Shelves locked while cursed and unwatched: banner, dimmed boxes, `aria-describedby`, Rent disabled with the same words; tear-up still works.
+  - Property and unit tests 18 to 24, plus stored-flag tests.
+  - Fixed the phone shelf column stretching to the swipe row's width (`min-w-0`), which had pushed the aisle sign and the lock banner off screen.
+  - _Requirements: 15.1 to 15.9_
+
+- [x] 20. Judge access
+  - "For judges: demo clock" button fixed at the bottom of every page, above the phone rental bar; Shift+Alt+D and `?demo=1` kept.
+  - "How to judge this in 2 minutes" in README.
+  - _Requirements: 6.1, 16.1 to 16.4_

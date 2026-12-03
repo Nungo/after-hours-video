@@ -22,7 +22,7 @@ function TapeBack({
   headingId: string;
   autoFocusAction?: boolean;
 }) {
-  const { state, now, cursed, rent } = useStore();
+  const { state, now, cursed, locked, rent } = useStore();
   const [notice, setNotice] = useState<{ filmId: string; text: string } | null>(null);
   const reasonId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -51,7 +51,9 @@ function TapeBack({
       </div>
     );
   } else if (rental) {
-    const reason = cursed
+    const reason = locked
+      ? `Finish your tape, ${member.name}. The shelves stay shut until you've watched it to the end.`
+      : cursed
       ? `You still have something of ours, ${member.name}. Bring it back first.`
       : `Return ${outTitle} first, ${member.name}. One tape at a time.`;
     body = (

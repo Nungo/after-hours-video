@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { useId, useRef, type KeyboardEvent } from "react";
 import { films } from "@/lib/catalogue";
 import { TapeBox, type SlotState } from "./TapeBox";
 import { useStore } from "./StoreProvider";
@@ -11,9 +12,11 @@ import { useStore } from "./StoreProvider";
  * between boxes.
  */
 export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onSelect: (id: string) => void }) {
-  const { state, cursed } = useStore();
+  const { state, cursed, locked } = useStore();
   const list = useRef<HTMLUListElement>(null);
+  const lockId = useId();
   const rental = state.rental;
+  const name = state.member?.name ?? "";
 
   function onKeyDown(e: KeyboardEvent<HTMLUListElement>) {
     const buttons = [...(list.current?.querySelectorAll<HTMLButtonElement>("button.tape-box") ?? [])];
@@ -48,6 +51,16 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
         Classics &middot; Public domain &middot; One night rental
       </p>
 
+      {locked && (
+        // Every box points here (aria-describedby), so keyboard and screen reader users hear it on each one.
+        <p id={lockId} className="shelf-lock mx-auto mt-4 flex max-w-xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-2 text-center">
+          <span className="font-sign text-xl tracking-[0.06em] uppercase md:text-2xl">Finish your tape, {name}.</span>
+          <Link href="/tape" className="btn btn-primary text-base">
+            Watch it
+          </Link>
+        </p>
+      )}
+
       <div className="shelf-back -mx-4 mt-4 pt-6 md:mx-0 md:mt-6 md:px-6 md:pt-8">
         <ul
           ref={list}
@@ -65,7 +78,8 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
                   slot={slot}
                   selected={selectedId === film.id}
                   dueAt={rental?.filmId === film.id ? rental.dueAt : undefined}
-                  memberName={state.member?.name ?? ""}
+                  memberName={name}
+                  lockedBy={locked ? lockId : undefined}
                   onSelect={() => onSelect(film.id)}
                 />
               </li>

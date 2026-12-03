@@ -6,7 +6,7 @@ import type { Film } from "@/lib/catalogue";
 import { formatTapePosition } from "@/lib/format";
 import { DeckGlyph, type GlyphName } from "./DeckGlyph";
 import { FullscreenButton } from "./FullscreenButton";
-import { useAmbienceHold, useSound } from "./SoundProvider";
+import { useSound } from "./SoundProvider";
 import { useDeckKeys, type DeckKey } from "./useDeckKeys";
 import { useFullscreen } from "./useFullscreen";
 
@@ -43,7 +43,6 @@ export function VhsPlayer({ film }: { film: Film }) {
   const tv = useFullscreen(tvRef);
   const toggleFullscreen = tv.toggle;
 
-  useAmbienceHold(playing);
 
   useEffect(() => {
     const controller = new AbortController();

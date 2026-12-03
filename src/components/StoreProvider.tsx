@@ -10,6 +10,7 @@ import {
   isCursed,
   normaliseName,
   reducer as storeReducer,
+  shelvesLocked,
   type Action as StoreAction,
   type Blocked,
   type StoreState,
@@ -77,10 +78,19 @@ export interface StoreContextValue {
   now: Ms;
   /** The current rental is showing the cursed tape. */
   cursed: boolean;
+  /** A cursed tape is out and not yet watched to the end: nothing can be rented. */
+  locked: boolean;
   /** Returns false if the name is not 1 to 24 characters after trimming. */
   join(name: string): boolean;
-  rent(filmId: string): Blocked<"no-member" | "tape-out" | "unknown-film">;
+  rent(filmId: string): Blocked<"no-member" | "shelves-locked" | "tape-out" | "unknown-film">;
   finishCursed(): void;
+  /**
+   * The member left the page part-way through the cursed tape. Saved at once,
+   * not after the next render, because this runs while the page is unloading.
+   */
+  leaveCursed(): void;
+  /** The cursed tape is playing again after a rewind. */
+  startCursed(): void;
   returnTape(): Blocked<"no-rental" | "cursed-unwatched">;
   setOffset(offsetMs: Ms): void;
   tearUp(): void;
@@ -91,6 +101,10 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [{ ready, persistent, realNow, store }, dispatch] = useReducer(providerReducer, INITIAL);
   const backend = useRef<KeyValueStore | null>(null);
+  const latest = useRef(store);
+  useEffect(() => {
+    latest.current = store;
+  }, [store]);
 
   // Read localStorage once on the client, and again if another tab changes it.
   useEffect(() => {
@@ -143,9 +157,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const rent = useCallback(
-    (filmId: string): Blocked<"no-member" | "tape-out" | "unknown-film"> => {
+    (filmId: string): Blocked<"no-member" | "shelves-locked" | "tape-out" | "unknown-film"> => {
       if (!filmById(filmId)) return { ok: false, reason: "unknown-film" };
-      const allowed = canRent(store);
+      const allowed = canRent(store, storeNow(Date.now(), store.offsetMs));
       if (allowed.ok) send({ type: "rent", filmId, rentalId: randomRentalId() });
       return allowed;
     },
@@ -159,6 +173,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [send, store]);
 
   const finishCursed = useCallback(() => send({ type: "finishCursed" }), [send]);
+  const leaveCursed = useCallback(() => {
+    const next = storeReducer(latest.current, { type: "leaveCursed" });
+    if (next === latest.current) return;
+    latest.current = next;
+    if (backend.current) saveState(backend.current, next);
+    send({ type: "leaveCursed" });
+  }, [send]);
+  const startCursed = useCallback(() => send({ type: "startCursed" }), [send]);
   const setOffset = useCallback((offsetMs: Ms) => send({ type: "setOffset", offsetMs }), [send]);
 
   const tearUp = useCallback(() => {
@@ -173,14 +195,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       state: store,
       now,
       cursed: store.rental ? isCursed(store.rental, now) : false,
+      locked: shelvesLocked(store, now),
       join,
       rent,
       finishCursed,
+      leaveCursed,
+      startCursed,
       returnTape,
       setOffset,
       tearUp,
     }),
-    [ready, persistent, store, now, join, rent, finishCursed, returnTape, setOffset, tearUp],
+    [ready, persistent, store, now, join, rent, finishCursed, leaveCursed, startCursed, returnTape, setOffset, tearUp],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

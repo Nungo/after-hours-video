@@ -30,6 +30,11 @@ export interface Rental {
   lateRecorded: boolean;
   /** The cursed tape has been watched to the end, so it can be returned. */
   cursedWatched: boolean;
+  /**
+   * The member left the page part-way through the cursed tape, so it was
+   * rewound to 0:00. Shows "Be kind. Rewind." until it is played again.
+   */
+  cursedRewound: boolean;
 }
 
 export interface StoreState {
@@ -44,6 +49,10 @@ export type Action =
   | { type: "rent"; filmId: string; rentalId: string; now: Ms }
   | { type: "checkLate"; now: Ms }
   | { type: "finishCursed" }
+  /** Left the page part-way through the cursed tape: progress is lost and the tape is rewound. */
+  | { type: "leaveCursed" }
+  /** The cursed tape started playing again after a rewind. */
+  | { type: "startCursed" }
   | { type: "return"; now: Ms }
   | { type: "setOffset"; offsetMs: Ms }
   | { type: "tearUp" };
@@ -67,8 +76,18 @@ export function isCursed(rental: Rental, now: Ms): boolean {
 
 export type Blocked<R extends string> = { ok: true } | { ok: false; reason: R };
 
-export function canRent(state: StoreState): Blocked<"no-member" | "tape-out"> {
+/**
+ * The shelves are locked while a cursed tape is out and hasn't been watched
+ * to the end. Tearing up the card is the only other way out.
+ */
+export function shelvesLocked(state: StoreState, now: Ms): boolean {
+  const { rental } = state;
+  return rental !== null && isCursed(rental, now) && !rental.cursedWatched;
+}
+
+export function canRent(state: StoreState, now: Ms): Blocked<"no-member" | "shelves-locked" | "tape-out"> {
   if (!state.member) return { ok: false, reason: "no-member" };
+  if (shelvesLocked(state, now)) return { ok: false, reason: "shelves-locked" };
   if (state.rental) return { ok: false, reason: "tape-out" };
   return { ok: true };
 }
@@ -94,7 +113,7 @@ export function reducer(state: StoreState, action: Action): StoreState {
     }
 
     case "rent": {
-      if (!canRent(state).ok) return state;
+      if (!canRent(state, action.now).ok) return state;
       return {
         ...state,
         rental: {
@@ -104,6 +123,7 @@ export function reducer(state: StoreState, action: Action): StoreState {
           dueAt: dueTime(action.now),
           lateRecorded: false,
           cursedWatched: false,
+          cursedRewound: false,
         },
       };
     }
@@ -127,7 +147,19 @@ export function reducer(state: StoreState, action: Action): StoreState {
     case "finishCursed": {
       const { rental } = state;
       if (!rental || !rental.lateRecorded || rental.cursedWatched) return state;
-      return { ...state, rental: { ...rental, cursedWatched: true } };
+      return { ...state, rental: { ...rental, cursedWatched: true, cursedRewound: false } };
+    }
+
+    case "leaveCursed": {
+      const { rental } = state;
+      if (!rental || !rental.lateRecorded || rental.cursedWatched || rental.cursedRewound) return state;
+      return { ...state, rental: { ...rental, cursedRewound: true } };
+    }
+
+    case "startCursed": {
+      const { rental } = state;
+      if (!rental || !rental.cursedRewound) return state;
+      return { ...state, rental: { ...rental, cursedRewound: false } };
     }
 
     case "return": {
