@@ -33,7 +33,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Run `npm test` and `npm run test:tz`; all zones must pass.
   - _Requirements: 9.2, 9.3, 9.4_
 
-- [ ] 6. Storage and state reducer
+- [x] 6. Storage and state reducer
   - Implement `src/lib/storage.ts` (namespaced `ahv:` keys, versioned values, corrupt-value discard, in-memory fallback when localStorage is unavailable, `clearAll`).
   - Implement `src/lib/state.ts` reducer: `join`, `rent`, `checkLate`, `finishCursed`, `return`, `setOffset`, `tearUp`, with the preconditions in design.md.
   - Write `src/lib/state.test.ts` with properties 16 (late recorded once) and 17 (cursed return gate) and the one-tape-at-a-time rule.
