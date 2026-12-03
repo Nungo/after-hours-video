@@ -4,8 +4,8 @@ import { films } from "@/lib/catalogue";
 /** Every sound in /public/media/audio/, all from Pixabay under the Pixabay Content License. */
 const AUDIO = [
   { file: "ambience.mp3", use: "Store ambience loop", credit: "Music by kaveesha Senanayake (lofidreams)" },
-  { file: "tape-in.mp3", use: "Tape going into the deck", credit: "Ivan Selivanov (Audioknap)" },
-  { file: "tape-out.mp3", use: "Tape coming out of the deck", credit: "JustMusicOfficial" },
+  { file: "tape-in.mp3", use: "Tape going into the deck", credit: "Sound effect by EdR" },
+  { file: "tape-out.mp3", use: "Tape coming out of the deck", credit: "Sound effect by EdR" },
   { file: "door-bell.mp3", use: "Door bell when you step inside", credit: "Seiban Cuadrado" },
   { file: "tv-static.mp3", use: "Channel 13 static while off air", credit: "Monume" },
   { file: "music-box.mp3", use: "Music box under the cursed tape", credit: "Nikita Kondrashev (leberch)" },

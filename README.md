@@ -25,8 +25,8 @@ All sounds are from [Pixabay](https://pixabay.com), used under the [Pixabay Cont
 | File | Used for | Credit |
 |---|---|---|
 | `public/media/audio/ambience.mp3` | Store ambience loop | Music by kaveesha Senanayake (lofidreams), Pixabay |
-| `public/media/audio/tape-in.mp3` | Tape going into the deck | Ivan Selivanov (Audioknap), Pixabay |
-| `public/media/audio/tape-out.mp3` | Tape coming out of the deck | JustMusicOfficial, Pixabay |
+| `public/media/audio/tape-in.mp3` | Tape going into the deck | Sound effect by EdR, Pixabay |
+| `public/media/audio/tape-out.mp3` | Tape coming out of the deck | Sound effect by EdR, Pixabay |
 | `public/media/audio/door-bell.mp3` | Door bell when you step inside | Seiban Cuadrado, Pixabay |
 | `public/media/audio/tv-static.mp3` | Channel 13 static while off air | Monume, Pixabay |
 | `public/media/audio/music-box.mp3` | Music box under the cursed tape | Nikita Kondrashev (leberch), Pixabay |
