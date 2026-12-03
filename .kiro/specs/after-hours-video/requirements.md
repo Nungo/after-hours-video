@@ -101,11 +101,11 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 ### Requirement 6: Demo controls
 
-**User story:** As a judge, I want a hidden panel to fake the current time, so that I can see airtime and the late fee without waiting.
+**User story:** As a judge, I want a panel to fake the current time, so that I can see airtime and the late fee without waiting.
 
 #### Acceptance criteria
 
-1. THE demo panel SHALL be hidden by default and open with a keyboard shortcut (Shift+Alt+D) or by visiting any page with `?demo=1`.
+1. THE demo panel SHALL be closed by default and open with the "For judges: demo clock" button (Requirement 16), a keyboard shortcut (Shift+Alt+D), or by visiting any page with `?demo=1`.
 2. THE demo panel SHALL offer: jump to the next premiere, jump to the next repeat, jump past the due time (only when a tape is out), advance one hour, and reset to real time.
 3. THE demo panel SHALL change only the store clock offset; it SHALL NOT edit the rental, member or late history directly.
 4. WHEN a jump is applied, every time-dependent view (shelf label, player, Channel 13, late check) SHALL update within one second without a reload.
@@ -179,7 +179,7 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 3. THE sound preference SHALL be remembered in localStorage and cleared by "Tear up card".
 4. THE app SHALL load audio from `/public/media/audio/` (`ambience.mp3`, `tape-in.mp3`, `tape-out.mp3`, `door-bell.mp3`, `tv-static.mp3`, `music-box.mp3`), and SHALL make no audio requests while sound is off.
 5. IF an audio file is missing or cannot play, or the browser blocks audio, THEN THE app SHALL carry on silently with no visible error.
-6. WHILE a film, broadcast or the cursed tape is playing, THE ambience SHALL pause, and SHALL resume afterwards. It SHALL also pause while the tab is hidden.
+6. THE ambience SHALL play only on the shop floor (the shelves and the counter), not in the player or on Channel 13, and SHALL pause while the tab is hidden. (Superseded in detail by Requirement 14.)
 7. THE Credits screen and README SHALL have an Audio section crediting Pixabay and the Pixabay Content License, and naming the creator of every sound file.
 
 ### Requirement 13: Fullscreen, tomorrow's listing and sound design
@@ -205,3 +205,42 @@ Sound design (all sounds follow Requirement 12: off by default, behind the toggl
 7. WHILE Channel 13 is off air (static and countdown), THE app SHALL loop `tv-static.mp3` quietly, and SHALL stop it when the broadcast starts.
 8. WHILE the cursed tape is playing, THE app SHALL loop `music-box.mp3` quietly under it, and SHALL stop it when the tape is paused or finished.
 9. WHILE a scene loop (static or music box) plays, THE store ambience SHALL pause. Scene loops SHALL also pause while the tab is hidden.
+
+### Requirement 14: Sound feel
+
+**User story:** As a member with sound on, I want the background sound to drift in and out and pick up where it left off, so that it feels like a room and not a playlist restarting.
+
+#### Acceptance criteria
+
+1. EVERY looping sound (ambience, TV static, music box) SHALL fade in and fade out over about 1.5 seconds instead of starting or stopping abruptly. One-shot effects (door bell, tape in, tape out) are not faded.
+2. WHEN a loop stops and later starts again, THE app SHALL resume it from the position where it paused, never from the beginning. This SHALL hold after demo clock jumps, moves between pages (including full page loads and reloads in the same tab) and tab switches.
+3. THE store ambience SHALL play at about 15% volume, and only while the shelves or the counter (joining, card issued) are shown. It SHALL fade out in the player, on Channel 13 and on the Credits page.
+4. WHILE the TV static or the music box plays, THE store ambience SHALL stay silent.
+5. THE repository SHALL NOT contain `.DS_Store` files, and `.gitignore` SHALL ignore them.
+
+### Requirement 15: The cursed tape won't let you look away
+
+**User story:** As the store, I want the cursed tape to notice when the member stops watching, so that the late fee has to be paid in full.
+
+#### Acceptance criteria
+
+1. WHEN the member switches tab, minimises the window or moves focus to another window while the cursed tape is playing, THE tape SHALL pause. Time spent away SHALL NOT count as watched.
+2. WHEN the member comes back after the tape paused this way, THE TV SHALL show "You looked away, [name]." in the on-screen display style, and THE app SHALL announce the same words to screen readers. The message SHALL stay until the member presses Play. Looking away while the tape is already paused has no consequence.
+3. Progress through the cursed tape SHALL be kept only while the member stays on the page. WHEN the member leaves the player part-way through (another page, a reload or closing the tab), THE tape SHALL rewind to 0:00.
+4. WHEN the member next opens a tape rewound this way, THE TV SHALL show "Be kind. Rewind." until it is played, and the note under the TV (linked to the Play button) SHALL say why.
+5. WHILE a cursed tape is out and has not been watched to the end, THE shelves SHALL be locked: every box dimmed, no box rentable, and the message "Finish your tape, [name]." shown above the shelf with a link to the player.
+6. Keyboard and screen reader users SHALL get the same lock message: each tape box SHALL reference it (`aria-describedby`), and the Rent button on the back of any box SHALL be disabled with the same words as its reason.
+7. WHEN the cursed tape has been watched to the end, THE shelves SHALL unlock (renting still waits for the return, as in Requirement 3.2).
+8. "Tear up card" SHALL keep working while the shelves are locked, and SHALL be the only way out other than watching the tape.
+9. These rules SHALL be covered by property or unit tests: shelf lock exactly while cursed and unwatched, tear-up always escapes, rewind on leaving, rewind never unlocking, playback time only counting while playing, and looking away pausing.
+
+### Requirement 16: Judge access to the demo clock
+
+**User story:** As a judge, I want an obvious way to reach the demo clock and a short script to follow, so that I can see the whole store in two minutes.
+
+#### Acceptance criteria
+
+1. EVERY page SHALL show a small, clearly labelled "For judges: demo clock" button fixed at the bottom of the screen that opens and closes the demo panel. Its accessible name SHALL be its visible text, and it SHALL expose whether the panel is open (`aria-expanded`).
+2. THE button SHALL NOT cover the phone rental bar; it SHALL sit above it while the bar is shown.
+3. THE Shift+Alt+D shortcut and `?demo=1` SHALL keep working.
+4. README.md SHALL have a "How to judge this in 2 minutes" section near the top covering: join, rent, play, open the demo clock, jump to the 20:00 premiere, jump past due, watch the cursed tape, return it.
