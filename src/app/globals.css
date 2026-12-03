@@ -284,6 +284,22 @@ body {
   transform: translateY(-6px);
 }
 
+/* Shelves locked until the cursed tape is watched: every box dimmed, no lift. */
+.tape-box--locked {
+  filter: grayscale(0.85) brightness(0.45);
+}
+.tape-box--locked:hover,
+.tape-box--locked:focus-visible {
+  transform: none;
+  filter: grayscale(0.6) brightness(0.6);
+}
+
+.shelf-lock {
+  border: 1px dashed var(--color-crt-amber);
+  background: rgb(0 0 0 / 0.75);
+  color: var(--color-crt-amber);
+}
+
 .tape-box[aria-pressed="true"] {
   transform: translateY(-12px);
 }
@@ -484,6 +500,30 @@ body {
   padding: 0 0.3em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* "For judges: demo clock": small, plain and always findable at the bottom of every page. */
+.judge-btn {
+  border: 1px solid var(--color-crt-amber);
+  background: rgb(10 11 10 / 0.92);
+  color: var(--color-crt-amber);
+  font-family: var(--font-osd);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.55rem;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.6);
+}
+.judge-btn:hover,
+.judge-btn[aria-expanded="true"] {
+  background: var(--color-crt-amber);
+  color: var(--color-void);
+}
+
+/* A message printed on the TV itself ("You looked away", "Be kind. Rewind."). */
+.osd-notice {
+  background: rgb(0 0 0 / 0.82);
+  padding: 0.15em 0.6em;
 }
 
 .osd-fade {

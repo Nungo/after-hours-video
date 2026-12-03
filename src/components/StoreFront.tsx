@@ -6,7 +6,7 @@ import { MemberCard } from "./MemberCard";
 import { MemberStrip } from "./MemberStrip";
 import { RentalPanel } from "./RentalPanel";
 import { Shelf } from "./Shelf";
-import { useDoorBell } from "./SoundProvider";
+import { useDoorBell, useStoreAmbience } from "./SoundProvider";
 import { useStore } from "./StoreProvider";
 import { TapeDetail, TapeSheet } from "./TapeDetail";
 import { TearUpCard } from "./TearUpCard";
@@ -27,6 +27,7 @@ export function StoreFront() {
 
   // Stepping onto the shop floor rings the door bell (once per visit).
   const ringDoorBell = useDoorBell();
+  useStoreAmbience();
   const hasMember = member !== null;
   useEffect(() => {
     if (hasMember) ringDoorBell();
@@ -57,7 +58,8 @@ export function StoreFront() {
       </div>
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div>
+        {/* min-w-0: without it the phone swipe row stretches this grid column to its full scroll width. */}
+        <div className="min-w-0">
           <Shelf selectedId={selected} onSelect={select} />
           <TapeDetail ref={detail} filmId={selected} />
         </div>

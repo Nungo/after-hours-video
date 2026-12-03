@@ -1,11 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useReducer, useRef, useState } from "react";
 import { cursedTape, filmById } from "@/lib/catalogue";
 import { formatDueShort, formatTapePosition } from "@/lib/format";
 import type { Member, Rental } from "@/lib/state";
+import { isFinished, startPlayback, stepPlayback, type CursedPlayback, type PlaybackEvent } from "@/lib/cursed";
 import { cueAt, fillCues, parseVtt, type Cue } from "@/lib/vtt";
-import { useAmbienceHold, useSound, useSoundLoop } from "./SoundProvider";
+import { useAnnounce } from "./Announcer";
+import { useSound, useSoundLoop } from "./SoundProvider";
 import { DeckGlyph } from "./DeckGlyph";
 import { Static } from "./Static";
 import { useStore } from "./StoreProvider";
@@ -18,42 +20,45 @@ const TICK_MS = 100;
 /**
  * The late fee. A short tape (under 45 s) that has to be watched to the end
  * before it can be returned: play and pause only, no seeking, captions always
- * on. Time only counts while it is playing and the tab is visible. The
+ * on. Time only counts while it plays (rules in lib/cursed.ts). Looking away
+ * pauses it; leaving the page part-way rewinds it to 0:00. The
  * placeholder has no footage, so the picture is drawn here; when the
  * catalogue gives a `src`, that footage plays under the same captions.
  */
 export function CursedTape({ member, rental }: { member: Member; rental: Rental }) {
   const tape = cursedTape();
-  const { finishCursed } = useStore();
+  const { finishCursed, leaveCursed, startCursed } = useStore();
   const { play: playSound } = useSound();
+  const announce = useAnnounce();
   const lateTitle = filmById(rental.filmId)?.title ?? "your tape";
   const duration = tape.durationSec;
 
   const [cues, setCues] = useState<Cue[]>([]);
-  const [elapsed, setElapsed] = useState(rental.cursedWatched ? duration : 0);
-  const [playing, setPlaying] = useState(false);
+  const [pb, step] = useReducer(
+    (state: CursedPlayback, event: PlaybackEvent) => stepPlayback(state, event, duration),
+    undefined,
+    () => startPlayback(duration, rental.cursedWatched),
+  );
   const [inserted, setInserted] = useState(false);
+  const noteId = useId();
   const video = useRef<HTMLVideoElement>(null);
   const tvRef = useRef<HTMLDivElement>(null);
   const tv = useFullscreen(tvRef);
-  const elapsedRef = useRef(elapsed);
-  const finished = elapsed >= duration;
+  const { elapsed, playing, lookedAway } = pb;
+  const finished = isFinished(pb, duration);
+  const rewound = rental.cursedRewound && elapsed === 0 && !playing;
 
-  /** Moves the tape position; reaching the end stops it and unlocks the return, once. */
-  const advanceTo = useRef<(t: number) => void>(() => {});
+  // Latest values for the window listeners and the unmount check.
+  const latest = useRef({ pb, watched: rental.cursedWatched, leaveCursed });
   useEffect(() => {
-    advanceTo.current = (t: number) => {
-      const next = Math.min(duration, t);
-      elapsedRef.current = next;
-      setElapsed(next);
-      if (next >= duration) {
-        setPlaying(false);
-        if (!rental.cursedWatched) finishCursed();
-      }
-    };
+    latest.current = { pb, watched: rental.cursedWatched, leaveCursed };
   });
 
-  useAmbienceHold(playing);
+  // Reaching the end unlocks the return (and the shelves), once.
+  useEffect(() => {
+    if (finished && !rental.cursedWatched) finishCursed();
+  }, [finished, rental.cursedWatched, finishCursed]);
+
   // A music box plays quietly under the tape while it runs.
   useSoundLoop("music-box", playing);
 
@@ -72,46 +77,78 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
     let last = performance.now();
     const id = window.setInterval(() => {
       const t = performance.now();
-      const delta = t - last;
+      step({ type: "tick", seconds: (t - last) / 1000 });
       last = t;
-      if (document.visibilityState !== "visible") return;
-      advanceTo.current(elapsedRef.current + delta / 1000);
     }, TICK_MS);
     return () => window.clearInterval(id);
   }, [playing, tape.src]);
 
-  // Hidden tab: footage pauses too, so leaving doesn't count as watching.
+  // Footage follows the playback state.
   useEffect(() => {
-    if (!tape.src) return;
-    const onHide = () => {
-      if (document.visibilityState !== "visible") video.current?.pause();
+    const v = video.current;
+    if (!v) return;
+    if (playing) v.play().catch(() => step({ type: "pause" }));
+    else v.pause();
+  }, [playing]);
+
+  // You can't look away. Hiding the tab or leaving the window pauses it, and
+  // the TV says so when the member comes back.
+  useEffect(() => {
+    const lookAway = () => step({ type: "lookAway" });
+    const onVisibility = () => {
+      if (document.visibilityState !== "visible") lookAway();
+      else if (latest.current.pb.lookedAway) announce(`You looked away, ${member.name}.`);
     };
-    document.addEventListener("visibilitychange", onHide);
-    return () => document.removeEventListener("visibilitychange", onHide);
-  }, [tape.src]);
+    const onFocus = () => {
+      if (latest.current.pb.lookedAway) announce(`You looked away, ${member.name}.`);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("blur", lookAway);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", lookAway);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [announce, member.name]);
+
+  // Progress is only kept while the member stays on the page. Leaving part-way
+  // (another page, a reload, closing the tab) rewinds the tape.
+  useEffect(() => {
+    const leave = () => {
+      const { pb: now, watched, leaveCursed: rewind } = latest.current;
+      if (watched || now.elapsed <= 0 || now.elapsed >= duration) return;
+      rewind();
+      // With cacheComponents the page can be kept in a hidden <Activity> and
+      // shown again with its state, so reset the tape here, not on mount.
+      step({ type: "rewind" });
+    };
+    window.addEventListener("pagehide", leave);
+    return () => {
+      window.removeEventListener("pagehide", leave);
+      leave();
+    };
+  }, [duration]);
 
   const toggle = useCallback(() => {
-    if (finished) {
-      elapsedRef.current = 0;
-      setElapsed(0);
-      if (video.current) video.current.currentTime = 0;
-    }
     if (!inserted) {
       playSound("tape-in");
       setInserted(true);
     }
-    const next = finished ? true : !playing;
-    setPlaying(next);
-    if (video.current) {
-      if (next) video.current.play().catch(() => setPlaying(false));
-      else video.current.pause();
+    if (playing) {
+      step({ type: "pause" });
+      return;
     }
-  }, [finished, inserted, playSound, playing]);
+    if (finished && video.current) video.current.currentTime = 0;
+    if (rental.cursedRewound) startCursed();
+    step({ type: "play" });
+  }, [finished, inserted, playSound, playing, rental.cursedRewound, startCursed]);
 
   useDeckKeys((key) => (key === "fullscreen" ? tv.toggle() : toggle()), ["toggle", "fullscreen"]);
 
   const cue = cueAt(cues, elapsed);
   const seconds = Math.floor(elapsed);
+  const notice = lookedAway ? `You looked away, ${member.name}.` : rewound ? "Be kind. Rewind." : null;
 
   return (
     <div ref={tvRef} className={tv.active ? "tv-full" : undefined}>
@@ -124,8 +161,8 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
               playsInline
               className="crt-video"
               aria-label={tape.title}
-              onTimeUpdate={(e) => advanceTo.current(e.currentTarget.currentTime)}
-              onEnded={() => advanceTo.current(duration)}
+              onTimeUpdate={(e) => step({ type: "tick", seconds: e.currentTarget.currentTime - elapsed })}
+              onEnded={() => step({ type: "tick", seconds: duration })}
               onSeeking={(e) => {
                 // No skipping ahead.
                 if (e.currentTarget.currentTime > elapsed + 0.5) e.currentTarget.currentTime = elapsed;
@@ -158,7 +195,13 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
             <span className="osd-chip">{formatTapePosition(elapsed)}</span>
           </div>
 
-          {cue && (
+          {notice && (
+            <p className="osd absolute inset-x-0 top-[38%] z-[8] text-center text-[clamp(1.1rem,3.4vw,2.4rem)]" aria-hidden="true">
+              <span className="osd-chip osd-notice">{notice}</span>
+            </p>
+          )}
+
+          {cue && !notice && (
             <p className="caption-bar" aria-live="polite">
               {cue.text}
             </p>
@@ -167,7 +210,14 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
       </div>
 
       <div className="tv-controls mt-4 flex flex-wrap items-center gap-4">
-        <button type="button" autoFocus className="btn btn-primary deck-btn" onClick={toggle} aria-keyshortcuts="Space">
+        <button
+          type="button"
+          autoFocus
+          className="btn btn-primary deck-btn"
+          onClick={toggle}
+          aria-keyshortcuts="Space"
+          aria-describedby={noteId}
+        >
           <DeckGlyph name={playing ? "pause" : "play"} />
           {playing ? "Pause" : finished ? "Watch again" : "Play"}
         </button>
@@ -187,10 +237,14 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
         </span>
         <FullscreenButton active={tv.active} onClick={tv.toggle} />
       </div>
-      <p className="tv-note mt-3 text-tube-dim">
+      <p id={noteId} className={`tv-note mt-3 ${notice ? "text-crt-amber" : "text-tube-dim"}`}>
         {finished || rental.cursedWatched
           ? `It's over, ${member.name}. You can bring it back now.`
-          : `No rewinding. No fast-forward. Watch it to the end, ${member.name}.`}
+          : lookedAway
+            ? `You looked away, ${member.name}. Press Play. It waits for you.`
+            : rewound
+              ? `Be kind. Rewind. You left before the end, ${member.name}, so it starts again from 0:00.`
+              : `No rewinding. No fast-forward. Don't look away. Watch it to the end, ${member.name}.`}
       </p>
     </div>
   );

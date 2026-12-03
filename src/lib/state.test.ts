@@ -7,6 +7,7 @@ import {
   isCursed,
   normaliseName,
   reducer,
+  shelvesLocked,
   type Action,
   type StoreState,
 } from "./state";
@@ -33,6 +34,8 @@ const actionArb: fc.Arbitrary<Action> = fc.oneof(
   }),
   fc.record({ type: fc.constant("checkLate" as const), now: instant }),
   fc.constant({ type: "finishCursed" as const }),
+  fc.constant({ type: "leaveCursed" as const }),
+  fc.constant({ type: "startCursed" as const }),
   fc.record({ type: fc.constant("return" as const), now: instant }),
   fc.record({ type: fc.constant("setOffset" as const), offsetMs: fc.integer({ min: -48 * HOUR, max: 48 * HOUR }) }),
 );
@@ -64,7 +67,7 @@ describe("membership", () => {
 
 describe("rentals", () => {
   it("needs a card to rent", () => {
-    expect(canRent(EMPTY_STATE)).toEqual({ ok: false, reason: "no-member" });
+    expect(canRent(EMPTY_STATE, T0)).toEqual({ ok: false, reason: "no-member" });
     expect(reducer(EMPTY_STATE, { type: "rent", filmId: "a", rentalId: "r", now: T0 })).toBe(EMPTY_STATE);
   });
 
@@ -86,7 +89,7 @@ describe("rentals", () => {
           s = reducer(s, a);
           if (a.type === "rent" && before.rental) {
             expect(s).toBe(before);
-            expect(canRent(before)).toEqual({ ok: false, reason: "tape-out" });
+            expect(canRent(before, a.now).ok).toBe(false);
           }
           // The rental only changes identity by being returned first.
           if (before.rental && s.rental) expect(s.rental.rentalId).toBe(before.rental.rentalId);
@@ -187,5 +190,73 @@ describe("late fee", () => {
       s = reducer(s, { type: "rent", filmId: "a", rentalId: `r${i + 2}`, now: due + 3 });
     }
     expect(s.member!.lateHistory.map((r) => r.rentalId)).toEqual(["r1", "r2", "r3"]);
+  });
+});
+
+describe("cursed tape consequences", () => {
+  const late = (): StoreState => reducer(rented(), { type: "checkLate", now: T0 + 48 * HOUR });
+  const lateAt = T0 + 48 * HOUR;
+
+  it("18. locks the shelves exactly while a cursed tape is out and unwatched", () => {
+    fc.assert(
+      fc.property(fc.array(actionArb, { maxLength: 40 }), instant, (actions, now) => {
+        let s = joined();
+        for (const a of actions) s = reducer(s, a);
+        const expected = s.rental !== null && isCursed(s.rental, now) && !s.rental.cursedWatched;
+        expect(shelvesLocked(s, now)).toBe(expected);
+        if (expected) {
+          expect(canRent(s, now)).toEqual({ ok: false, reason: "shelves-locked" });
+          expect(reducer(s, { type: "rent", filmId: "a", rentalId: "x", now })).toBe(s);
+        }
+      }),
+      RUNS,
+    );
+  });
+
+  it("18. unlocks the shelves once the tape is watched, and renting needs the return", () => {
+    const watched = reducer(late(), { type: "finishCursed" });
+    expect(shelvesLocked(late(), lateAt)).toBe(true);
+    expect(shelvesLocked(watched, lateAt)).toBe(false);
+    expect(canRent(watched, lateAt)).toEqual({ ok: false, reason: "tape-out" });
+    const back = reducer(watched, { type: "return", now: lateAt });
+    expect(canRent(back, lateAt)).toEqual({ ok: true });
+  });
+
+  it("19. tearing up the card is always a way out", () => {
+    fc.assert(
+      fc.property(fc.array(actionArb, { maxLength: 40 }), instant, (actions, now) => {
+        let s = late();
+        for (const a of actions) s = reducer(s, a);
+        const fresh = reducer(reducer(s, { type: "tearUp" }), { type: "join", name: "Alex", number: "0013-1998", now });
+        expect(shelvesLocked(fresh, now)).toBe(false);
+        expect(canRent(fresh, now)).toEqual({ ok: true });
+      }),
+      RUNS,
+    );
+  });
+
+  it("20. leaving part-way rewinds an unwatched cursed tape, and playing again clears it", () => {
+    const left = reducer(late(), { type: "leaveCursed" });
+    expect(left.rental?.cursedRewound).toBe(true);
+    // Idempotent, and never on a watched or on-time tape.
+    expect(reducer(left, { type: "leaveCursed" })).toBe(left);
+    expect(reducer(rented(), { type: "leaveCursed" })).toEqual(rented());
+    const watched = reducer(late(), { type: "finishCursed" });
+    expect(reducer(watched, { type: "leaveCursed" })).toBe(watched);
+    // Playing again clears the message; finishing also clears it.
+    expect(reducer(left, { type: "startCursed" }).rental?.cursedRewound).toBe(false);
+    expect(reducer(left, { type: "finishCursed" }).rental?.cursedRewound).toBe(false);
+  });
+
+  it("20. a rewind never unlocks the shelves or the return", () => {
+    fc.assert(
+      fc.property(fc.array(fc.constantFrom<Action>({ type: "leaveCursed" }, { type: "startCursed" }), { maxLength: 20 }), (acts) => {
+        let s = late();
+        for (const a of acts) s = reducer(s, a);
+        expect(shelvesLocked(s, lateAt)).toBe(true);
+        expect(canReturn(s, lateAt)).toEqual({ ok: false, reason: "cursed-unwatched" });
+      }),
+      RUNS,
+    );
   });
 });
