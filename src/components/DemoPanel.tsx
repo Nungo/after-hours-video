@@ -23,6 +23,7 @@ export function DemoPanel() {
   const [toggled, setToggled] = useState<boolean | null>(null);
   const [message, setMessage] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
   const open = toggled ?? fromUrl;
 
   useEffect(() => {
@@ -37,7 +38,14 @@ export function DemoPanel() {
   }, []);
 
   useEffect(() => {
-    if (open) heading.current?.focus();
+    if (open) {
+      const active = document.activeElement;
+      returnFocus.current = active instanceof HTMLElement && active !== document.body ? active : null;
+      heading.current?.focus();
+    } else if (returnFocus.current?.isConnected) {
+      returnFocus.current.focus();
+      returnFocus.current = null;
+    }
   }, [open]);
 
   if (!ready) return null;

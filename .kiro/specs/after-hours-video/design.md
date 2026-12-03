@@ -242,7 +242,10 @@ Opened with Shift+Alt+D or `?demo=1`; Esc or Close hides it. A small fixed panel
 
 - All controls are native `<button>`, `<input>` and `<a>` elements with visible focus rings in tube green.
 - Effects never sit under body text at an opacity that drops contrast below AA. Text panels get a solid backing.
-- One polite `aria-live` region announces greetings, the due-time reminder, late notices and the countdown (minute granularity).
+- One polite `aria-live` region (`AnnouncerProvider`) speaks changes that happen while the page is open: the due reminder at 1 hour and 10 minutes before the due time, the late notice when a tape turns cursed, and the Channel 13 countdown on arrival, at 60, 30, 10, 5 and 1 minutes, and when the broadcast goes live. State already shown at page load isn't repeated; greetings are the page's `h1`. Smaller `role="status"` regions confirm rents, returns and demo jumps next to the control that caused them.
+- When an action removes the control that had focus, focus moves somewhere sensible: the tape heading after renting, the "On loan" heading after a counter return, the "deck is empty" heading after a player return, `#main` after "Step inside", and back to the previous control when the demo panel closes.
+- Button names match their visible text (WCAG 2.5.3); decorative parts of tape boxes are hidden from assistive tech.
+- On-screen-display text sits on a 65% black backing (`.osd-chip`), so it keeps at least 6.8:1 even over white static.
 - `CursedTape` renders VTT captions on screen by default, and also exposes them via `<track kind="captions">` once real footage exists.
 
 ## Error handling

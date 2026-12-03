@@ -106,7 +106,9 @@ export function VhsPlayer({ film }: { film: Film }) {
       <div className="crt">
         <div className="crt-screen">
           {src === undefined && (
-            <p className="osd osd-layer flex items-center justify-center">Loading tape...</p>
+            <p className="osd osd-layer flex items-center justify-center">
+              <span className="osd-chip">Loading tape...</span>
+            </p>
           )}
 
           {embed && (
@@ -138,16 +140,20 @@ export function VhsPlayer({ film }: { film: Film }) {
               />
               <div className="osd osd-layer flex flex-col justify-between" aria-hidden="true">
                 <div className={`osd-fade flex justify-between ${osdVisible ? "opacity-100" : "opacity-0"}`}>
-                  <span>
+                  <span className={osd ? "osd-chip" : undefined}>
                     {osd && (
                       <>
                         {osd.label} <DeckGlyph name={osd.glyph} />
                       </>
                     )}
                   </span>
-                  <span>{formatTapePosition(position)}</span>
+                  <span className="osd-chip">{formatTapePosition(position)}</span>
                 </div>
-                {stalled && playing && <p className="text-center">Tracking...</p>}
+                {stalled && playing && (
+                  <p className="text-center">
+                    <span className="osd-chip">Tracking...</span>
+                  </p>
+                )}
                 <span />
               </div>
             </>

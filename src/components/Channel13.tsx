@@ -3,14 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { embedUrl, resolveMp4 } from "@/lib/archive";
 import { filmById, runtimeOf, schedule, type Film } from "@/lib/catalogue";
-import { formatClock, formatTapePosition } from "@/lib/format";
+import { formatClock, formatTapePosition, formatTimeLeft } from "@/lib/format";
 import { airingsForNight, channelStatus, formatCountdown, titleForNight, type Airing, type Ms } from "@/lib/time";
+import { useAnnounce } from "./Announcer";
 import { useAmbienceHold } from "./SoundProvider";
 import { Static } from "./Static";
 import { useStore } from "./StoreProvider";
 
 const RESYNC_SECONDS = 5;
 const slotName = (a: Airing) => (a.slot === "premiere" ? "Premiere" : "Repeat");
+
+/** Minutes before an airing at which the countdown is spoken (no more than once a minute). */
+const SPOKEN_MINUTES = new Set([60, 30, 10, 5, 1]);
 
 /** Channel 13: one film a night at 20:00, repeated at 23:00. Static and a countdown otherwise. */
 export function Channel13() {
@@ -19,6 +23,23 @@ export function Channel13() {
   const night = status.kind === "on-air" ? status.airing.night : status.next.night;
   const tonight = filmById(titleForNight(night, schedule().epoch, schedule().rotation))!;
   const [premiere, repeat] = airingsForNight(night, tonight.runtime);
+
+  // Screen reader announcements: the state on arrival, a few countdown points, and going live.
+  const announce = useAnnounce();
+  const spoken = useRef<string | null>(null);
+  const title = filmById(status.filmId)!.title;
+  const minutesLeft = status.kind === "off-air" ? Math.ceil(status.countdownMs / 60_000) : 0;
+  const key = status.kind === "on-air" ? `live:${status.airing.start}` : `next:${status.next.start}:${minutesLeft}`;
+  const message =
+    status.kind === "on-air"
+      ? `Now on Channel 13, live: ${title}, ${slotName(status.airing).toLowerCase()}.`
+      : `Next on Channel 13: ${title}, ${slotName(status.next).toLowerCase()} at ${formatClock(status.next.start)}, in ${formatTimeLeft(status.countdownMs)}.`;
+  useEffect(() => {
+    if (key === spoken.current) return;
+    const first = spoken.current === null;
+    spoken.current = key;
+    if (first || key.startsWith("live:") || SPOKEN_MINUTES.has(minutesLeft)) announce(message);
+  }, [key, message, minutesLeft, announce]);
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pt-4 pb-20 sm:px-8">
@@ -63,8 +84,8 @@ function OffAir({ film, next, countdownMs, now }: { film: Film; next: Airing; co
       </div>
       <div className="osd osd-layer flex flex-col justify-between">
         <div className="flex justify-between" aria-hidden="true">
-          <span>CH 13</span>
-          <span>{formatClock(now)}</span>
+          <span className="osd-chip">CH 13</span>
+          <span className="osd-chip">{formatClock(now)}</span>
         </div>
         <div className="mx-auto bg-black/80 px-[1.2em] py-[0.8em] text-center">
           <p className="text-[0.75em] tracking-[0.3em]">Next on Channel 13</p>
@@ -164,15 +185,15 @@ function Broadcast({ film, airing, now }: { film: Film; airing: Airing; now: Ms 
 
       <div className="osd osd-layer flex flex-col justify-between">
         <div className="flex justify-between" aria-hidden="true">
-          <span>CH 13</span>
-          <span>{formatClock(now)}</span>
+          <span className="osd-chip">CH 13</span>
+          <span className="osd-chip">{formatClock(now)}</span>
         </div>
         <div className="flex items-end justify-between gap-4">
-          <span>
+          <span className="osd-chip">
             <span className="inline-block h-[0.55em] w-[0.55em] rounded-full bg-[#ff5a52] align-[0.05em]" aria-hidden="true" />{" "}
             Live &middot; {slotName(airing)}
           </span>
-          <span className="text-right text-[0.75em]">{film.title}</span>
+          <span className="osd-chip text-right text-[0.75em]">{film.title}</span>
         </div>
       </div>
 
@@ -184,7 +205,9 @@ function Broadcast({ film, airing, now }: { film: Film; airing: Airing; now: Ms 
         </div>
       )}
       {ended && (
-        <p className="osd absolute inset-x-0 top-1/2 z-[8] -translate-y-1/2 text-center">Please stand by</p>
+        <p className="osd absolute inset-x-0 top-1/2 z-[8] -translate-y-1/2 text-center">
+          <span className="osd-chip">Please stand by</span>
+        </p>
       )}
       {embed && (
         <p className="absolute inset-x-0 bottom-0 z-[8] bg-black/85 px-3 py-1 text-center text-base text-tube">

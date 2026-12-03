@@ -174,7 +174,6 @@ export function SoundToggle() {
     <button
       type="button"
       aria-pressed={enabled}
-      aria-label="Sound"
       onClick={toggle}
       className={`btn px-3 py-0.5 text-base ${enabled ? "btn-primary" : ""}`}
     >

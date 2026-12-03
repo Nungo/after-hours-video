@@ -145,11 +145,11 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
           )}
 
           <div className="osd osd-layer flex justify-between" aria-hidden="true">
-            <span>
+            <span className="osd-chip">
               {playing ? "Play" : finished ? "Stop" : "Pause"}{" "}
               <DeckGlyph name={playing ? "play" : finished ? "stop" : "pause"} />
             </span>
-            <span>{formatTapePosition(elapsed)}</span>
+            <span className="osd-chip">{formatTapePosition(elapsed)}</span>
           </div>
 
           {cue && (

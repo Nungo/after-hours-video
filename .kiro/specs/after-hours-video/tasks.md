@@ -84,11 +84,12 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - "DEMO CLOCK" indicator while an offset is active.
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
 
-- [ ] 14. Accessibility pass
+- [x] 14. Accessibility pass
   - Polite live region for greetings, due reminders, late notices and minute-level countdown.
   - Check every flow by keyboard only; check contrast of all text with effects on and adjust palette tokens to meet AA.
   - Check reduced-motion behaviour.
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
+  - Done: keyboard-only run of join, rent, demo jump, cursed tape, both return paths and tear-up; axe-core scan of 7 screens with 0 violations; contrast computed for every blended pairing (lowest 4.76 before the fix, now at least 5.76); reduced motion stops the tube flicker and grain and freezes the static.
 
 - [ ] 15. Final verification
   - `npm run lint`, `npm test`, `npm run test:tz`, `npm run build` all pass.

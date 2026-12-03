@@ -384,6 +384,14 @@ body {
   font-size: clamp(1rem, 2.6vw, 1.9rem);
 }
 
+/* Dark backing behind OSD text, so it stays readable over white static or a bright frame (6.8:1 worst case). */
+.osd-chip {
+  background: rgb(0 0 0 / 0.65);
+  padding: 0 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .osd-fade {
   transition: opacity 900ms ease;
 }

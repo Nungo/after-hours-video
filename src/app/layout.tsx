@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Effects } from "@/components/Effects";
+import { AnnouncerProvider } from "@/components/Announcer";
 import { DemoPanel } from "@/components/DemoPanel";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SoundProvider } from "@/components/SoundProvider";
@@ -24,11 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <StoreProvider>
           <SoundProvider>
-            <SiteHeader />
-            <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-              {children}
-            </main>
-            <DemoPanel />
+            <AnnouncerProvider>
+              <SiteHeader />
+              <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+                {children}
+              </main>
+              <DemoPanel />
+            </AnnouncerProvider>
           </SoundProvider>
         </StoreProvider>
         <Effects />

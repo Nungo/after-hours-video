@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { cursedTape, filmById } from "@/lib/catalogue";
 import { formatDueShort, formatTimeLeft } from "@/lib/format";
 import { timeUntilDue } from "@/lib/time";
@@ -16,6 +16,7 @@ export function RentalPanel() {
   const onDeck = usePathname() === "/tape";
   const [notice, setNotice] = useState("");
   const reasonId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
   const member = state.member;
   const rental = state.rental;
   if (!member) return null;
@@ -24,7 +25,7 @@ export function RentalPanel() {
 
   return (
     <section aria-labelledby={`${reasonId}-h`} className="panel px-5 py-4">
-      <h2 id={`${reasonId}-h`} className="text-lg tracking-[0.25em] text-tube-dim uppercase">
+      <h2 id={`${reasonId}-h`} ref={heading} tabIndex={-1} className="text-lg tracking-[0.25em] text-tube-dim uppercase">
         On loan
       </h2>
 
@@ -78,6 +79,7 @@ export function RentalPanel() {
               if (result.ok) {
                 play("tape-out");
                 setNotice(`Returned. Thanks, ${member.name}.`);
+                requestAnimationFrame(() => heading.current?.focus());
               }
             }}
           >

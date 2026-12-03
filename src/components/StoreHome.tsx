@@ -14,7 +14,17 @@ export function MemberGate({ children }: { children: ReactNode }) {
   const [justJoined, setJustJoined] = useState(false);
 
   if (!state.member) return <Counter onJoined={() => setJustJoined(true)} />;
-  if (justJoined) return <CardIssued onContinue={() => setJustJoined(false)} />;
+  if (justJoined) {
+    return (
+      <CardIssued
+        onContinue={() => {
+          setJustJoined(false);
+          // The button is about to disappear; start keyboard users at the top of the content.
+          requestAnimationFrame(() => document.getElementById("main")?.focus());
+        }}
+      />
+    );
+  }
   return <>{children}</>;
 }
 
