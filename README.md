@@ -20,13 +20,16 @@ The cursed tape is original work made for After Hours Video.
 
 ### Audio
 
-Store ambience and tape sounds are from [Pixabay](https://pixabay.com), used under the [Pixabay Content License](https://pixabay.com/service/license-summary/). Sound is off until you turn it on.
+All sounds are from [Pixabay](https://pixabay.com), used under the [Pixabay Content License](https://pixabay.com/service/license-summary/). Sound is off until you turn it on.
 
-| File | Used for |
-|---|---|
-| `public/media/audio/ambience.mp3` | Store ambience loop |
-| `public/media/audio/tape-in.mp3` | Tape going into the deck |
-| `public/media/audio/tape-out.mp3` | Tape coming out of the deck |
+| File | Used for | Credit |
+|---|---|---|
+| `public/media/audio/ambience.mp3` | Store ambience loop | Music by kaveesha Senanayake (lofidreams), Pixabay |
+| `public/media/audio/tape-in.mp3` | Tape going into the deck | Ivan Selivanov (Audioknap), Pixabay |
+| `public/media/audio/tape-out.mp3` | Tape coming out of the deck | JustMusicOfficial, Pixabay |
+| `public/media/audio/door-bell.mp3` | Door bell when you step inside | Seiban Cuadrado, Pixabay |
+| `public/media/audio/tv-static.mp3` | Channel 13 static while off air | Monume, Pixabay |
+| `public/media/audio/music-box.mp3` | Music box under the cursed tape | Nikita Kondrashev (leberch), Pixabay |
 
 The app plays silently if any of these files is missing.
 
