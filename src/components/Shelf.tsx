@@ -51,7 +51,7 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
         <ul
           ref={list}
           onKeyDown={onKeyDown}
-          className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"
+          className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4"
           aria-label="Tapes on the shelf"
         >
           {films().map((film, i) => {

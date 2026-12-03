@@ -73,7 +73,7 @@ Everything that reads localStorage or the clock is a client component. Pages ren
   },
   "channel13": {
     "epoch": "2026-01-01",
-    "rotation": ["night-of-the-living-dead", "carnival-of-souls", "house-on-haunted-hill", "white-zombie", "the-last-man-on-earth"]
+    "rotation": ["night-of-the-living-dead", "carnival-of-souls", "house-on-haunted-hill", "white-zombie", "the-last-man-on-earth", "the-bat", "the-brain-that-wouldnt-die", "attack-of-the-giant-leeches"]
   }
 }
 ```
@@ -87,6 +87,9 @@ Starter films (identifiers, MP4 files, runtimes and licences verified by the mai
 | house-on-haunted-hill | House on Haunted Hill | 1959 | `HouseOnHauntedHill1959` | `House-On-Haunted-Hill_512kb.mp4` | 75 | CC BY 3.0 (as listed on Archive.org) |
 | white-zombie | White Zombie | 1932 | `white_zombie` | `white_zombie_512kb.mp4` | 66 | Public Domain |
 | the-last-man-on-earth | The Last Man on Earth | 1964 | `TheLastManOnEarth1964_201808` | `The Last Man on Earth (1964).mp4` | 87 | Public Domain Mark 1.0 |
+| the-bat | The Bat | 1959 | `The_Bat_Vincent_Price` | `The_Bat_512kb.mp4` | 82 | Public Domain |
+| the-brain-that-wouldnt-die | The Brain That Wouldn't Die | 1962 | `brain_that_wouldnt_die` | `brain_that_wouldnt_die_512kb.mp4` | 71 | Public Domain |
+| attack-of-the-giant-leeches | Attack of the Giant Leeches | 1959 | `AttackOfTheGiantLeeches` | `AttackOfTheGiantLeeches_512kb.mp4` | 63 | Public Domain |
 
 Nosferatu and The Cabinet of Dr. Caligari were dropped: the Nosferatu item is split into 5 files and has an added score, and the Caligari item has no licence information.
 

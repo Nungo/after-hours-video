@@ -55,6 +55,39 @@
       "runtime": 87,
       "licence": "Public Domain Mark 1.0",
       "sourceUrl": "https://archive.org/details/TheLastManOnEarth1964_201808"
+    },
+    {
+      "id": "the-bat",
+      "title": "The Bat",
+      "year": 1959,
+      "archiveId": "The_Bat_Vincent_Price",
+      "mp4File": "The_Bat_512kb.mp4",
+      "poster": "https://archive.org/services/img/The_Bat_Vincent_Price",
+      "runtime": 82,
+      "licence": "Public Domain",
+      "sourceUrl": "https://archive.org/details/The_Bat_Vincent_Price"
+    },
+    {
+      "id": "the-brain-that-wouldnt-die",
+      "title": "The Brain That Wouldn't Die",
+      "year": 1962,
+      "archiveId": "brain_that_wouldnt_die",
+      "mp4File": "brain_that_wouldnt_die_512kb.mp4",
+      "poster": "https://archive.org/services/img/brain_that_wouldnt_die",
+      "runtime": 71,
+      "licence": "Public Domain",
+      "sourceUrl": "https://archive.org/details/brain_that_wouldnt_die"
+    },
+    {
+      "id": "attack-of-the-giant-leeches",
+      "title": "Attack of the Giant Leeches",
+      "year": 1959,
+      "archiveId": "AttackOfTheGiantLeeches",
+      "mp4File": "AttackOfTheGiantLeeches_512kb.mp4",
+      "poster": "https://archive.org/services/img/AttackOfTheGiantLeeches",
+      "runtime": 63,
+      "licence": "Public Domain",
+      "sourceUrl": "https://archive.org/details/AttackOfTheGiantLeeches"
     }
   ],
   "cursedTape": {
@@ -72,7 +105,10 @@
       "carnival-of-souls",
       "house-on-haunted-hill",
       "white-zombie",
-      "the-last-man-on-earth"
+      "the-last-man-on-earth",
+      "the-bat",
+      "the-brain-that-wouldnt-die",
+      "attack-of-the-giant-leeches"
     ]
   }
 }

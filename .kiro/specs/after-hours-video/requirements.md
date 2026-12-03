@@ -118,7 +118,7 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 #### Acceptance criteria
 
-1. THE repository SHALL contain `/data/catalogue.json` with exactly these 5 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932) and The Last Man on Earth (1964).
+1. THE repository SHALL contain `/data/catalogue.json` with exactly these 8 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932), The Last Man on Earth (1964), The Bat (1959), The Brain That Wouldn't Die (1962) and Attack of the Giant Leeches (1959). All 8 are in the Channel 13 rotation.
 2. EACH film entry SHALL have: id, title, year, Archive.org identifier, MP4 file name, poster, runtime in minutes, licence (as listed on Archive.org), and sourceUrl (the item's `https://archive.org/details/{archiveId}` page). Catalogue validation SHALL reject a missing licence or a sourceUrl that does not match the identifier.
 3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source, a duration in seconds (1 to 44), and a captions file in `/public/media`. Catalogue validation SHALL reject a cursed tape of 45 seconds or longer.
 4. THE catalogue SHALL contain the Channel 13 rotation and its epoch date.
