@@ -19,7 +19,7 @@ const joined = (now: Ms = T0): StoreState =>
   reducer(EMPTY_STATE, { type: "join", name: "Alex", number: "0013-1998", now });
 
 const rented = (now: Ms = T0): StoreState =>
-  reducer(joined(now), { type: "rent", filmId: "nosferatu", rentalId: "r1", now });
+  reducer(joined(now), { type: "rent", filmId: "white-zombie", rentalId: "r1", now });
 
 const instant = fc.integer({ min: T0 - 30 * 24 * HOUR, max: T0 + 30 * 24 * HOUR });
 
@@ -121,7 +121,7 @@ describe("late fee", () => {
           expect(history).toEqual([]);
           expect(s.rental!.lateRecorded).toBe(false);
         } else {
-          expect(history).toEqual([{ rentalId: "r1", filmId: "nosferatu", dueAt: due, detectedAt: firstLate }]);
+          expect(history).toEqual([{ rentalId: "r1", filmId: "white-zombie", dueAt: due, detectedAt: firstLate }]);
           expect(s.rental!.lateRecorded).toBe(true);
         }
       }),

@@ -19,6 +19,7 @@ after-hours-video/
 │   │   ├── page.tsx              store front (shelf) or counter
 │   │   ├── tape/page.tsx         VHS player for the current rental
 │   │   ├── channel-13/page.tsx   TV: broadcast or static + countdown
+│   │   ├── credits/page.tsx      films, Archive.org links, licences
 │   │   └── globals.css           Tailwind, palette tokens, scanline/noise CSS
 │   ├── lib/
 │   │   ├── time.ts               ALL time logic (pure)
@@ -55,9 +56,11 @@ Everything that reads localStorage or the clock is a client component. Pages ren
       "title": "Night of the Living Dead",
       "year": 1968,
       "archiveId": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
-      "mp4File": null,
+      "mp4File": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234_512kb.mp4",
       "poster": "https://archive.org/services/img/Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
-      "runtime": 96
+      "runtime": 96,
+      "licence": "Public Domain",
+      "sourceUrl": "https://archive.org/details/Walkingshadows-NightOfTheLivingDeadSmallerFileSize234"
     }
   ],
   "cursedTape": {
@@ -70,22 +73,24 @@ Everything that reads localStorage or the clock is a client component. Pages ren
   },
   "channel13": {
     "epoch": "2026-01-01",
-    "rotation": ["night-of-the-living-dead", "nosferatu", "carnival-of-souls", "house-on-haunted-hill", "cabinet-of-dr-caligari"]
+    "rotation": ["night-of-the-living-dead", "carnival-of-souls", "house-on-haunted-hill", "white-zombie", "the-last-man-on-earth"]
   }
 }
 ```
 
-Starter films (identifiers found via Archive.org search; MP4 file names and exact runtimes are confirmed in task 2):
+Starter films (identifiers, MP4 files, runtimes and licences verified by the maintainer on Archive.org):
 
-| id | Title | Year | archiveId | Runtime (min, approx.) |
-|---|---|---|---|---|
-| night-of-the-living-dead | Night of the Living Dead | 1968 | `Walkingshadows-NightOfTheLivingDeadSmallerFileSize234` | 96 |
-| nosferatu | Nosferatu | 1922 | `Nosferatu_DVD_quality` | 94 |
-| carnival-of-souls | Carnival of Souls | 1962 | `CarnivalOfSouls1962` | 78 |
-| house-on-haunted-hill | House on Haunted Hill | 1959 | `HouseOnHauntedHill1959` | 75 |
-| cabinet-of-dr-caligari | The Cabinet of Dr. Caligari | 1920 | `the-cabinet-of-dr-caligari-1920` | 76 |
+| id | Title | Year | archiveId | mp4File | Runtime | Licence |
+|---|---|---|---|---|---|---|
+| night-of-the-living-dead | Night of the Living Dead | 1968 | `Walkingshadows-NightOfTheLivingDeadSmallerFileSize234` | `Walkingshadows-NightOfTheLivingDeadSmallerFileSize234_512kb.mp4` | 96 | Public Domain |
+| carnival-of-souls | Carnival of Souls | 1962 | `CarnivalOfSouls1962` | `Carnival_of_Souls.mp4` | 83 | CC BY 3.0 (as listed on Archive.org) |
+| house-on-haunted-hill | House on Haunted Hill | 1959 | `HouseOnHauntedHill1959` | `House-On-Haunted-Hill_512kb.mp4` | 75 | CC BY 3.0 (as listed on Archive.org) |
+| white-zombie | White Zombie | 1932 | `white_zombie` | `white_zombie_512kb.mp4` | 66 | Public Domain |
+| the-last-man-on-earth | The Last Man on Earth | 1964 | `TheLastManOnEarth1964_201808` | `The Last Man on Earth (1964).mp4` | 87 | Public Domain Mark 1.0 |
 
-Silent films on Archive.org often carry a later music score that may have its own copyright. Task 2 checks each item's licence notes and swaps in another upload of the same film if needed.
+Nosferatu and The Cabinet of Dr. Caligari were dropped: the Nosferatu item is split into 5 files and has an added score, and the Caligari item has no licence information.
+
+`licence` is the text shown on the Archive.org item and is displayed as-is on the Credits screen. `sourceUrl` must equal `https://archive.org/details/{archiveId}`. Two items are CC BY 3.0, which requires attribution; the Credits screen and README provide it.
 
 `poster` uses Archive.org's thumbnail service (`/services/img/{id}`). The tape box is drawn in CSS, and the thumbnail is the cover art inside it.
 
@@ -198,10 +203,13 @@ A CRT frame with slight curvature, scanlines and colour bleed overlaid on a `<vi
 ### Cursed tape
 Under 45 seconds (`durationSec`, 40 in the starter catalogue). It starts paused with a focused PLAY button so it never auto-plays at the member. Controls are PLAY/PAUSE only (button and Space); there is no seek, REW, FF or skip. Captions from the VTT render on screen in a solid-backed caption bar and are always on. Progress is a timer that only advances while playing and while the tab is visible, so leaving the tab does not count as watching. When it reaches `durationSec`, the app dispatches `finishCursed()` and the "Return tape" button becomes enabled. Until then the button is disabled with the text "Alex, you have to watch it first." A reload restarts the tape from the beginning unless `cursedWatched` is already saved.
 
-MP4 resolution (`archive.ts`): if `mp4File` is set, use `https://archive.org/download/{archiveId}/{mp4File}`. If not, fetch `https://archive.org/metadata/{archiveId}` in the browser and pick the first `.mp4` (preferring the smallest "h.264" derivative). If that fails or the video errors, show `<iframe src="https://archive.org/embed/{archiveId}">` inside the same CRT frame, without custom controls.
+MP4 resolution (`archive.ts`): if `mp4File` is set, use `https://archive.org/download/{archiveId}/{mp4File}`, with each path segment passed through `encodeURIComponent` (The Last Man on Earth's file name has spaces and brackets). If not, fetch `https://archive.org/metadata/{archiveId}` in the browser and pick the first `.mp4` (preferring the smallest "h.264" derivative). If that fails or the video errors, show `<iframe src="https://archive.org/embed/{archiveId}">` inside the same CRT frame, without custom controls.
 
 ### Channel 13 (`/channel-13`)
 The same CRT frame. On air: video seeked to `offsetMs`, no transport controls, OSD "CH 13 LIVE" and local time; it re-syncs if drift exceeds 5 s. Off air: `Static` plus "NEXT ON CH 13: CARNIVAL OF SOULS, 20:00" and an `HH:MM:SS` countdown. In embed fallback mode, a broadcast can't be seeked, so the embed starts at the beginning with a note "joined in progress at 00:42:10".
+
+### Credits (`/credits`)
+Styled like the end credits of a tape: centred monospace text on black, no motion. One entry per film (title, year, licence, a link to the Archive.org item page), then "Films stream from the Internet Archive" and "The cursed tape is original work made for After Hours Video." Rendered from the catalogue, so a store owner's own films are credited automatically. Viewable without a member card.
 
 ### Demo panel
 Opened with Shift+Alt+D or `?demo=1`. A small fixed panel in plain monospace: current store time, buttons "Jump to 20:00 premiere", "Jump to 23:00 repeat", "Jump past due time" (disabled with a reason if no tape is out), "+1 hour", "Back to real time". It only sets `offsetMs`. A "DEMO CLOCK 23:00:04" tag stays visible while an offset is active.

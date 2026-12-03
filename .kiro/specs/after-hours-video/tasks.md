@@ -13,7 +13,9 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
 - [x] 2. Starter catalogue and cursed tape placeholder
   - Create `data/catalogue.json` with the 5 films, cursed tape (`durationSec` 40) and Channel 13 rotation from design.md.
   - For each Archive.org identifier, open `https://archive.org/metadata/{id}` (from a browser or a machine with access; the build sandbox could not reach archive.org) to confirm it exists, record the MP4 file name in `mp4File`, set the exact runtime, and check the item's licence notes, including any added score on silent films. Replace an identifier with another upload of the same film if it fails.
-  - [ ] 2.1 Still open: Archive.org returned 403 from the build sandbox, so identifiers, `mp4File` names, runtimes and licences are unconfirmed. `mp4File` is `null` in every entry, which makes the player look the file up at runtime (task 11).
+  - [x] 2.1 Archive.org items verified by the maintainer from outside the sandbox. Nosferatu and Caligari replaced by White Zombie and The Last Man on Earth; `mp4File` and runtimes filled in; rotation updated.
+  - [x] 2.2 Add `licence` and `sourceUrl` to every film, validate them, add the Credits screen at `/credits` and a Credits section in README.md.
+    - _Requirements: 7.2, 11.1, 11.2, 11.3, 11.4_
   - Create `public/media/cursed-tape.vtt` with placeholder caption cues (a few short lines that use `{name}` and `{title}` tokens filled in at runtime).
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 3.9_
 

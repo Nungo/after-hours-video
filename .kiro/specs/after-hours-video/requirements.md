@@ -118,8 +118,8 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 #### Acceptance criteria
 
-1. THE repository SHALL contain `/data/catalogue.json` with 5 public-domain horror films from Archive.org: Night of the Living Dead (1968), Nosferatu (1922), Carnival of Souls (1962), House on Haunted Hill (1959) and The Cabinet of Dr. Caligari (1920).
-2. EACH film entry SHALL have: id, title, year, Archive.org identifier, poster, runtime in minutes, and optionally the MP4 file name.
+1. THE repository SHALL contain `/data/catalogue.json` with exactly these 5 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932) and The Last Man on Earth (1964).
+2. EACH film entry SHALL have: id, title, year, Archive.org identifier, MP4 file name, poster, runtime in minutes, licence (as listed on Archive.org), and sourceUrl (the item's `https://archive.org/details/{archiveId}` page). Catalogue validation SHALL reject a missing licence or a sourceUrl that does not match the identifier.
 3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source, a duration in seconds (1 to 44), and a captions file in `/public/media`. Catalogue validation SHALL reject a cursed tape of 45 seconds or longer.
 4. THE catalogue SHALL contain the Channel 13 rotation and its epoch date.
 5. THE cursed tape media in `/public/media` SHALL stay small (under 2 MB in total).
@@ -156,3 +156,14 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 2. Text SHALL keep at least WCAG AA contrast against its background with scanline, noise and flicker effects on.
 3. WHEN the user prefers reduced motion, THE app SHALL disable flicker, tracking-noise animation and screen jitter, and replace animated static with a still frame.
 4. Countdown and late notices SHALL be announced to screen readers through a polite live region, updating no more than once a minute for the countdown.
+
+### Requirement 11: Credits
+
+**User story:** As a viewer and as the maintainer, I want every film credited with its source and licence, so that the store respects the terms the films are shared under.
+
+#### Acceptance criteria
+
+1. THE app SHALL have a Credits screen at `/credits`, reachable from the store's navigation by keyboard, and viewable without a member card.
+2. THE Credits screen SHALL list every film in the catalogue with its title, year, a link to its Archive.org item page, and its licence, read from `/data/catalogue.json`.
+3. THE Credits screen SHALL state that the films stream from Archive.org and that the cursed tape is original work made for this project.
+4. `README.md` SHALL contain a Credits section with the same films, links and licences.

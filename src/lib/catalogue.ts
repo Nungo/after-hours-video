@@ -10,6 +10,10 @@ export interface Film {
   poster: string;
   /** Minutes. 1..180 so a premiere (20:00) never overlaps its repeat (23:00). */
   runtime: number;
+  /** Licence as listed on the Archive.org item, shown on the Credits screen. */
+  licence: string;
+  /** The Archive.org item page: https://archive.org/details/{archiveId}. */
+  sourceUrl: string;
 }
 
 export interface CursedTape {
@@ -74,6 +78,10 @@ function nullableStr(o: Obj, key: string, path: string): string | null {
   return v;
 }
 
+export function archiveDetailsUrl(archiveId: string): string {
+  return `https://archive.org/details/${encodeURIComponent(archiveId)}`;
+}
+
 function isValidDateKey(key: string): boolean {
   if (!DATE_KEY.test(key)) return false;
   const [y, m, d] = key.split("-").map(Number);
@@ -99,14 +107,21 @@ export function validateCatalogue(input: unknown): Catalogue {
     if (f.cursed !== undefined) {
       throw new CatalogueError(`${path}.cursed`, "is not allowed on films; use cursedTape");
     }
+    const archiveId = str(f, "archiveId", path);
+    const sourceUrl = str(f, "sourceUrl", path);
+    if (sourceUrl !== archiveDetailsUrl(archiveId)) {
+      throw new CatalogueError(`${path}.sourceUrl`, `must be ${archiveDetailsUrl(archiveId)}`);
+    }
     return {
       id,
       title: str(f, "title", path),
       year: int(f, "year", path, 1888, 2100),
-      archiveId: str(f, "archiveId", path),
+      archiveId,
       mp4File: nullableStr(f, "mp4File", path),
       poster: str(f, "poster", path),
       runtime: int(f, "runtime", path, 1, MAX_RUNTIME_MIN),
+      licence: str(f, "licence", path),
+      sourceUrl,
     };
   });
 
