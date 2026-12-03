@@ -98,8 +98,9 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Checked at 375×812, 390×844 and desktop; screenshots in `.kiro/artifacts/screenshots/`.
   - _Requirements: 2.1 to 2.6, 10.1 to 10.4_
 
-- [ ] 15. Final verification
+- [x] 15. Final verification
   - `npm run lint`, `npm test`, `npm run test:tz`, `npm run build` all pass.
   - Manual run-through with the demo panel: join, rent, jump to 20:00 and 23:00, jump past due, see the cursed tape and late stamp, return, reload, tear up card.
   - Confirm protected files are unchanged with `git diff --stat -- LICENSE README.md .gitignore .kiro/steering`.
   - _Requirements: all_
+  - Done: tsc, lint, 35 tests, the suite in 6 time zones and a clean build all pass. The demo run-through passed in a fresh browser: join, rent (due Fri 12:00), live at 20:00 and 23:00, past due turns the rental cursed, Return is blocked until the 40 s tape ends, return clears the rental, the LATE stamp survives a reload, and tear-up removes every `ahv:` key. LICENSE, .gitignore and `.kiro/steering` are unchanged by the agent; README changes are the Credits section only.
