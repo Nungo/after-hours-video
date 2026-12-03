@@ -109,3 +109,9 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - `useFullscreen` with the Fullscreen API and a screen-mode fallback; "Fullscreen" button and F key in the player, the cursed tape and Channel 13; Escape exits; scanlines, OSD, captions and controls stay.
   - "Tomorrow on Channel 13" under tonight's listing with the next night's title, weekday and times.
   - Checked at 1280×800, 390×844, 844×390 and 667×375, in both modes.
+
+- [x] 17. Sound design
+  - `door-bell.mp3` once when the member steps inside (after joining, and the first view of the shelves on a return visit, with a 15 s retry if autoplay is blocked).
+  - `tv-static.mp3` looping quietly on Channel 13 while off air; `music-box.mp3` looping quietly under the cursed tape while it plays. The ambience pauses under both.
+  - Audio credits by creator on `/credits` and in README.
+  - _Requirements: 12.1 to 12.7, 13.6 to 13.9_
