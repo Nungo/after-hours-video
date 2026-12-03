@@ -22,7 +22,7 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - Enforce runtime 1..180, unique ids, rotation ids exist, cursed tape excluded from shelf and rotation.
   - _Requirements: 2.1, 2.2, 2.6, 4.1, 4.9_
 
-- [ ] 4. Time module
+- [x] 4. Time module
   - Implement `src/lib/time.ts` exactly as specified in design.md: store clock, calendar helpers, `storeDayKey` (06:00 cut-off), `dueTime`, `isLate`, `timeUntilDue`, `titleForNight`, `airingsForNight`, `channelStatus`, and the demo offset helpers.
   - Use local calendar fields for 12:00, 20:00 and 23:00 anchors; use absolute ms for durations.
   - _Requirements: 3.3, 4.2, 4.3, 4.5, 4.6, 5.1, 5.4, 6.2, 9.1_

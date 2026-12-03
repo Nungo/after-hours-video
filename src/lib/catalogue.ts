@@ -1,4 +1,5 @@
 import raw from "../../data/catalogue.json";
+import type { Schedule } from "./time";
 
 export interface Film {
   id: string;
@@ -21,11 +22,7 @@ export interface CursedTape {
   durationSec: number;
 }
 
-export interface Schedule {
-  /** Local date "YYYY-MM-DD" that airs rotation[0]. */
-  epoch: string;
-  rotation: string[];
-}
+export type { Schedule };
 
 export interface Catalogue {
   version: 1;

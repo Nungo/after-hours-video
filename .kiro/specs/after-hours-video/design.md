@@ -158,6 +158,7 @@ export function offsetPlusHours(offsetMs: Ms, hours: number): Ms;
 - **Airing windows.** For night D with runtime r: premiere `[D 20:00, D 20:00 + r)`, repeat `[D 23:00, D 23:00 + r)`. With r ≤ 180 the two never overlap and the repeat always ends before D+1 20:00.
 - **Channel status at `now`.** Check night `localDateKey(now)` and the night before (the previous night's repeat can still be running after midnight). If `now` is inside any of those windows, it is on air with `offsetMs = now - start`. Otherwise the next airing is the first start strictly after `now` among: today's premiere, today's repeat, tomorrow's premiere. `countdownMs = next.start - now`.
 - **Nightly title.** `titleForNight(D) = rotation[mod(daysBetween(epoch, D), rotation.length)]`, using a non-negative modulo so dates before the epoch work.
+- **Demo jump to a slot.** Lands at the start of the airing in that slot that is on air now (so it replays from the top), otherwise the next one. It never jumps a whole day ahead while that slot is airing, which would push a rental past its due time by accident.
 - **Durations** (end of an airing, demo "+1 hour", "past due + 60 s") are absolute milliseconds. Only wall-clock anchors (12:00, 20:00, 23:00) use local calendar fields.
 
 ### Store clock
