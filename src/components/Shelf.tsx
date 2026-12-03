@@ -6,8 +6,9 @@ import { TapeBox, type SlotState } from "./TapeBox";
 import { useStore } from "./StoreProvider";
 
 /**
- * The horror aisle. Every box is a button in tab order; arrow keys, Home and
- * End also move between boxes.
+ * The horror aisle. Desktop: two shelves of four. Phone: one swipeable shelf.
+ * Every box is a button in tab order; arrow keys, Home and End also move
+ * between boxes.
  */
 export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onSelect: (id: string) => void }) {
   const { state, cursed } = useStore();
@@ -43,21 +44,21 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
           Horror
         </h2>
       </div>
-      <p className="mt-2 text-center text-base tracking-[0.25em] text-muted uppercase">
+      <p className="mt-2 hidden text-center text-base tracking-[0.25em] text-muted uppercase md:block">
         Classics &middot; Public domain &middot; One night rental
       </p>
 
-      <div className="shelf-back mt-6 px-3 pt-8 sm:px-6">
+      <div className="shelf-back -mx-4 mt-4 pt-6 md:mx-0 md:mt-6 md:px-6 md:pt-8">
         <ul
           ref={list}
           onKeyDown={onKeyDown}
-          className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4"
+          className="shelf-row md:grid md:grid-cols-4 md:gap-y-14 md:pb-6"
           aria-label="Tapes on the shelf"
         >
           {films().map((film, i) => {
             const slot: SlotState = rental?.filmId === film.id ? (cursed ? "cursed" : "rented") : "available";
             return (
-              <li key={film.id} className="flex flex-col">
+              <li key={film.id} className="shelf-slot flex flex-col">
                 <TapeBox
                   film={film}
                   index={i}
@@ -72,7 +73,6 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
           })}
         </ul>
       </div>
-      <div className="shelf-board" aria-hidden="true" />
     </section>
   );
 }

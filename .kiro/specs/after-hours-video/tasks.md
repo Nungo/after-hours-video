@@ -91,8 +91,16 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
   - Done: keyboard-only run of join, rent, demo jump, cursed tape, both return paths and tear-up; axe-core scan of 7 screens with 0 violations; contrast computed for every blended pairing (lowest 4.76 before the fix, now at least 5.76); reduced motion stops the tube flicker and grain and freezes the static.
 
-- [ ] 15. Final verification
+- [x] 14.1 Mobile layout, covers and full shelf (live-site feedback)
+  - Under 768px: swipe shelf with scroll-snap at 2.5 boxes, bottom-sheet "back of the box" dialog (X, swipe down, Escape, focus trap), collapsible member strip, sticky rental bar.
+  - Desktop: detail panel scrolls into view when off screen; 4×2 shelf with a board under each row.
+  - Duotone covers in the box colour with grain and wear.
+  - Checked at 375×812, 390×844 and desktop; screenshots in `.kiro/artifacts/screenshots/`.
+  - _Requirements: 2.1 to 2.6, 10.1 to 10.4_
+
+- [x] 15. Final verification
   - `npm run lint`, `npm test`, `npm run test:tz`, `npm run build` all pass.
   - Manual run-through with the demo panel: join, rent, jump to 20:00 and 23:00, jump past due, see the cursed tape and late stamp, return, reload, tear up card.
   - Confirm protected files are unchanged with `git diff --stat -- LICENSE README.md .gitignore .kiro/steering`.
   - _Requirements: all_
+  - Done: tsc, lint, 35 tests, the suite in 6 time zones and a clean build all pass. The demo run-through passed in a fresh browser: join, rent (due Fri 12:00), live at 20:00 and 23:00, past due turns the rental cursed, Return is blocked until the 40 s tape ends, return clears the rental, the LATE stamp survives a reload, and tear-up removes every `ahv:` key. LICENSE, .gitignore and `.kiro/steering` are unchanged by the agent; README changes are the Credits section only.

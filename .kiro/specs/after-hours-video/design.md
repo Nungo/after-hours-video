@@ -202,6 +202,23 @@ The page is the shelf, a detail panel for the selected box, and a sidebar with t
 
 Shelf rows of tape boxes (CSS 3D-ish spines, faded red/blue covers with the thumbnail, worn price sticker). Header sign in the condensed display face. Selecting a box opens its detail with "Rent" (or the reason renting is blocked). A rented box shows an empty slot with a handwritten-style due sticker: "DUE FRI 12:00, ALEX". A late rental shows the slot with the cursed tape's label.
 
+**Desktop shelf (768px and wider).** A 4-column grid, so the 8 starter films fill two complete rows with no lone box on the last row. Each slot draws its own board (`.shelf-slot::after`, stretched by half the gap on each side), so every row reads as one continuous shelf whatever the film count. When a box is selected, `TapeDetail.reveal()` scrolls the detail panel into view with `scrollIntoView({ block: "nearest" })` only if it is off screen; the scroll is smooth, or instant under reduced motion.
+
+**Box covers.** Archive.org thumbnails are arbitrary frames, so the cover image is not shown as a photo. The image area runs full-bleed between the top band and the title footer and prints the thumbnail as a duotone in the box colour, in plain CSS:
+- the image is `grayscale(1) contrast(1.35)` and `multiply`-blended onto a light tint (`--cover` mixed 38% into paper `#f1e4c8`), which sets the highlights;
+- an `::after` layer of the deep box colour with `mix-blend-mode: lighten` lifts the shadows to that colour;
+- `.cover-wear` adds an SVG-noise grain, horizontal shelf scuffs and an inset edge shadow for VHS wear;
+- the title sits on a gradient into `--cover-deep`, so it keeps at least 6:1 over any frame. With no image, the tint alone is the cover.
+
+### Mobile layout (under 768px)
+The breakpoint is `MOBILE_QUERY = "(max-width: 767.98px)"`, matching Tailwind's `md`, read through `useMediaQuery`. The goal is one screen: at 375×812 and 390×844 the store page fits the viewport with no page scroll.
+- **Shelf:** a single horizontal swipe row with `scroll-snap-type: x mandatory`. Each slot is `(100vw − 1rem − 2·gap) / 2.5` wide, so two and a half boxes show and the next one peeks in.
+- **Back of the box:** tapping a box opens `TapeSheet`, a bottom sheet built on a native modal `<dialog>` (`showModal()`), which gives the focus trap, Escape and the inert backdrop for free. It shows title, year, runtime, licence, the due time a rental would get, and Rent (or the blocked reason), and fits without inner scrolling. It closes with the X button, Escape, or a downward drag of more than 90px on the handle. After opening, focus goes to the action button (`data-autofocus`) rather than the X. The page behind is locked from scrolling while the sheet is open.
+- **Member card:** collapses to `MemberStrip`, a button showing name, number and a LATE count, with `aria-expanded`. Tapping it shows the full card and "Tear up card".
+- **Rental bar:** while a tape is out, `RentalBar` is fixed to the bottom: "[title] · due Fri 12:00 · Play · Return". When the rental is cursed it shows "Late" and the same `canReturn` reason. It is hidden on `/tape`, where the player has its own controls. The demo-clock tag moves up (`bottom-24`) to clear it, and the sound toggle sits in the top-right corner of the header.
+
+Panel and button styles (`.panel`, `.btn`) live in `@layer components`, so Tailwind utilities can override their padding for the compact mobile versions.
+
 ### VHS player (`/tape`)
 A CRT frame with slight curvature, scanlines and colour bleed overlaid on a `<video>`. Monospace OSD shows PLAY ▶, PAUSE, REW ◀◀, FF ▶▶, STOP ■ and a timestamp, fading after 3 s. Controls are buttons with keyboard shortcuts (Space play/pause, ←/→ REW/FF 10 s, S stop). A "Return tape" button and a reminder: "Alex, this one's due back Friday at 12:00." When the rental is cursed, the component swaps to `CursedTape`.
 

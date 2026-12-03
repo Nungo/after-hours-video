@@ -69,7 +69,7 @@ export function DemoPanel() {
         <button
           type="button"
           onClick={() => setToggled(true)}
-          className="fixed bottom-3 left-3 z-[70] bg-crt-amber px-2.5 py-0.5 font-osd text-lg tracking-[0.15em] text-void uppercase"
+          className="fixed bottom-24 left-3 z-[70] bg-crt-amber md:bottom-3 px-2.5 py-0.5 font-osd text-lg tracking-[0.15em] text-void uppercase"
           aria-label={`Demo clock active: ${formatClockSeconds(now)}. Open demo controls.`}
         >
           Demo clock {formatClockSeconds(now)}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Effects } from "@/components/Effects";
 import { AnnouncerProvider } from "@/components/Announcer";
 import { DemoPanel } from "@/components/DemoPanel";
+import { RentalBar } from "@/components/RentalBar";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SoundProvider } from "@/components/SoundProvider";
 import { StoreProvider } from "@/components/StoreProvider";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
                 {children}
               </main>
+              <RentalBar />
               <DemoPanel />
             </AnnouncerProvider>
           </SoundProvider>

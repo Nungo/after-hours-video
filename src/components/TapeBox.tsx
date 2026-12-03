@@ -19,21 +19,31 @@ interface TapeBoxProps {
   onSelect: () => void;
 }
 
+/**
+ * Cover art: the Archive.org thumbnail is a random frame, so it is printed as
+ * a duotone in the box colour (paper highlights, box-colour shadows) with
+ * grain and wear on top. Every box then reads as part of one shelf. Without
+ * an image, the striped print shows instead.
+ */
 function CoverArt({ film }: { film: Film }) {
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
   return (
-    <span className="cover-art-frame relative mx-[7%] block flex-1 overflow-hidden">
-      {!failed && (
-        <Image
-          src={film.poster}
-          alt=""
-          fill
-          unoptimized
-          sizes="12rem"
-          onError={() => setFailed(true)}
-          className="cover-art object-cover"
-        />
+    <span className="cover-art-frame" aria-hidden="true">
+      {state !== "failed" && (
+        <span className={`cover-duo ${state === "loaded" ? "opacity-100" : "opacity-0"}`}>
+          <Image
+            src={film.poster}
+            alt=""
+            fill
+            unoptimized
+            sizes="12rem"
+            onLoad={() => setState("loaded")}
+            onError={() => setState("failed")}
+            className="cover-art object-cover"
+          />
+        </span>
       )}
+      <span className="cover-wear" />
     </span>
   );
 }
@@ -55,11 +65,11 @@ export function TapeBox({ film, index, slot, selected, dueAt, memberName, onSele
               <span aria-hidden="true">Horror</span>
               <span>{film.year}</span>
             </span>
-            <span className="mt-[8%] flex flex-1 flex-col">
+            <span className="relative flex-1">
               <CoverArt film={film} />
-            </span>
-            <span className="px-[8%] pt-2 pb-1 font-sign text-[clamp(1rem,1.7vw,1.45rem)] leading-[1.02] tracking-[0.03em] text-tube uppercase [text-wrap:balance]">
-              {film.title}
+              <span className="cover-title absolute inset-x-0 bottom-0 px-[8%] pt-10 pb-1.5 font-sign text-[clamp(1.05rem,1.7vw,1.5rem)] leading-[1.02] tracking-[0.03em] text-tube uppercase [text-wrap:balance]">
+                {film.title}
+              </span>
             </span>
             <span className="flex justify-between border-t border-white/15 px-[8%] py-1 text-[0.75rem] tracking-[0.15em] text-tube uppercase">
               <span>{film.runtime} min</span>
