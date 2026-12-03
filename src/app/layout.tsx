@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Effects } from "@/components/Effects";
+import { AnnouncerProvider } from "@/components/Announcer";
+import { DemoPanel } from "@/components/DemoPanel";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SoundProvider } from "@/components/SoundProvider";
 import { StoreProvider } from "@/components/StoreProvider";
 import { anton, caveat, courierPrime, vt323 } from "./fonts";
 import "./globals.css";
-
-// The demo panel arrives in task 13.
 
 export const metadata: Metadata = {
   title: "After Hours Video",
@@ -23,10 +24,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <StoreProvider>
-          <SiteHeader />
-          <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-            {children}
-          </main>
+          <SoundProvider>
+            <AnnouncerProvider>
+              <SiteHeader />
+              <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+                {children}
+              </main>
+              <DemoPanel />
+            </AnnouncerProvider>
+          </SoundProvider>
         </StoreProvider>
         <Effects />
       </body>

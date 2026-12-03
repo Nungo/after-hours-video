@@ -1,16 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { CardIssued, Counter } from "./Counter";
 import { StoreFront } from "./StoreFront";
-import { useStore } from "./StoreProvider";
+import { StoreGate, useStore } from "./StoreProvider";
 
-/** First visit: the counter. Just joined: the card. Otherwise: the shelves. */
-export function StoreHome() {
+/**
+ * Nothing past the counter without a card: shows the counter on a first
+ * visit, the new card straight after joining, then the children.
+ */
+export function MemberGate({ children }: { children: ReactNode }) {
   const { state } = useStore();
   const [justJoined, setJustJoined] = useState(false);
 
   if (!state.member) return <Counter onJoined={() => setJustJoined(true)} />;
-  if (justJoined) return <CardIssued onContinue={() => setJustJoined(false)} />;
-  return <StoreFront />;
+  if (justJoined) {
+    return (
+      <CardIssued
+        onContinue={() => {
+          setJustJoined(false);
+          // The button is about to disappear; start keyboard users at the top of the content.
+          requestAnimationFrame(() => document.getElementById("main")?.focus());
+        }}
+      />
+    );
+  }
+  return <>{children}</>;
+}
+
+/** Waits for stored state, then gates on the member card. */
+export function MemberPage({ children }: { children: ReactNode }) {
+  return (
+    <StoreGate>
+      <MemberGate>{children}</MemberGate>
+    </StoreGate>
+  );
+}
+
+export function StoreHome() {
+  return (
+    <MemberGate>
+      <StoreFront />
+    </MemberGate>
+  );
 }

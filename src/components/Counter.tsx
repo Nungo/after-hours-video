@@ -108,7 +108,7 @@ export function CardIssued({ onContinue }: { onContinue: () => void }) {
           &ldquo;Don&apos;t be late, {name}. We&apos;ll know.&rdquo;
         </p>
         <button type="button" className="btn btn-primary" onClick={onContinue}>
-          Go to the shelves
+          Step inside
         </button>
       </section>
     </div>

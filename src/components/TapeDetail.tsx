@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { cursedTape, filmById } from "@/lib/catalogue";
 import { formatDueLong, formatTimeLeft } from "@/lib/format";
 import { dueTime, timeUntilDue } from "@/lib/time";
@@ -11,6 +11,7 @@ export function TapeDetail({ filmId }: { filmId: string | null }) {
   const { state, now, cursed, rent } = useStore();
   const [notice, setNotice] = useState<{ filmId: string; text: string } | null>(null);
   const reasonId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
   const film = filmId ? filmById(filmId) : undefined;
   const member = state.member;
   if (!member) return null;
@@ -64,7 +65,10 @@ export function TapeDetail({ filmId }: { filmId: string | null }) {
           aria-describedby={reasonId}
           onClick={() => {
             const result = rent(film.id);
-            if (result.ok) setNotice({ filmId: film.id, text: `Rented. Enjoy it, ${member.name}.` });
+            if (result.ok) {
+              setNotice({ filmId: film.id, text: `Rented. Enjoy it, ${member.name}.` });
+              requestAnimationFrame(() => heading.current?.focus());
+            }
           }}
         >
           Rent this tape
@@ -78,7 +82,7 @@ export function TapeDetail({ filmId }: { filmId: string | null }) {
 
   return (
     <section className="panel mt-10 px-6 py-5" aria-labelledby={`${reasonId}-title`}>
-      <h2 id={`${reasonId}-title`} className="font-sign text-3xl tracking-[0.04em] uppercase">
+      <h2 id={`${reasonId}-title`} ref={heading} tabIndex={-1} className="font-sign text-3xl tracking-[0.04em] uppercase">
         {film.title}
       </h2>
       <p className="mt-1 text-lg tracking-[0.12em] text-muted uppercase">

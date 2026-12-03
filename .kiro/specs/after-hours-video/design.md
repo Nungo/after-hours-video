@@ -73,7 +73,7 @@ Everything that reads localStorage or the clock is a client component. Pages ren
   },
   "channel13": {
     "epoch": "2026-01-01",
-    "rotation": ["night-of-the-living-dead", "carnival-of-souls", "house-on-haunted-hill", "white-zombie", "the-last-man-on-earth"]
+    "rotation": ["night-of-the-living-dead", "carnival-of-souls", "house-on-haunted-hill", "white-zombie", "the-last-man-on-earth", "the-bat", "the-brain-that-wouldnt-die", "attack-of-the-giant-leeches"]
   }
 }
 ```
@@ -87,6 +87,9 @@ Starter films (identifiers, MP4 files, runtimes and licences verified by the mai
 | house-on-haunted-hill | House on Haunted Hill | 1959 | `HouseOnHauntedHill1959` | `House-On-Haunted-Hill_512kb.mp4` | 75 | CC BY 3.0 (as listed on Archive.org) |
 | white-zombie | White Zombie | 1932 | `white_zombie` | `white_zombie_512kb.mp4` | 66 | Public Domain |
 | the-last-man-on-earth | The Last Man on Earth | 1964 | `TheLastManOnEarth1964_201808` | `The Last Man on Earth (1964).mp4` | 87 | Public Domain Mark 1.0 |
+| the-bat | The Bat | 1959 | `The_Bat_Vincent_Price` | `The_Bat_512kb.mp4` | 82 | Public Domain |
+| the-brain-that-wouldnt-die | The Brain That Wouldn't Die | 1962 | `brain_that_wouldnt_die` | `brain_that_wouldnt_die_512kb.mp4` | 71 | Public Domain |
+| attack-of-the-giant-leeches | Attack of the Giant Leeches | 1959 | `AttackOfTheGiantLeeches` | `AttackOfTheGiantLeeches_512kb.mp4` | 63 | Public Domain |
 
 Nosferatu and The Cabinet of Dr. Caligari were dropped: the Nosferatu item is split into 5 files and has an added score, and the Caligari item has no licence information.
 
@@ -208,13 +211,26 @@ Under 45 seconds (`durationSec`, 40 in the starter catalogue). It starts paused 
 MP4 resolution (`archive.ts`): if `mp4File` is set, use `https://archive.org/download/{archiveId}/{mp4File}`, with each path segment passed through `encodeURIComponent` (The Last Man on Earth's file name has spaces and brackets). If not, fetch `https://archive.org/metadata/{archiveId}` in the browser and pick the first `.mp4` (preferring the smallest "h.264" derivative). If that fails or the video errors, show `<iframe src="https://archive.org/embed/{archiveId}">` inside the same CRT frame, without custom controls.
 
 ### Channel 13 (`/channel-13`)
+If the browser blocks playback with sound, a "Tune in" button appears over the picture; it is focused and starts the broadcast at the live position. When a broadcast's file is shorter than its listed runtime, the end shows static and "Please stand by". Below the TV, a "Tonight on Channel 13" listing shows the night's film with its premiere and repeat times.
+
 The same CRT frame. On air: video seeked to `offsetMs`, no transport controls, OSD "CH 13 LIVE" and local time; it re-syncs if drift exceeds 5 s. Off air: `Static` plus "NEXT ON CH 13: CARNIVAL OF SOULS, 20:00" and an `HH:MM:SS` countdown. In embed fallback mode, a broadcast can't be seeked, so the embed starts at the beginning with a note "joined in progress at 00:42:10".
 
 ### Credits (`/credits`)
 Styled like the end credits of a tape: centred monospace text on black, no motion. One entry per film (title, year, licence, a link to the Archive.org item page), then "Films stream from the Internet Archive" and "The cursed tape is original work made for After Hours Video." Rendered from the catalogue, so a store owner's own films are credited automatically. Viewable without a member card.
 
+### Sound (`SoundProvider.tsx`)
+Off by default. The header has a `Sound: off / on` toggle button with `aria-pressed`. The preference is the `ahv:sound` key (`{ v: 1, on: true }`, absent when off), read through `useSyncExternalStore` so every tab agrees, and removed by "Tear up card". No `Audio` objects are created until sound is on, so a visitor who never turns it on downloads nothing.
+
+- Ambience: `/media/audio/ambience.mp3`, looped at volume 0.22. It plays while sound is on and the tab is visible. Components that play video call `useAmbienceHold(playing)` (player, Channel 13, cursed tape), and the ambience pauses while any hold is active. If the browser blocks autoplay after a reload, it retries on the first click or key press.
+- Effects: `tape-in.mp3` on the first PLAY in the deck or cursed tape, `tape-out.mp3` when a tape is returned.
+- Failure is silent: an `error` event marks that file missing and it is never requested again in the session; rejected `play()` promises are swallowed.
+- Files come from Pixabay (Pixabay Content License) and are added to `/public/media/audio/` by the maintainer; they are credited on `/credits` and in README.
+
+### Deck shortcuts
+`useDeckKeys` listens on the window: Space play/pause, ← and → 10 seconds, S stop. It ignores keys while typing, while a modal dialog is open, when any modifier is held (so Shift+Alt+D stays free), and Space on a focused button or link (the button already handles it). Transport symbols are SVG (`DeckGlyph`), because the OSD font has no ▶ ❚❚ ■ characters.
+
 ### Demo panel
-Opened with Shift+Alt+D or `?demo=1`. A small fixed panel in plain monospace: current store time, buttons "Jump to 20:00 premiere", "Jump to 23:00 repeat", "Jump past due time" (disabled with a reason if no tape is out), "+1 hour", "Back to real time". It only sets `offsetMs`. A "DEMO CLOCK 23:00:04" tag stays visible while an offset is active.
+Opened with Shift+Alt+D or `?demo=1`; Esc or Close hides it. A small fixed panel in plain monospace: current store time, buttons "Jump to 20:00 premiere", "Jump to 23:00 repeat", "Jump past due time" (disabled with a reason if no tape is out), "+1 hour", "Back to real time". It only sets `offsetMs`. A "DEMO CLOCK 23:00:04" tag stays visible while an offset is active.
 
 ### Visual system
 - Palette tokens in `globals.css` (Tailwind v4 `@theme`): `--color-void #0a0b0a`, `--color-tube #e6f5e8`, `--color-tube-dim #9fbfa6`, `--color-vhs-red #a8322d`, `--color-vhs-blue #2f4e7a`, `--color-crt-amber #ffb347`. Final values are checked for AA contrast in task 13.
@@ -226,7 +242,10 @@ Opened with Shift+Alt+D or `?demo=1`. A small fixed panel in plain monospace: cu
 
 - All controls are native `<button>`, `<input>` and `<a>` elements with visible focus rings in tube green.
 - Effects never sit under body text at an opacity that drops contrast below AA. Text panels get a solid backing.
-- One polite `aria-live` region announces greetings, the due-time reminder, late notices and the countdown (minute granularity).
+- One polite `aria-live` region (`AnnouncerProvider`) speaks changes that happen while the page is open: the due reminder at 1 hour and 10 minutes before the due time, the late notice when a tape turns cursed, and the Channel 13 countdown on arrival, at 60, 30, 10, 5 and 1 minutes, and when the broadcast goes live. State already shown at page load isn't repeated; greetings are the page's `h1`. Smaller `role="status"` regions confirm rents, returns and demo jumps next to the control that caused them.
+- When an action removes the control that had focus, focus moves somewhere sensible: the tape heading after renting, the "On loan" heading after a counter return, the "deck is empty" heading after a player return, `#main` after "Step inside", and back to the previous control when the demo panel closes.
+- Button names match their visible text (WCAG 2.5.3); decorative parts of tape boxes are hidden from assistive tech.
+- On-screen-display text sits on a 65% black backing (`.osd-chip`), so it keeps at least 6.8:1 even over white static.
 - `CursedTape` renders VTT captions on screen by default, and also exposes them via `<track kind="captions">` once real footage exists.
 
 ## Error handling

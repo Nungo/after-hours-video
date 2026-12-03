@@ -1,16 +1,22 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { cursedTape, filmById } from "@/lib/catalogue";
 import { formatDueShort, formatTimeLeft } from "@/lib/format";
 import { timeUntilDue } from "@/lib/time";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSound } from "./SoundProvider";
 import { useStore } from "./StoreProvider";
 
 /** What the member has out, and the return slot. */
 export function RentalPanel() {
   const { state, now, cursed, returnTape } = useStore();
+  const { play } = useSound();
+  const onDeck = usePathname() === "/tape";
   const [notice, setNotice] = useState("");
   const reasonId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
   const member = state.member;
   const rental = state.rental;
   if (!member) return null;
@@ -19,7 +25,7 @@ export function RentalPanel() {
 
   return (
     <section aria-labelledby={`${reasonId}-h`} className="panel px-5 py-4">
-      <h2 id={`${reasonId}-h`} className="text-lg tracking-[0.25em] text-tube-dim uppercase">
+      <h2 id={`${reasonId}-h`} ref={heading} tabIndex={-1} className="text-lg tracking-[0.25em] text-tube-dim uppercase">
         On loan
       </h2>
 
@@ -53,6 +59,14 @@ export function RentalPanel() {
         </div>
       )}
 
+      {rental && !onDeck && (
+        <p className="mt-3">
+          <Link href="/tape" className="text-tube underline underline-offset-4">
+            {cursed ? "Put it in the deck" : "Watch it in the player"}
+          </Link>
+        </p>
+      )}
+
       {rental && (
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <button
@@ -62,7 +76,11 @@ export function RentalPanel() {
             aria-describedby={cursed && !rental.cursedWatched ? reasonId : undefined}
             onClick={() => {
               const result = returnTape();
-              if (result.ok) setNotice(`Returned. Thanks, ${member.name}.`);
+              if (result.ok) {
+                play("tape-out");
+                setNotice(`Returned. Thanks, ${member.name}.`);
+                requestAnimationFrame(() => heading.current?.focus());
+              }
             }}
           >
             Return tape

@@ -40,27 +40,19 @@ function CoverArt({ film }: { film: Film }) {
 
 /** One tape box on the shelf: the cover, an empty rented slot, or the cursed tape in its place. */
 export function TapeBox({ film, index, slot, selected, dueAt, memberName, onSelect }: TapeBoxProps) {
-  const label =
-    slot === "available"
-      ? `${film.title}, ${film.year}, ${film.runtime} minutes`
-      : slot === "rented"
-        ? `${film.title}: out with you, due back ${dueAt ? formatDueLong(dueAt) : ""}`
-        : `${film.title}: gone. ${cursedTape().title} is in its place`;
-
   return (
     <button
       type="button"
       aria-pressed={selected}
-      aria-label={label}
       onClick={onSelect}
       className={`tape-box ${slot === "cursed" ? "tape-box--cursed" : index % 2 === 1 ? "tape-box--blue" : ""}`}
     >
       {slot === "available" && (
         <>
           <span className="tape-spine" aria-hidden="true" />
-          <span className="tape-cover" aria-hidden="true">
+          <span className="tape-cover">
             <span className="flex justify-between bg-black/35 px-[8%] py-0.5 text-[0.8rem] tracking-[0.2em] text-tube uppercase">
-              <span>Horror</span>
+              <span aria-hidden="true">Horror</span>
               <span>{film.year}</span>
             </span>
             <span className="mt-[8%] flex flex-1 flex-col">
@@ -69,9 +61,9 @@ export function TapeBox({ film, index, slot, selected, dueAt, memberName, onSele
             <span className="px-[8%] pt-2 pb-1 font-sign text-[clamp(1rem,1.7vw,1.45rem)] leading-[1.02] tracking-[0.03em] text-tube uppercase [text-wrap:balance]">
               {film.title}
             </span>
-            <span className="flex justify-between border-t border-white/15 px-[8%] py-1 text-[0.75rem] tracking-[0.15em] text-tube/85 uppercase">
+            <span className="flex justify-between border-t border-white/15 px-[8%] py-1 text-[0.75rem] tracking-[0.15em] text-tube uppercase">
               <span>{film.runtime} min</span>
-              <span>AHV</span>
+              <span aria-hidden="true">AHV</span>
             </span>
           </span>
           <span
@@ -86,13 +78,13 @@ export function TapeBox({ film, index, slot, selected, dueAt, memberName, onSele
       {slot === "rented" && (
         <>
           <span className="tape-slot-empty" aria-hidden="true" />
-          <span
-            aria-hidden="true"
-            className="sticker absolute top-[22%] right-[4%] left-[14%] -rotate-3 px-2 py-2 text-center text-[1.25rem]"
-          >
+          <span className="sticker absolute top-[22%] right-[4%] left-[14%] -rotate-3 px-2 py-2 text-center text-[1.25rem]">
             <span className="block font-osd text-sm tracking-[0.25em] uppercase">Out</span>
             <span className="block">{film.title}</span>
-            <span className="mt-1 block">due {dueAt ? formatDueShort(dueAt) : ""}</span>
+            <span className="mt-1 block">
+              due {dueAt ? formatDueShort(dueAt) : ""}
+              <span className="sr-only"> ({dueAt ? formatDueLong(dueAt) : ""})</span>
+            </span>
             <span className="block text-right">&mdash; {memberName}</span>
           </span>
         </>
@@ -101,18 +93,16 @@ export function TapeBox({ film, index, slot, selected, dueAt, memberName, onSele
       {slot === "cursed" && (
         <>
           <span className="tape-spine" aria-hidden="true" />
-          <span className="tape-cover tape-cover--cursed" aria-hidden="true">
-            <span className="mx-[10%] mt-[18%] block h-[38%] overflow-hidden opacity-60">
+          <span className="sr-only">{film.title} is gone. In its place: </span>
+          <span className="tape-cover tape-cover--cursed">
+            <span className="mx-[10%] mt-[18%] block h-[38%] overflow-hidden opacity-60" aria-hidden="true">
               <Static dim={0.55} />
             </span>
             <span className="sticker mx-[10%] mt-[12%] block -rotate-2 px-2 py-1.5 text-center text-[1.2rem]">
               {cursedTape().title.toLowerCase()}
             </span>
           </span>
-          <span
-            aria-hidden="true"
-            className="absolute top-[6%] right-[3%] rotate-6 bg-stamp px-1.5 font-sign text-base tracking-[0.15em] text-tube"
-          >
+          <span className="absolute top-[6%] right-[3%] rotate-6 bg-stamp px-1.5 font-sign text-base tracking-[0.15em] text-tube">
             LATE
           </span>
         </>

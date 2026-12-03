@@ -118,7 +118,7 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 #### Acceptance criteria
 
-1. THE repository SHALL contain `/data/catalogue.json` with exactly these 5 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932) and The Last Man on Earth (1964).
+1. THE repository SHALL contain `/data/catalogue.json` with exactly these 8 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932), The Last Man on Earth (1964), The Bat (1959), The Brain That Wouldn't Die (1962) and Attack of the Giant Leeches (1959). All 8 are in the Channel 13 rotation.
 2. EACH film entry SHALL have: id, title, year, Archive.org identifier, MP4 file name, poster, runtime in minutes, licence (as listed on Archive.org), and sourceUrl (the item's `https://archive.org/details/{archiveId}` page). Catalogue validation SHALL reject a missing licence or a sourceUrl that does not match the identifier.
 3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source, a duration in seconds (1 to 44), and a captions file in `/public/media`. Catalogue validation SHALL reject a cursed tape of 45 seconds or longer.
 4. THE catalogue SHALL contain the Channel 13 rotation and its epoch date.
@@ -167,3 +167,17 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 2. THE Credits screen SHALL list every film in the catalogue with its title, year, a link to its Archive.org item page, and its licence, read from `/data/catalogue.json`.
 3. THE Credits screen SHALL state that the films stream from Archive.org and that the cursed tape is original work made for this project.
 4. `README.md` SHALL contain a Credits section with the same films, links and licences.
+
+### Requirement 12: Sound
+
+**User story:** As a visitor, I want the hum of the store and the clunk of a tape, but only if I ask for it.
+
+#### Acceptance criteria
+
+1. THE app SHALL have a store ambience loop and two short effects: tape insert (when a tape first plays in the deck) and tape eject (when a tape is returned).
+2. Sound SHALL be OFF by default. A visible "Sound" toggle in the header SHALL turn it on and off, work by keyboard, and expose its state to assistive tech (pressed or not pressed).
+3. THE sound preference SHALL be remembered in localStorage and cleared by "Tear up card".
+4. THE app SHALL load audio from `/public/media/audio/` (`ambience.mp3`, `tape-in.mp3`, `tape-out.mp3`), and SHALL make no audio requests while sound is off.
+5. IF an audio file is missing or cannot play, or the browser blocks audio, THEN THE app SHALL carry on silently with no visible error.
+6. WHILE a film, broadcast or the cursed tape is playing, THE ambience SHALL pause, and SHALL resume afterwards. It SHALL also pause while the tab is hidden.
+7. THE Credits screen and README SHALL have an Audio section crediting Pixabay and the Pixabay Content License.
