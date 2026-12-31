@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Effects } from "@/components/Effects";
 import { AnnouncerProvider } from "@/components/Announcer";
 import { DemoPanel } from "@/components/DemoPanel";
@@ -9,10 +9,28 @@ import { StoreProvider } from "@/components/StoreProvider";
 import { anton, caveat, courierPrime, vt323 } from "./fonts";
 import "./globals.css";
 
+const DESCRIPTION = "A haunted video rental store. Rent a tape, return it by 12pm, or else.";
+
+// Absolute URLs for the share image: the production domain on Vercel, localhost otherwise.
+const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: "After Hours Video",
-  description: "A haunted video rental store. Rent a tape, return it by 12pm, or else.",
+  description: DESCRIPTION,
+  applicationName: "After Hours Video",
+  openGraph: {
+    type: "website",
+    siteName: "After Hours Video",
+    title: "After Hours Video",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: "After Hours Video", description: DESCRIPTION },
 };
+
+export const viewport: Viewport = { themeColor: "#0a0b0a", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
