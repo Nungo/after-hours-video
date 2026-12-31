@@ -205,15 +205,130 @@ body {
 
 /* ------------------------------------------------------------ the shelf */
 
+/* Hanging aisle signs: plates on two wires. The lit one is the aisle you're in. */
+.aisle-signs {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
 .aisle-sign {
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+  position: relative;
+  background: var(--color-vhs-red);
+  color: var(--color-tube);
+  font-family: var(--font-sign);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.8rem 0.05rem;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.55);
+  filter: brightness(0.62) saturate(0.7);
+  transform: rotate(-0.6deg);
+  transition: filter 400ms ease;
+}
+.aisle-sign--blue {
+  background: var(--color-vhs-blue);
+  transform: rotate(0.7deg);
+}
+.aisle-sign--picks {
+  background: #d9c79a;
+  color: #1d1a14;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.aisle-sign::before,
+.aisle-sign::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 1px;
+  height: 14px;
+  background: rgb(200 210 205 / 0.35);
+}
+.aisle-sign::before {
+  left: 18%;
+}
+.aisle-sign::after {
+  right: 18%;
+}
+.aisle-sign:hover,
+.aisle-sign[aria-selected="true"] {
+  filter: none;
+}
+.aisle-sign[aria-selected="true"] {
+  box-shadow:
+    0 6px 14px rgb(0 0 0 / 0.55),
+    0 0 18px rgb(220 255 230 / 0.18);
+}
+@media (max-width: 767.98px) {
+  .aisle-signs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 6px;
+  }
+  .aisle-signs::-webkit-scrollbar {
+    display: none;
+  }
+  .aisle-sign {
+    flex: none;
+    font-size: 1rem;
+  }
+  .aisle-sign--picks {
+    font-size: 1.2rem;
+  }
 }
 
-.shelf-slot {
+/* Staff picks: an index card clipped to the shelf lip under the box, in the clerk's handwriting. */
+.shelf-talker {
+  margin: 26px 4px 0;
+  padding: 0.35rem 0.55rem 0.45rem;
+  background:
+    linear-gradient(to bottom, transparent 1.15rem, rgb(200 60 60 / 0.55) 1.15rem, rgb(200 60 60 / 0.55) calc(1.15rem + 1px), transparent calc(1.15rem + 1px)),
+    repeating-linear-gradient(to bottom, #f3efe2 0 1.35rem, #c9d6e8 1.35rem calc(1.35rem + 1px)),
+    #f3efe2;
+  color: #2a2620;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.35rem;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.45);
+}
+.shelf-slot:nth-child(even) .shelf-talker {
+  transform: rotate(1deg);
+}
+.shelf-talker-by {
+  display: block;
+  font-weight: 700;
+}
+@media (max-width: 767.98px) {
+  .shelf-talker {
+    margin-top: 24px;
+    font-size: 1rem;
+    line-height: 1.15rem;
+    padding: 0.25rem 0.45rem 0.35rem;
+  }
+}
+
+.box-tagline {
+  font-family: var(--font-sign);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-crt-amber);
+}
+
+.shelf-spot {
   position: relative;
 }
 
-.shelf-slot::after {
+.shelf-spot::after {
   content: "";
   position: absolute;
   left: calc(var(--shelf-gap) / -2);
@@ -548,6 +663,231 @@ body {
   min-width: 4.5rem;
 }
 
+/* ------------------------------------------------------------ the VCR at home */
+
+/* The tube warming up: a bright line that opens into the picture. */
+.crt-on {
+  animation: crt-on 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes crt-on {
+  0% { transform: scale(1, 0.004); filter: brightness(4); }
+  45% { transform: scale(1, 0.004); filter: brightness(4); }
+  75% { transform: scale(1, 1.02); filter: brightness(1.6); }
+  100% { transform: scale(1, 1); filter: none; }
+}
+
+/* A VCR with no tape: the blue input screen. */
+.tv-blue {
+  background: #1d33b8;
+}
+.tv-blue .osd-layer {
+  color: #f2f6ff;
+}
+
+/* Picture search and pause: the noise bands a VHS head draws. */
+.scan-bars {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 0 22%, rgb(255 255 255 / 0.55) 22.5%, rgb(0 0 0 / 0.35) 24%, transparent 25.5%),
+    linear-gradient(to bottom, transparent 0 63%, rgb(255 255 255 / 0.4) 63.5%, rgb(0 0 0 / 0.3) 65%, transparent 66.5%);
+  mix-blend-mode: screen;
+}
+.scan-bars--search {
+  animation: scan-roll 0.9s linear infinite;
+}
+.scan-bars--pause {
+  background: linear-gradient(to bottom, transparent 0 86%, rgb(255 255 255 / 0.45) 86.5%, rgb(0 0 0 / 0.35) 88%, transparent 89.5%);
+}
+@keyframes scan-roll {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 -100%, 0 -100%; }
+}
+.crt-video--paused {
+  animation: pause-jitter 140ms steps(2) infinite;
+}
+@keyframes pause-jitter {
+  from { transform: translateY(0); }
+  to { transform: translateY(1.5px); }
+}
+
+/* The cards at the top of a rental tape. */
+.preroll {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 8% 10%;
+  text-align: center;
+  font-family: var(--font-osd);
+  font-size: clamp(0.95rem, 2.3vw, 1.7rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.preroll--leader {
+  background: repeating-linear-gradient(to bottom, #111 0 3px, #2a2a2a 3px 4px);
+  animation: scan-roll 0.4s linear infinite;
+}
+.preroll--warning {
+  background: #0b1a6b;
+  color: #f3f6ff;
+}
+.preroll-heading {
+  font-family: var(--font-sign);
+  font-size: 2.1em;
+  letter-spacing: 0.25em;
+  color: #ffd36a;
+}
+.preroll-kind {
+  margin-top: 0.4em;
+  color: #ffd36a;
+}
+.preroll-skip {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  font-size: 0.7em;
+  color: rgb(243 246 255 / 0.75);
+}
+.preroll--feature {
+  background: radial-gradient(ellipse at center, #3a1010 0%, #0a0505 75%);
+  color: var(--color-tube);
+}
+.preroll-title {
+  font-family: var(--font-sign);
+  font-size: 2.4em;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.preroll-small {
+  font-size: 0.8em;
+  letter-spacing: 0.3em;
+  color: var(--color-tube-dim);
+}
+
+/* Early-2000s screensaver: the logo drifting, waiting to hit the corner. */
+.tv-screensaver {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #000;
+  overflow: hidden;
+}
+.tv-screensaver-logo {
+  position: absolute;
+  padding: 0.1em 0.45em;
+  background: var(--color-vhs-red);
+  color: var(--color-tube);
+  font-family: var(--font-sign);
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  letter-spacing: 0.06em;
+  animation:
+    saver-x 7.3s linear infinite alternate,
+    saver-y 4.9s linear infinite alternate;
+}
+@keyframes saver-x {
+  from { left: 0; }
+  to { left: calc(100% - 4.4em); }
+}
+@keyframes saver-y {
+  from { top: 0; }
+  to { top: calc(100% - 1.5em); }
+}
+
+/* The deck under the TV. */
+.vcr {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.6rem auto 0;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #262a28, #141615);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 10px 24px rgb(0 0 0 / 0.6);
+}
+.vcr-slot {
+  flex: 1;
+  height: 1.6rem;
+  border-radius: 2px;
+  background: #050605;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.9);
+  display: flex;
+  align-items: center;
+  padding-left: 0.6rem;
+  overflow: hidden;
+}
+.vcr-slot--loaded {
+  background: linear-gradient(to bottom, #111 0 40%, #1b1b1b 40%);
+}
+.vcr-tape-label {
+  max-width: 70%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #f1e4c8;
+  color: #1d1a14;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: 0 0.45rem;
+}
+.vcr-display {
+  display: flex;
+  gap: 0.7rem;
+  min-width: 9.5rem;
+  justify-content: flex-end;
+  padding: 0.1rem 0.6rem;
+  background: #071410;
+  color: #6dffc4;
+  font-family: var(--font-osd);
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 6px rgb(109 255 196 / 0.6);
+}
+.vcr-mode {
+  color: #8dffd4;
+}
+.vcr-blink {
+  animation: vcr-blink 1s steps(1) infinite;
+}
+@keyframes vcr-blink {
+  50% { opacity: 0; }
+}
+.vcr-brand {
+  font-family: var(--font-osd);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: var(--color-muted);
+}
+@media (max-width: 767.98px) {
+  .vcr-brand {
+    display: none;
+  }
+  .vcr-display {
+    min-width: 0;
+    font-size: 1.05rem;
+  }
+}
+.tv-full .vcr {
+  width: var(--tv-w);
+  margin-top: 0;
+}
+@media (max-height: 500px) {
+  .tv-full .vcr {
+    display: none;
+  }
+}
+
 /*
  * Fullscreen TV. The same element in both modes: the Fullscreen API (the
  * browser puts it over everything) or screen mode (fixed over the page, above
@@ -707,4 +1047,69 @@ body {
   .tube-light {
     animation: none !important;
   }
+}
+
+/* ------------------------------------------------------------ answering machine */
+.machine {
+  padding: 1rem 1.25rem 1.1rem;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #2a2e2c, #171a18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 12px 30px rgb(0 0 0 / 0.55);
+}
+.machine-light {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #3a1513;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.8);
+  flex: none;
+}
+.machine-light--on {
+  background: #ff4a3d;
+  box-shadow: 0 0 10px 2px rgb(255 74 61 / 0.65);
+  animation: vcr-blink 1.2s steps(1) infinite;
+}
+.machine-count {
+  min-width: 1.8rem;
+  padding: 0 0.3rem;
+  background: #140605;
+  color: #ff6a5d;
+  font-family: var(--font-osd);
+  font-size: 1.5rem;
+  text-align: center;
+  text-shadow: 0 0 6px rgb(255 74 61 / 0.6);
+}
+.machine-tape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  background: #0d0f0e;
+  border: 1px solid var(--color-panel-edge);
+  font-family: var(--font-osd);
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.machine-when {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.machine-msg--late p:last-child {
+  color: var(--color-crt-amber);
+  letter-spacing: 0.04em;
+}
+.nav-dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.3rem;
+  border-radius: 50%;
+  background: #ff4a3d;
+  box-shadow: 0 0 8px rgb(255 74 61 / 0.7);
+  vertical-align: 0.2em;
+  animation: vcr-blink 1.2s steps(1) infinite;
 }

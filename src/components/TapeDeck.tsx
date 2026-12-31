@@ -5,9 +5,11 @@ import { useEffect, useRef } from "react";
 import { filmById } from "@/lib/catalogue";
 import { formatDueLong, formatTimeLeft } from "@/lib/format";
 import { timeUntilDue } from "@/lib/time";
+import { AnsweringMachine } from "./AnsweringMachine";
 import { CursedTape } from "./CursedTape";
 import { RentalPanel } from "./RentalPanel";
 import { useStore } from "./StoreProvider";
+import { VcrPanel } from "./VcrPanel";
 import { VhsPlayer } from "./VhsPlayer";
 
 /** The /tape page: whatever the member has out, in the deck. */
@@ -33,12 +35,15 @@ export function TapeDeck() {
             The deck is empty, {member.name}.
           </h1>
           <div className="crt mt-8">
-            <div className="crt-screen">
-              <p className="osd osd-layer flex items-center justify-center">
-                <span className="osd-chip">No tape</span>
-              </p>
+            <div className="crt-screen crt-on tv-blue">
+              <div className="osd osd-layer flex flex-col justify-between">
+                <span aria-hidden="true">Video 1</span>
+                <p className="text-center">No tape</p>
+                <span />
+              </div>
             </div>
           </div>
+          <VcrPanel mode="empty" />
           <p className="mt-6 text-xl text-tube-dim">
             Pick something from the{" "}
             <Link href="/" className="text-tube underline underline-offset-4">
@@ -69,8 +74,9 @@ export function TapeDeck() {
               </>
             )}
           </div>
-          <aside aria-label="Your rental">
+          <aside aria-label="Your rental" className="flex flex-col gap-6">
             <RentalPanel />
+            <AnsweringMachine />
           </aside>
         </div>
       )}

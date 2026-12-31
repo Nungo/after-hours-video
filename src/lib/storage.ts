@@ -12,6 +12,7 @@ export const KEYS = {
   rental: `${PREFIX}rental`,
   offset: `${PREFIX}demo-offset`,
   sound: `${PREFIX}sound`,
+  machine: `${PREFIX}machine`,
 } as const;
 
 const VERSION = 1;
@@ -154,4 +155,20 @@ export function loadSoundOn(store: KeyValueStore): boolean {
 
 export function saveSoundOn(store: KeyValueStore, on: boolean): void {
   write(store, KEYS.sound, on ? { on: true } : null);
+}
+
+// ---------------------------------------------------------------------------
+// Answering machine: which messages have been played. Cleared by "Tear up card" with everything else.
+
+export function loadHeard(store: KeyValueStore): string[] {
+  return (
+    read(store, KEYS.machine, (v) =>
+      Array.isArray(v.heard) && v.heard.every((x) => typeof x === "string") ? (v.heard as string[]) : null,
+    ) ?? []
+  );
+}
+
+export function saveHeard(store: KeyValueStore, heard: readonly string[]): void {
+  // Only the most recent ids matter; keep the key small.
+  write(store, KEYS.machine, heard.length ? { heard: [...heard].slice(-40) } : null);
 }

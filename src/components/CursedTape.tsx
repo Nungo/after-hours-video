@@ -153,7 +153,7 @@ export function CursedTape({ member, rental }: { member: Member; rental: Rental 
   return (
     <div ref={tvRef} className={tv.active ? "tv-full" : undefined}>
       <div className="crt">
-        <div className="crt-screen">
+        <div className="crt-screen crt-on">
           {tape.src ? (
             <video
               ref={video}

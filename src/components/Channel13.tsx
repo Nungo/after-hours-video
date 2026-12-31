@@ -59,7 +59,7 @@ export function Channel13() {
       <h1 className="sr-only">Channel 13</h1>
       <div ref={tvRef} className={tv.active ? "tv-full" : undefined}>
         <div className="crt">
-          <div className="crt-screen">
+          <div className="crt-screen crt-on">
             {status.kind === "on-air" ? (
               <Broadcast key={status.airing.start} film={filmById(status.filmId)!} airing={status.airing} now={now} />
             ) : (

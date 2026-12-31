@@ -133,3 +133,21 @@ Each task lists the requirements it covers. Tasks are ordered so the time logic 
   - "For judges: demo clock" button fixed at the bottom of every page, above the phone rental bar; Shift+Alt+D and `?demo=1` kept.
   - "How to judge this in 2 minutes" in README.
   - _Requirements: 6.1, 16.1 to 16.4_
+
+- [x] 21. A real store: 50 films in aisles
+  - Found and checked 42 more films on Archive.org with `scripts/discover-films.mjs` (licence field, single MP4); taglines and original synopses for all 50; eight staff picks.
+  - Hanging aisle signs (tab list), staff-pick cards, genre bands on the boxes, tagline and synopsis on the back.
+  - Channel 13 rotates through the 24 horror films.
+  - _Requirements: 17.1 to 17.5_
+
+- [x] 22. The VCR at home
+  - CRT power-on, blue VIDEO 1 screen, VCR panel with blinking 12:00, warning-card pre-roll, picture search on FF/REW, pause jitter, bouncing-logo screensaver.
+  - _Requirements: 18.1 to 18.6_
+
+- [x] 23. The answering machine
+  - `machineMessages` with property tests 25 and 26; the machine on the player page; heard messages in `ahv:machine`; the header dot.
+  - _Requirements: 19.1 to 19.4_
+
+- [x] 24. Store identity
+  - Icon, Apple touch icon, share image with alt text, Open Graph and Twitter metadata, theme colour, themed 404.
+  - _Requirements: 20.1 to 20.3_
