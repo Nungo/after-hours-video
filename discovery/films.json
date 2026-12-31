@@ -1,0 +1,7257 @@
+{
+ "generatedAt": "2026-12-31T22:31:28.207Z",
+ "existing": [
+  {
+   "id": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234",
+   "title": "Night of the Living Dead (1968 original, smaller file size)",
+   "year": null,
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+   "collection": [
+    "bliptv",
+    "vlogs"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 1,
+   "mp4File": "Walkingshadows-NightOfTheLivingDeadSmallerFileSize234_512kb.mp4",
+   "mp4SizeMB": 484,
+   "mp4LengthMin": 95,
+   "lengthFromItem": false
+  },
+  {
+   "id": "CarnivalOfSouls1962",
+   "title": "Carnival of Souls (1962)",
+   "year": null,
+   "licenseurl": "http://creativecommons.org/licenses/by/3.0/",
+   "collection": [
+    "SciFi_Horror",
+    "feature_films",
+    "moviesandfilms"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 2,
+   "mp4File": "Carnival_of_Souls.mp4",
+   "mp4SizeMB": 286,
+   "mp4LengthMin": 82,
+   "lengthFromItem": false
+  },
+  {
+   "id": "HouseOnHauntedHill1959",
+   "title": "House on Haunted Hill (1959)",
+   "year": null,
+   "licenseurl": "http://creativecommons.org/licenses/by/3.0/",
+   "collection": [
+    "SciFi_Horror",
+    "feature_films",
+    "moviesandfilms"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 2,
+   "mp4File": "House-On-Haunted-Hill_512kb.mp4",
+   "mp4SizeMB": 359,
+   "mp4LengthMin": 75,
+   "lengthFromItem": false
+  },
+  {
+   "id": "white_zombie",
+   "title": "White Zombie",
+   "year": "1932",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+   "collection": [
+    "SciFi_Horror",
+    "feature_films",
+    "moviesandfilms"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 2,
+   "mp4File": "white_zombie_512kb.mp4",
+   "mp4SizeMB": 285,
+   "mp4LengthMin": 65,
+   "lengthFromItem": false
+  },
+  {
+   "id": "TheLastManOnEarth1964_201808",
+   "title": "The Last Man On Earth (1964)",
+   "year": "1964",
+   "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+   "collection": [
+    "opensource_movies",
+    "community"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 1,
+   "mp4File": "The Last Man on Earth (1964).mp4",
+   "mp4SizeMB": 542,
+   "mp4LengthMin": 87,
+   "lengthFromItem": false
+  },
+  {
+   "id": "The_Bat_Vincent_Price",
+   "title": "The Bat",
+   "year": "1959",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+   "collection": [
+    "SciFi_Horror",
+    "feature_films",
+    "moviesandfilms"
+   ],
+   "downloads": 0,
+   "videoOriginals": 2,
+   "mp4Count": 4,
+   "mp4File": "The_Bat_512kb.mp4",
+   "mp4SizeMB": 355,
+   "mp4LengthMin": 82,
+   "lengthFromItem": false
+  },
+  {
+   "id": "brain_that_wouldnt_die",
+   "title": "Brain That Wouldn't Die, The",
+   "year": "1962",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+   "collection": [
+    "film_scifi",
+    "feature_films",
+    "moviesandfilms"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 2,
+   "mp4File": "brain_that_wouldnt_die_512kb.mp4",
+   "mp4SizeMB": 300,
+   "mp4LengthMin": 71,
+   "lengthFromItem": false
+  },
+  {
+   "id": "AttackOfTheGiantLeeches",
+   "title": "Attack of the Giant Leeches",
+   "year": "1959",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+   "collection": [
+    "SciFi_Horror",
+    "feature_films",
+    "moviesandfilms"
+   ],
+   "downloads": 0,
+   "videoOriginals": 1,
+   "mp4Count": 2,
+   "mp4File": "AttackOfTheGiantLeeches_512kb.mp4",
+   "mp4SizeMB": 272,
+   "mp4LengthMin": 62,
+   "lengthFromItem": false
+  }
+ ],
+ "candidates": [
+  {
+   "aisle": "horror",
+   "title": "The Little Shop of Horrors",
+   "year": 1960,
+   "minutes": 72,
+   "found": 40,
+   "matched": 27,
+   "chosen": {
+    "id": "The_Little_Shop_of_Horrors.mpeg",
+    "title": "The Little Shop of Horrors",
+    "year": "1960",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The_Little_Shop_of_Horrors_512kb.mp4",
+    "mp4SizeMB": 316,
+    "mp4LengthMin": 73,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "TheLittleShopOfHorrorswithSpanishSubtitles",
+     "title": "The Little Shop Of Horrors (with spanish subtitles)",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The_Little_Shop_of_Horrors_512kb_sub.mp4",
+     "mp4SizeMB": 201,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "The.Little.Shop.of.Horrors.60",
+     "title": "The Little Shop of Horrors",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 1,
+     "mp4File": "The.Little.Shop.of.Horrors.60.mp4",
+     "mp4SizeMB": 430,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "The_Little_Shop_of_Horrors_60",
+     "title": "The Little Shop of Horrors",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 1,
+     "mp4File": "The_Little_Shop_of_Horrors_60.mp4",
+     "mp4SizeMB": 430,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the.little.shop.of.horrors.1960.1080p.bluray.x264-psychd",
+     "title": "The Little Shop of Horrors (1960) [P&M] 1080p Blu-Ray (5.5GB)",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "the.little.shop.of.horrors.1960.1080p.bluray.x264-psychd.mp4",
+     "mp4SizeMB": 448,
+     "mp4LengthMin": 72,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "A Bucket of Blood",
+   "year": 1959,
+   "minutes": 66,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "BucketOfBlood720p1959",
+    "title": "A Bucket of Blood",
+    "year": "1959",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "bucketofblood720p.mp4",
+    "mp4SizeMB": 428,
+    "mp4LengthMin": 65,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "a-bucket-of-blood-1959",
+     "title": "A Bucket Of Blood (1959) High Quality Scan",
+     "year": "1959-10",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "A Bucket of Blood (1959).mp4",
+     "mp4SizeMB": 881,
+     "mp4LengthMin": 66,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "a-bucket-of-blood-1959_20250321",
+     "title": "A Bucket of Blood (1959)",
+     "year": "1959-10-21",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "A Bucket of Blood (1959).mp4",
+     "mp4SizeMB": 405,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "ABucketofBlood",
+     "title": "A Bucket of Blood",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Bucket_1959_512kb.mp4",
+     "mp4SizeMB": 285,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "ABucketOfBlood1959",
+     "title": "A Bucket of Blood (1959)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "A_Bucket_Of_Blood_512kb.mp4",
+     "mp4SizeMB": 283,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Terror",
+   "year": 1963,
+   "minutes": 81,
+   "found": 40,
+   "matched": 8,
+   "chosen": {
+    "id": "TheTerror",
+    "title": "The Terror",
+    "year": "1963",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "TheTerror_512kb.mp4",
+    "mp4SizeMB": 345,
+    "mp4LengthMin": 79,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "TheTerrorwithSpanishSubtitles",
+     "title": "The Terror (with spanish subtitles)",
+     "year": "1963",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "TheTerror_512kb_sub.mp4",
+     "mp4SizeMB": 263,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-terror-1963_202505",
+     "title": "The Terror (1963)",
+     "year": "1963-05-30",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Terror (1963).mp4",
+     "mp4SizeMB": 493,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "RogerCormansTheTerror720p",
+     "title": "The Terror (Widescreen 720p HD)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 3,
+     "mp4File": "theterror720p_512kb.mp4",
+     "mp4SizeMB": 381,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "PhantasmagoriaTheater-TheTerror1963627",
+     "title": "The Terror (1963)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "bliptv",
+      "vlogs"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "PhantasmagoriaTheater-TheTerror1963627_512kb.mp4",
+     "mp4SizeMB": 344,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Dementia 13",
+   "year": 1963,
+   "minutes": 75,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "dementia-13-1963_202312",
+    "title": "Dementia 13 (1963)",
+    "year": "1963",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "feature_films_unsorted",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Dementia 13 (1963).mp4",
+    "mp4SizeMB": 456,
+    "mp4LengthMin": 75,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "dementia.-13.1963",
+     "title": "Dementia 13 (1963)",
+     "year": "1963",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Dementia 13 (1963)/mp4/Dementia.13.1963.mp4",
+     "mp4SizeMB": 1361,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Dementia13withSpanishSubtitles",
+     "title": "Dementia 13 (with spanish subtitles)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Dementia13_512kb_sub.mp4",
+     "mp4SizeMB": 218,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "16dementia13",
+     "title": "Beware Theater presents  Dementia 13",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "podcasts-video"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "16 dementia 13.mp4",
+     "mp4SizeMB": 560,
+     "mp4LengthMin": 90,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "monster-movie-night-season-3-episode-14",
+     "title": "Monster Movie Night Dementia 13 Season 3 Episode 14",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Monster Movie Night season 3 episode 14.mp4",
+     "mp4SizeMB": 504,
+     "mp4LengthMin": 83,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Nosferatu",
+   "year": 1922,
+   "minutes": 94,
+   "found": 40,
+   "matched": 35,
+   "chosen": {
+    "id": "Nosferatu1922VHS",
+    "title": "Nosferatu - A Symphony of Terror (1922)",
+    "year": "1922",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "vhsmovies",
+     "vhsvault"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Nosferatu (1922).mp4",
+    "mp4SizeMB": 2273,
+    "mp4LengthMin": 84,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "Nosferatu1922_58",
+     "title": "Nosferatu (1922)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Nosferatu-mid-3.mp4",
+     "mp4SizeMB": 515,
+     "mp4LengthMin": 92,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "dom-6669newnosferatu",
+     "title": "Silent Horror Film: Nosferatu",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "collection": [
+      "denveropenmedia",
+      "openmediaproject",
+      "community_media",
+      "newsandpublicaffairs",
+      "audio_sermons",
+      "audio_religion"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "dom-6669newnosferatu.mp4",
+     "mp4SizeMB": 581,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "nosferatu_201508",
+     "title": "Nosferatu",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "dom-6567newnosferatu.mp4",
+     "mp4SizeMB": 581,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "CEP177",
+     "title": "Nosferatu - The Vampire Aboard Ship",
+     "year": "1922",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "stock_footage",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1100
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Cabinet of Dr. Caligari",
+   "year": 1920,
+   "minutes": 76,
+   "match": "caligari",
+   "found": 46,
+   "matched": 43,
+   "chosen": {
+    "id": "DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+    "title": "Das Kabinett des Doktor Caligari ( The Cabinet of Dr. Caligari )",
+    "year": "1919",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "silent_films",
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "The_Cabinet_of_Dr._Caligari_512kb.mp4",
+    "mp4SizeMB": 222,
+    "mp4LengthMin": 51,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "NightOfTheLivingDeadwithSpanishSubtitles",
+     "title": "The Cabinet Of Dr. Caligari (with spanish subtitles)",
+     "year": "1920",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "TheCabinetOfDrCaligari_SpanishSubs_512kb.mp4",
+     "mp4SizeMB": 310,
+     "mp4LengthMin": 72,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Gabinet.doktora.Caligari.1920Rez.RobertWiene",
+     "title": "Gabinet doktora Caligari (Das Cabinet des Dr. Caligari) - Niemcy, 1920 - reż. Robert Wiene",
+     "year": "1920",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Gabinet.doktora.Caligari.(1920)-rez.Robert-Wiene.mp4",
+     "mp4SizeMB": 445,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "videoplayback_20200716_1813",
+     "title": "The Cabinet of Dr. Caligari",
+     "year": "1920",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "videoplayback.mp4",
+     "mp4SizeMB": 249,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-cabinet-of-dr.-caligari",
+     "title": "The Cabinet of Dr. Caligari (1920) – Full Movie 4K Restoration",
+     "year": "1920",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Cabinet of Dr. Caligari.ia.mp4",
+     "mp4SizeMB": 453,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Phantom of the Opera",
+   "year": 1925,
+   "minutes": 93,
+   "found": 40,
+   "matched": 17,
+   "chosen": {
+    "id": "ThePhantomoftheOpera",
+    "title": "The Phantom of the Opera",
+    "year": "1925",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "silent_films",
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Phantom_of_the_Opera_512kb.mp4",
+    "mp4SizeMB": 464,
+    "mp4LengthMin": 106,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "ThePhantomOfTheOpera_364",
+     "title": "The Phantom of the Opera",
+     "year": "1925",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "silent_films",
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "ThePhantomOfTheOperaPresentedByMoviePowder_512kb.mp4",
+     "mp4SizeMB": 464,
+     "mp4LengthMin": 107,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "PhantomOfTheOpera1925HD",
+     "title": "The Phantom of the Opera (original 1925 version in HD)",
+     "year": "1925",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Phantom of the Opera (Silent 1925).mp4",
+     "mp4SizeMB": 1815,
+     "mp4LengthMin": 103,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-phantom-of-the-opera-1925_202505",
+     "title": "The Phantom of the Opera (1925)",
+     "year": "1925-01-07",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Phantom of the Opera (1925).mp4",
+     "mp4SizeMB": 665,
+     "mp4LengthMin": 107,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "ThePhantomOfTheOpera1925WithNewSynchronizedScore",
+     "title": "The Phantom of the Opera (1925) with New Synchronized Score",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "ThePhantomOfTheOperaA05.mp4",
+     "mp4SizeMB": 676,
+     "mp4LengthMin": 108,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Häxan",
+   "year": 1922,
+   "minutes": 105,
+   "match": "haxan",
+   "found": 40,
+   "matched": 35,
+   "chosen": {
+    "id": "Haxan_tinted_and_subtitled",
+    "title": "Haxan",
+    "year": "1922",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "silent_films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Haxan_512kb.mp4",
+    "mp4SizeMB": 457,
+    "mp4LengthMin": 105,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "haxan-1922_202312",
+     "title": "Häxan (1922)",
+     "year": "1922",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Häxan (1922).mp4",
+     "mp4SizeMB": 645,
+     "mp4LengthMin": 106,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "haxan_202205",
+     "title": "Häxan: Witchcraft Throughout the Ages (1922) with English subtitles",
+     "year": "1922",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "haxan.mp4",
+     "mp4SizeMB": 2017,
+     "mp4LengthMin": 106,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "haxan-pnm",
+     "title": "Haxan (1922) [P&M] 1080p Blu-ray (10GB)",
+     "year": "1922",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "haxan.1922.1080p.bluray.x264-usury.mp4",
+     "mp4SizeMB": 645,
+     "mp4LengthMin": 106,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "haxan.-1922.-fantasy-horror-multisubs.-720p.x-264-classics",
+     "title": "Haxan 1922 (full movie)",
+     "year": "1922",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 2,
+     "mp4File": "Haxan.1922.(Fantasy-Horror-Multisubs).720p.x264-Classics/Haxan.1922.(Fantasy-Horror-Multisubs).720p.x264-Classics.mp4",
+     "mp4SizeMB": 645,
+     "mp4LengthMin": 105,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Dr. Jekyll and Mr. Hyde",
+   "year": 1920,
+   "minutes": 79,
+   "match": "jekyll",
+   "found": 40,
+   "matched": 13,
+   "chosen": {
+    "id": "dr.-jekyll-and-mr.-hyde-1920_202504",
+    "title": "Dr. Jekyll and Mr. Hyde (1920)",
+    "year": "1920-03-18",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "feature_films_unsorted",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Dr. Jekyll and Mr. Hyde (1920).mp4",
+    "mp4SizeMB": 510,
+    "mp4LengthMin": 82,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "dr.-jekyll-and-mr.-hyde-1920-by-john-s.-robertson",
+     "title": "Dr. Jekyll and Mr. Hyde (1920)",
+     "year": "1920",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Dr..Jekyll.And.Mr..Hyde.1920.720p.BluRay.x264.AAC-[YTS.MX].mp4",
+     "mp4SizeMB": 766,
+     "mp4LengthMin": 80,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "dr-jekyll-and-mr-hyde-1920-colorized-movie-720p-hd",
+     "title": "Dr. Jekyll and Mr. Hyde (restored, colorized) (1920, horror, imdb score: 7)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "dr jekyll and mr hyde-1920-colorized movie-720p-hd.mp4",
+     "mp4SizeMB": 479,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "Dr.JekyllAndMr.HydeSilentJohnBarrymore",
+     "title": "Dr. Jekyll and Mr. Hyde, silent, John Barrymore",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "NewdrjandMrhyde.mp4",
+     "mp4SizeMB": 497,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "DrJekyllandMrHyde",
+     "title": "Dr. Jekyll and Mr. Hyde",
+     "year": "1920",
+     "licenseurl": null,
+     "collection": [
+      "silent_films",
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "DrJekyllandMrHyde_512kb.mp4",
+     "mp4SizeMB": 357,
+     "mp4LengthMin": 82,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Devil Bat",
+   "year": 1940,
+   "minutes": 68,
+   "found": 27,
+   "matched": 27,
+   "chosen": {
+    "id": "thedevilbat",
+    "title": "The Devil Bat",
+    "year": "1940-01-01",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "videoplayback.mp4",
+    "mp4SizeMB": 212,
+    "mp4LengthMin": 68,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-devil-bat-1940",
+     "title": "The Devil Bat (1940)",
+     "year": "1940",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Devil Bat (1940).ia.mp4",
+     "mp4SizeMB": 896,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-devil-bat-pnm",
+     "title": "The Devil Bat (1940) [P&M] High Fidelity 1080p (854MB)",
+     "year": "1940",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Devil Bat (1940) BELA LUGOSI (1080p_24fps_H264-128kbit_AAC).ia.mp4",
+     "mp4SizeMB": 896,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-devil-bat-1940_202403",
+     "title": "The Devil Bat 1940 Horror [1:08:12] Bela Lugosi",
+     "year": "1940",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Devil Bat (1940).mp4",
+     "mp4SizeMB": 373,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "HalloweenDriveInCinemaSpecial",
+     "title": "Cinema Phantom Halloween Drive In Special With the Devil Bat Starring Bela Lugosi!",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Halloween Drive-In Cinema Special.mp4",
+     "mp4SizeMB": 184,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Corpse Vanishes",
+   "year": 1942,
+   "minutes": 64,
+   "found": 29,
+   "matched": 29,
+   "chosen": {
+    "id": "TheCorpseVanishes",
+    "title": "The Corpse Vanishes",
+    "year": "1942",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "TheCorpseVanishes_512kb.mp4",
+    "mp4SizeMB": 276,
+    "mp4LengthMin": 63,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-corpse-vanishes-1942_202408",
+     "title": "The Corpse Vanishes 1942 ★★½ CC: Mystery/Thriller HD [1:02:54]",
+     "year": "1942",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Corpse Vanishes {1942}.ia.mp4",
+     "mp4SizeMB": 772,
+     "mp4LengthMin": 63,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-corpse-vanishes-pnm",
+     "title": "The Corpse Vanishes (1942) [P&M] 1080p (613MB)",
+     "year": "1942",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Corpse Vanishes (1942) Bela Lugosi _ Horror, Sci-Fi Full Length Movie (1080p_25fps_H264-128kbit_AAC).ia.mp4",
+     "mp4SizeMB": 643,
+     "mp4LengthMin": 63,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-corpse-vanishes-1942",
+     "title": "The Corpse Vanishes (1942)",
+     "year": "1942",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Corpse Vanishes (1942).ia.mp4",
+     "mp4SizeMB": 643,
+     "mp4LengthMin": 63,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheCorpseVanishesVers2",
+     "title": "The Corpse Vanishes ",
+     "year": "2016-11-05",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Corpse Vanishes vers 2.mp4",
+     "mp4SizeMB": 396,
+     "mp4LengthMin": 63,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Screaming Skull",
+   "year": 1958,
+   "minutes": 68,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "TheScreamingSkull",
+    "title": "The Screaming Skull",
+    "year": "1958",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "TheScreamingSkull.mp4",
+    "mp4SizeMB": 423,
+    "mp4LengthMin": 67,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "TheScreamingSkullHD1958",
+     "title": "The Screaming Skull (HD)",
+     "year": "1958",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "TheVideoCellarCollection",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 1,
+     "mp4File": "TheScreamingSkullHD1958.mp4",
+     "mp4SizeMB": 426,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the.-screaming.-skull.-1958",
+     "title": "The Screaming Skull (1958)",
+     "year": "1958",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Screaming Skull (1958)/The.Screaming.Skull.1958.mp4",
+     "mp4SizeMB": 1165,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheScreamingSkull1958",
+     "title": "The Screaming Skull 1958",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/by/3.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 3,
+     "mp4File": "The-Screaming-Skull_512kb.mp4",
+     "mp4SizeMB": 311,
+     "mp4LengthMin": 67,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "TEENAGEZOMBIESSCREAMINGSKULL",
+     "title": "BOOTLEGGER'S DRIVE-IN SATURDAY NIGHT: TEENAGE ZOMBIES & THE SCREAMING SKULL",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 8,
+     "mp4File": "VIDEO_TS/VTS_02_1.mp4",
+     "mp4SizeMB": 258,
+     "mp4LengthMin": 41,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Killer Shrews",
+   "year": 1959,
+   "minutes": 69,
+   "found": 38,
+   "matched": 38,
+   "chosen": {
+    "id": "The_Killer_Shrews_1959",
+    "title": "The Killer Shrews",
+    "year": "1959",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The_Killer_Shrews_512kb.mp4",
+    "mp4SizeMB": 300,
+    "mp4LengthMin": 69,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-killer-shrews-1959",
+     "title": "The Killer Shrews (1959)",
+     "year": "1959",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Killer Shrews (1959).ia.mp4",
+     "mp4SizeMB": 315,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the.-killer.-shrews.-1959",
+     "title": "The Killer Shrews (1959)",
+     "year": "1959",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Killer Shrews (1959)/mp4/The.Killer.Shrews.1959.mp4",
+     "mp4SizeMB": 1229,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "PhantasmagoriaTheater-TheKillerShrews1959444",
+     "title": "The Killer Shrews (1959)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "bliptv",
+      "vlogs"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "PhantasmagoriaTheater-TheKillerShrews1959444_512kb.mp4",
+     "mp4SizeMB": 300,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "TheKillerShrews",
+     "title": "The Killer Shrews",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The_Killer_Shrews.mp4",
+     "mp4SizeMB": 430,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Giant Gila Monster",
+   "year": 1959,
+   "minutes": 74,
+   "found": 33,
+   "matched": 33,
+   "chosen": {
+    "id": "the-giant-gila-monster-1959",
+    "title": "The Giant Gila Monster (1959) full movie hi-quality hd",
+    "year": "1959-06-25",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The Giant Gila Monster (1959).ia.mp4",
+    "mp4SizeMB": 2359,
+    "mp4LengthMin": 74,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-giant-gila-monster-1959_202505",
+     "title": "The Giant Gila Monster (1959)",
+     "year": "1959-01-01",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Giant Gila Monster (1959).mp4",
+     "mp4SizeMB": 462,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheGiantGilaMonster",
+     "title": "The Giant Gila Monster",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_picfixer",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The_Giant_Gila_Monster.mp4",
+     "mp4SizeMB": 716,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "TheGiantGilaMonsterWidescreenQualityUpgrade",
+     "title": "THE GIANT GILA MONSTER widescreen & quality upgrade",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_picfixer",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "THE GIANT GILA MONSTER.mp4",
+     "mp4SizeMB": 547,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "monster-movie-night-the-giant-gila-monster",
+     "title": "Monster Movie Night The Giant Gila Monster season 17 ep 15 ep 382",
+     "year": null,
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "monster movie night The giant gila monster.ia.mp4",
+     "mp4SizeMB": 683,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Wasp Woman",
+   "year": 1959,
+   "minutes": 73,
+   "found": 38,
+   "matched": 38,
+   "chosen": {
+    "id": "The_Wasp_Women",
+    "title": "The Wasp Woman",
+    "year": "1960",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The_Wasp_Women_512kb.mp4",
+    "mp4SizeMB": 316,
+    "mp4LengthMin": 73,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the.-wasp.-woman.-1959.-theatrical.-cut.-1080p.-blu-ray.-h-264.-aac-rarbg",
+     "title": "The Wasp Woman (Theatrical Cut) (1959) [P&M] 16:9 1080p Blu-Ray (1.2GB)",
+     "year": "1959",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The.Wasp.Woman.1959.THEATRICAL.CUT.1080p.BluRay.H264.AAC-RARBG.ia.mp4",
+     "mp4SizeMB": 1252,
+     "mp4LengthMin": 61,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-wasp-woman-1959",
+     "title": "The Wasp Woman (1959) full movie Hi-Quality scan",
+     "year": "1959-10-30",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Wasp Woman (1959) Roger Corman - Horror, Sci-Fi Full Length Movie-JpPAN6frZmU.mp4",
+     "mp4SizeMB": 296,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-wasp-woman-1959_202312",
+     "title": "The Wasp Woman ( 1959)",
+     "year": "1959",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Wasp Woman (1959).ia.mp4",
+     "mp4SizeMB": 1494,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheWaspWoman1959",
+     "title": "The Wasp Woman (1959)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/by/3.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The-Wasp-Woman_512kb.mp4",
+     "mp4SizeMB": 350,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Tormented",
+   "year": 1960,
+   "minutes": 75,
+   "found": 40,
+   "matched": 11,
+   "chosen": {
+    "id": "tormented",
+    "title": "Tormented",
+    "year": "1960",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "tormented_512kb.mp4",
+    "mp4SizeMB": 322,
+    "mp4LengthMin": 76,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "Tormented_861",
+     "title": "Tormented",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "MoviePowderPresentsTormented_512kb.mp4",
+     "mp4SizeMB": 325,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "tormented-1960_202505",
+     "title": "Tormented (1960)",
+     "year": "1960-09-22",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Tormented (1960).mp4",
+     "mp4SizeMB": 466,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "PhantasmagoriaTheater-Tormented1960297",
+     "title": "Tormented (1960)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "bliptv",
+      "vlogs"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "PhantasmagoriaTheater-Tormented1960297_512kb.mp4",
+     "mp4SizeMB": 325,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "tormented-1960_202411",
+     "title": "Tormented 1960",
+     "year": "1960",
+     "licenseurl": null,
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Tormented 1960.mp4",
+     "mp4SizeMB": 570,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Metropolis",
+   "year": 1927,
+   "minutes": 120,
+   "found": 40,
+   "matched": 8,
+   "chosen": {
+    "id": "metropolis-1927-english-titles",
+    "title": "Metropolis 1927 English Titles",
+    "year": "1927",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Metropolis-1927-EnglishTitles.ia.mp4",
+    "mp4SizeMB": 1510,
+    "mp4LengthMin": 149,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "metropolis-1927_202511",
+     "title": "\"Metropolis\" by Fritz Lang (1927)",
+     "year": "1927-01-27",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Metropolis 1927.ia.mp4",
+     "mp4SizeMB": 830,
+     "mp4LengthMin": 150,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "berlin-symphony-of-a-metropolis-1927-by-walter-ruttmann",
+     "title": "Berlin: Symphony of a Metropolis (1927)",
+     "year": "1927",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1100
+    },
+    {
+     "id": "metropolis_202511",
+     "title": "Metropolis",
+     "year": "1927-01-10",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Metropolis .mp4",
+     "mp4SizeMB": 1138,
+     "mp4LengthMin": 148,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "metropolis-1927-full-movie-4-k-color-remastered-2023-colorized-with-gottfried-huppertz-score",
+     "title": "Metropolis ( 1927) Full Movie 4 K Color Remastered 2023 Colorized With Gottfried Huppertz Score",
+     "year": "1927",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Metropolis (1927) Full Movie _ 4K Color Remastered_ 2023 Colorized with Gottfried Huppertz Score.mp4",
+     "mp4SizeMB": 367,
+     "mp4LengthMin": 145,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "The Lost World",
+   "year": 1925,
+   "minutes": 90,
+   "found": 40,
+   "matched": 18,
+   "chosen": {
+    "id": "lost_world",
+    "title": "The Lost World",
+    "year": "1925",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "lost_world_512kb.mp4",
+    "mp4SizeMB": 297,
+    "mp4LengthMin": 68,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "lost_world_ACM",
+     "title": "The Lost World",
+     "year": "1925",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "lost_world_512kb.mp4",
+     "mp4SizeMB": 289,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheLostWorld512",
+     "title": "The Lost World (1925)",
+     "year": "1925",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 2,
+     "mp4File": "TheLostWorld512.mp4",
+     "mp4SizeMB": 527,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-lost-world-1925-1080p-blu-ray-x-264",
+     "title": "The Lost World (1925), 1080p, Blu Ray, x 264",
+     "year": "1925-01-01",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Lost.World.1925.1080p.BluRay.x264-[YTS.AM].mp4",
+     "mp4SizeMB": 1773,
+     "mp4LengthMin": 104,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the.-lost.-world.-1925.1080p.-blu-ray.x-264-sadpanda",
+     "title": "The Lost World (1925)",
+     "year": "1925-02-08",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "silent_films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Lost.World.1925.1080p.BluRay.x264-SADPANDA.mp4",
+     "mp4SizeMB": 609,
+     "mp4LengthMin": 104,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Plan 9 from Outer Space",
+   "year": 1957,
+   "minutes": 79,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "plan.-9.-from.-outer.-space.-1957",
+    "title": "Plan 9 from Outer Space (1957)",
+    "year": "1957",
+    "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Plan 9 From Outer Space (1957)/mp4/Plan.9.From.Outer.Space.1957.mp4",
+    "mp4SizeMB": 1400,
+    "mp4LengthMin": 78,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "plan-9-from-outer-space-1959-1080p-blu-ray-x-265-10bit-tigole",
+     "title": "Plan 9 From Outer Space (1959) (1080p BluRay x265 HEVC 10bit AAC 2.0 Tigole)",
+     "year": "1957-03-15",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Plan 9 from Outer Space (1959) (1080p BluRay x265 10bit Tigole).mp4",
+     "mp4SizeMB": 451,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "plan_9_from_outer_space_1957",
+     "title": "Plan 9 from Outer Space 1957",
+     "year": "1957",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "dvdtray_inbox",
+      "dvdtray"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 5,
+     "mp4File": "plan_9_from_outer_space_19571.mp4",
+     "mp4SizeMB": 459,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "plan-9-from-outer-space-1957-by-ed-wood",
+     "title": "Plan 9 From Outer Space (1957)",
+     "year": "1957",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Plan.9.From.Outer.Space.1957.1080p.BluRay.x264.AAC-[YTS.MX].mp4",
+     "mp4SizeMB": 1400,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "plan-9-from-outer-space",
+     "title": "Plan 9 From Outer Space",
+     "year": "1959",
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 1,
+     "mp4File": "plan-9-from-outer-space.mp4",
+     "mp4SizeMB": 454,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Robot Monster",
+   "year": 1953,
+   "minutes": 66,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "robot-monster-1953",
+    "title": "Robot Monster (1953)",
+    "year": "1953-06-24",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Robot Monster (1953).mp4",
+    "mp4SizeMB": 199,
+    "mp4LengthMin": 63,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "robot.-monster.-1953",
+     "title": "Robot Monster (1953)",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Robot Monster (1953)/mp4/Robot.Monster.1953.mp4",
+     "mp4SizeMB": 1304,
+     "mp4LengthMin": 73,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "mst3k-robot-monster",
+     "title": "Mystery Science Theater 3000 - Robot Monster (S01E07)",
+     "year": "1989-12-23",
+     "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "collection": [
+      "classic_tv_1980s",
+      "classic_tv",
+      "television"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Mystery Science Theater 3000 106 - Robot Monster.mp4",
+     "mp4SizeMB": 339,
+     "mp4LengthMin": 98,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "RobotMonster-Trailer",
+     "title": "Robot Monster - trailer",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "movie_trailers_unsorted",
+      "movie_trailers",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "RobotMonsterTrailer2",
+     "title": "ROBOT MONSTER trailer 2",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "movie_trailers_picfixer",
+      "movie_trailers",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Teenagers from Outer Space",
+   "year": 1959,
+   "minutes": 86,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "TeenagersFromOuterSpace",
+    "title": "Teenagers From Outer Space",
+    "year": "1959",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "TeenagersFromOuterSpace_512kb.mp4",
+    "mp4SizeMB": 373,
+    "mp4LengthMin": 85,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "teenagers-from-outer-space-1959",
+     "title": "Teenagers From Outer Space (1959) High Quality",
+     "year": "1959-06-02",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Teenagers from Outer Space (1959).mp4",
+     "mp4SizeMB": 1110,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TeenagersFromOuterSpace_1959",
+     "title": "Teenagers From Outer Space (1959)",
+     "year": "1959-06-01",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "TeenagersFromOuterSpace.mp4",
+     "mp4SizeMB": 530,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "teenagers-from-outer-space_202505",
+     "title": "Teenagers from Outer Space (1958)",
+     "year": "1959-06-03",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Teenagers from Outer Space (1959).mp4",
+     "mp4SizeMB": 534,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TeenagersFromOuterSpace1959",
+     "title": "Teenagers From Outer Space (1959)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "film_scifi",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "TeenagersFromOuterSpace1959DavidLove.mp4",
+     "mp4SizeMB": 530,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Rocketship X-M",
+   "year": 1950,
+   "minutes": 77,
+   "match": "rocketship",
+   "found": 12,
+   "matched": 12,
+   "chosen": {
+    "id": "rocketship.-x-m.-1950",
+    "title": "Rocketship X-M (1950)",
+    "year": "1950",
+    "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Rocketship X-M (1950)/mp4/Rocketship.X-M.1950.ia.mp4",
+    "mp4SizeMB": 680,
+    "mp4LengthMin": 79,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "rocketship-x-m-sci-fi-1950-lloyd-bridges-osa-massen-john-emery",
+     "title": "Rocketship X-M (1950) full movie - Lloyd Bridges, Osa Massen & John Emery",
+     "year": "1950-05-26",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Rocketship X-M  (Sci-Fi 1950)  Lloyd Bridges, Osa Massen & John Emery.ia.mp4",
+     "mp4SizeMB": 997,
+     "mp4LengthMin": 80,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "vhs-tape-mst3000-used-mystery-science-theater-3000-rocketship-xm-time-of-the-ape",
+     "title": "VHS Tape - MST3,000 - Used - Mystery Science Theater 3000 - Rocketship XM & Time of the Apes, Bananaman, You Can't Do That on TV",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "RocketshipX-mTrailer",
+     "title": "ROCKETSHIP X-M trailer",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "movie_trailers_picfixer",
+      "movie_trailers",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "rocketship-x-m-1950",
+     "title": "Rocketship X-M 1950 colorized (Lloyd Bridges)",
+     "year": "1950",
+     "licenseurl": null,
+     "collection": [
+      "colorized-movies",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Rocketship X-M 1950 colorized.mp4",
+     "mp4SizeMB": 557,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Killers from Space",
+   "year": 1954,
+   "minutes": 71,
+   "found": 34,
+   "matched": 34,
+   "chosen": {
+    "id": "Killers_from_space",
+    "title": "Killers From Space",
+    "year": "1954",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Killers_from_space_512kb.mp4",
+    "mp4SizeMB": 309,
+    "mp4LengthMin": 71,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "KillersFromSpace",
+     "title": "Killers from Space",
+     "year": "1954",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "film_scifi",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "KillersFromSpacePresentedByMoviePowder_512kb.mp4",
+     "mp4SizeMB": 309,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Killers_from_Space_1954",
+     "title": "Killers from Space",
+     "year": "1954",
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Killers_from_Space_1954.mp4",
+     "mp4SizeMB": 434,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "PhantasmagoriaTheater-KillersFromSpace1954113",
+     "title": "Killers from Space (1954)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "bliptv",
+      "vlogs"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "PhantasmagoriaTheater-KillersFromSpace1954113_512kb.mp4",
+     "mp4SizeMB": 309,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "KillersFromSpace_201711",
+     "title": "Killers From Space",
+     "year": "2017-11-30",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Killers_from_space.mp4",
+     "mp4SizeMB": 443,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "The Amazing Transparent Man",
+   "year": 1960,
+   "minutes": 58,
+   "found": 22,
+   "matched": 22,
+   "chosen": {
+    "id": "The_Amazing_Transparent_Man",
+    "title": "The Amazing Transparent Man",
+    "year": "1960",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "The_Amazing_Transparent_Man.mp4",
+    "mp4SizeMB": 357,
+    "mp4LengthMin": 57,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "TheAmazingTransparentMan1960SubtituladoEspanol",
+     "title": "The Amazing Transparent Man -1960- subtitulado español",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Amazing Transparent Man -1959- subtitulado español.mp4",
+     "mp4SizeMB": 357,
+     "mp4LengthMin": 57,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-amazing-transparent-man-1960_202401",
+     "title": "The Amazing Transparent Man (1960)",
+     "year": "1960",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Amazing Transparent Man (1960).mp4",
+     "mp4SizeMB": 163,
+     "mp4LengthMin": 58,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-amazing-transparent-man-1960",
+     "title": "The Amazing Transparent Man (1960)",
+     "year": "1960",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Amazing Transparent Man (1960).ia.mp4",
+     "mp4SizeMB": 451,
+     "mp4LengthMin": 57,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheAmazingTransparentMan1960",
+     "title": "The Amazing Transparent Man (1960)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "the-amazing-transparent-man_512kb.mp4",
+     "mp4SizeMB": 258,
+     "mp4LengthMin": 57,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Detour",
+   "year": 1945,
+   "minutes": 68,
+   "found": 40,
+   "matched": 18,
+   "chosen": {
+    "id": "Detour",
+    "title": "Detour",
+    "year": "1945",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Detour_512kb.mp4",
+    "mp4SizeMB": 295,
+    "mp4LengthMin": 68,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "Detour_66",
+     "title": "Detour",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "DetourPresentedByMoviePowder_512kb.mp4",
+     "mp4SizeMB": 295,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "detour-1945",
+     "title": "Detour 1945 Colorized",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Detour 1945.mp4",
+     "mp4SizeMB": 423,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "detour1945HD",
+     "title": "Detour (1945) [HD]",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Detour.1945.1080p.BluRay.x264-[YTS.AM].mp4",
+     "mp4SizeMB": 1163,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Detour1945_201808",
+     "title": "Detour (1945)",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Detour (1945).mp4",
+     "mp4SizeMB": 420,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "D.O.A.",
+   "year": 1950,
+   "minutes": 83,
+   "match": "d o a",
+   "found": 41,
+   "matched": 11,
+   "chosen": {
+    "id": "d.-o.-a.-1950",
+    "title": "D.O.A. (1949)",
+    "year": "1949",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "feature_films_unsorted",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "D.O.A. (1949).mp4",
+    "mp4SizeMB": 930,
+    "mp4LengthMin": 83,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "doa-1949",
+     "title": "D.O.A. 1949 colorized (Edmond O'Brien)",
+     "year": "1949",
+     "licenseurl": null,
+     "collection": [
+      "colorized-movies",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "DOA 1950.mp4",
+     "mp4SizeMB": 475,
+     "mp4LengthMin": 83,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "doa-1950_202506",
+     "title": "D.O.A. [1950]",
+     "year": "1950-04-21",
+     "licenseurl": null,
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "DOA 1950.ia.mp4",
+     "mp4SizeMB": 1306,
+     "mp4LengthMin": 83,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "turner_video_143",
+     "title": "D.O.A.",
+     "year": "1950",
+     "licenseurl": null,
+     "collection": [
+      "movie_trailers_unsorted",
+      "movie_trailers",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "143.mp4",
+     "mp4SizeMB": 478,
+     "mp4LengthMin": 83,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "DOA1950",
+     "title": "D.O.A. ( 1950)",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "DOA (1950).mp4",
+     "mp4SizeMB": 1000,
+     "mp4LengthMin": 83,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "The Hitch-Hiker",
+   "year": 1953,
+   "minutes": 71,
+   "match": "hitch",
+   "found": 42,
+   "matched": 21,
+   "chosen": {
+    "id": "Hitch_Hiker",
+    "title": "The Hitch-Hiker",
+    "year": "1953",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 2,
+    "mp4Count": 2,
+    "mp4File": "Hitch-Hiker_512kb.mp4",
+    "mp4SizeMB": 306,
+    "mp4LengthMin": 71,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-hitch-hiker-1953-film-noir",
+     "title": "The Hitch Hiker ( 1953) [ Film Noir]",
+     "year": "1953",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Hitch-Hiker (1953) [Film Noir].ia.mp4",
+     "mp4SizeMB": 323,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "service-mbrs-ntscrm-00047382-00047382",
+     "title": "The Hitch-Hiker 1953: Film/Noir HD BluRay [1:11:00]",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Hitch-Hiker 1953.mp4",
+     "mp4SizeMB": 1116,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-hitch-hiker-1953_202510",
+     "title": "The Hitch Hiker (1953)",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Hitch-Hiker (1953)/The Hitch-Hiker - 1953.mp4",
+     "mp4SizeMB": 1141,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-hitch-hiker-1953_202307",
+     "title": "The Hitch-Hiker (1953)",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Hitch-Hiker (1953).mp4",
+     "mp4SizeMB": 774,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "The Stranger",
+   "year": 1946,
+   "minutes": 95,
+   "found": 40,
+   "matched": 14,
+   "chosen": {
+    "id": "TheStranger_0",
+    "title": "The Stranger",
+    "year": "1946",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The_Stranger_512kb.mp4",
+    "mp4SizeMB": 397,
+    "mp4LengthMin": 91,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "TheStranger720p",
+     "title": "The Stranger (720p HD)",
+     "year": "1946",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "TheStranger720p.mp4",
+     "mp4SizeMB": 582,
+     "mp4LengthMin": 95,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the.stranger.1946.remastered.1080p.bluray.x264amiable",
+     "title": "The Stranger (1946) [P&M] 1080p Blu-ray (8.7GB)",
+     "year": "1946",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Stranger.1946.REMASTERED.1080p.BluRay.X264-AMIABLE.mp4",
+     "mp4SizeMB": 586,
+     "mp4LengthMin": 94,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Stranger1946HD",
+     "title": "The Stranger (1946) [HD]",
+     "year": "1946-07-02",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Stranger.1946.REMASTERED.1080p.BluRay.H264.AAC-RARBG.mp4",
+     "mp4SizeMB": 1925,
+     "mp4LengthMin": 94,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-stranger-1946_202511",
+     "title": "The Stranger (1946)",
+     "year": "1946",
+     "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Stranger (1946)/The Stranger - 1946.mp4",
+     "mp4SizeMB": 570,
+     "mp4LengthMin": 91,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Scarlet Street",
+   "year": 1945,
+   "minutes": 102,
+   "found": 32,
+   "matched": 32,
+   "chosen": {
+    "id": "ScarletStreet",
+    "title": "Scarlet Street",
+    "year": "1945",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Scarlet_Street_512kb.mp4",
+    "mp4SizeMB": 442,
+    "mp4LengthMin": 101,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "scarlet_street_ipod",
+     "title": "Scarlet Street",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Scarlet_Street_512kb.mp4",
+     "mp4SizeMB": 425,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "scarletstreet_ST",
+     "title": "Scarlet Street with subtitles",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "stream_aa923.mp4",
+     "mp4SizeMB": 623,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "scarlet.-street.-1945.1080p.-bluray.-dts.x-264-gcjm",
+     "title": "Scarlet Street (1945) [P&M] 1080p Blu-Ray (8.1GB)",
+     "year": "1945",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Scarlet.Street.1945.1080p.Bluray.DTS.x264-GCJM.mp4",
+     "mp4SizeMB": 603,
+     "mp4LengthMin": 102,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Scarlet.Street.194517",
+     "title": "Scarlet Street 1945 HD",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "ScarletStreet1945.mp4",
+     "mp4SizeMB": 637,
+     "mp4LengthMin": 102,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Kansas City Confidential",
+   "year": 1952,
+   "minutes": 99,
+   "found": 26,
+   "matched": 26,
+   "chosen": {
+    "id": "kansascityconfidencial",
+    "title": "Kansas City Confidential",
+    "year": "1952",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "kansascityconfidencial_512kb.mp4",
+    "mp4SizeMB": 429,
+    "mp4LengthMin": 99,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "kansas.-city.-confidential.-1952.1080p.-blu-ray.-h-264.-aac-rarbg",
+     "title": "Kansas City Confidential (1952) [P&M] 1080p Blu-ray (1.9GB)",
+     "year": "1952",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Kansas.City.Confidential.1952.1080p.BluRay.H264.AAC-RARBG.ia.mp4",
+     "mp4SizeMB": 2031,
+     "mp4LengthMin": 99,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "kansas-city-confidential-1952_202307",
+     "title": "Kansas City Confidential (1952)",
+     "year": "1952",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Kansas City Confidential (1952).mp4",
+     "mp4SizeMB": 813,
+     "mp4LengthMin": 99,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "kansas-city-confidential-1952_202310",
+     "title": "Kansas City Confidential (1952)",
+     "year": "1952",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Kansas City Confidential (1952).ia.mp4",
+     "mp4SizeMB": 2031,
+     "mp4LengthMin": 99,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "kansas-city-confidential-1952-by-phil-karlson",
+     "title": "Kansas City Confidential (1952)",
+     "year": "1952",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Kansas.City.Confidential.1952.1080p.BluRay.x264-[YTS.AM].mp4",
+     "mp4SizeMB": 1682,
+     "mp4LengthMin": 99,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Suddenly",
+   "year": 1954,
+   "minutes": 75,
+   "found": 40,
+   "matched": 7,
+   "chosen": {
+    "id": "suddenly",
+    "title": "Suddenly",
+    "year": "1954",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "suddenly_512kb.mp4",
+    "mp4SizeMB": 331,
+    "mp4LengthMin": 76,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "Suddenly_1954",
+     "title": "Suddenly",
+     "year": "1954",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Suddenly_1954.mp4",
+     "mp4SizeMB": 448,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "Suddenly1954",
+     "title": "Suddenly 1954",
+     "year": "2018-02-10",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Suddenly_1954.mp4",
+     "mp4SizeMB": 473,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "suddenly_avi",
+     "title": "Suddenly",
+     "year": "1954",
+     "licenseurl": null,
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Sudenly_512kb.mp4",
+     "mp4SizeMB": 329,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "1954-suddenly-de-repente-lewis-allen-vose",
+     "title": "1954 - Suddenly - De repente - Lewis Allen - VOSE",
+     "year": "1954",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1954 - Suddenly - De repente - Lewis Allen - VOSE.mp4",
+     "mp4SizeMB": 448,
+     "mp4LengthMin": 77,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Charade",
+   "year": 1963,
+   "minutes": 113,
+   "found": 40,
+   "matched": 17,
+   "chosen": {
+    "id": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+    "title": "Charade ( 1963) Cary Grant & Audrey Hepburn Comedy Mystery Romance Thriller",
+    "year": "1963-12-05",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Charade_READY.mp4",
+    "mp4SizeMB": 425,
+    "mp4LengthMin": 113,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup",
+     "title": "Charade (1963) Cary Grant & Audrey Hepburn in HD",
+     "year": "1963-12-05",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Charade (1963) [720p Blu-Ray Rip].ia.mp4",
+     "mp4SizeMB": 1688,
+     "mp4LengthMin": 114,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "charade_202604",
+     "title": "Charade (1963) Full Movie in 4K – Cary Grant & Audrey Hepburn’s Romantic Thriller by Hitchcock",
+     "year": "1963",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Charade.ia.mp4",
+     "mp4SizeMB": 659,
+     "mp4LengthMin": 113,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "charade-stanley-donen-1963-cary-grant-audrey-hepburn-comedie-policiere",
+     "title": "Charade Stanley Donen 1963 Cary Grant Audrey Hepburn Comédie Policière",
+     "year": "1963",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Charade Stanley Donen 1963 Cary Grant Audrey Hepburn Comédie policière.mp4",
+     "mp4SizeMB": 916,
+     "mp4LengthMin": 109,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "charade_fhd",
+     "title": "Charade",
+     "year": "1963-12-05",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "charade_fhd.ia.mp4",
+     "mp4SizeMB": 3727,
+     "mp4LengthMin": 113,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Too Late for Tears",
+   "year": 1949,
+   "minutes": 99,
+   "found": 18,
+   "matched": 18,
+   "chosen": {
+    "id": "too.-late.for.-tears.-1949.-br-rip.-en-sub.x-264-mulvacoded",
+    "title": "Too Late For Tears (1949) [P&M] 720p Blu-Ray (700MB)",
+    "year": "1949",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Too.Late.for.Tears.1949.BrRip.EN-SUB.x264-[MULVAcoded].mp4",
+    "mp4SizeMB": 582,
+    "mp4LengthMin": 101,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "too-late-for-tears-1949",
+     "title": "Too Late for Tears (1949)",
+     "year": "1949",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Too Late for Tears (1949).mp4",
+     "mp4SizeMB": 956,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "too-late-for-tears-1949-4k",
+     "title": "Too Late For Tears 1949 4k",
+     "year": "1949",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Too Late for Tears 1949 4k.ia.mp4",
+     "mp4SizeMB": 578,
+     "mp4LengthMin": 100,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "too-late-for-tears-1949-by-byron-haskin",
+     "title": "Too Late for Tears (1949)",
+     "year": "1949",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Too.Late.For.Tears.1949.1080p.BluRay.x264-[YTS.AG].mp4",
+     "mp4SizeMB": 1614,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "1949-too-late-for-tears-killer-bait-demasiado-tarde-para-lagrimas-byron-haskin-vose",
+     "title": "1949 - Too Late for Tears - Killer Bait - Demasiado tarde para lágrimas - Byron Haskin - VOSE",
+     "year": "1949",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1949 - Too Late for Tears - Killer Bait - Demasiado tarde para lágrimas - Byron Haskin - VOSE.mp4",
+     "mp4SizeMB": 712,
+     "mp4LengthMin": 100,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "The Big Combo",
+   "year": 1955,
+   "minutes": 89,
+   "found": 21,
+   "matched": 21,
+   "chosen": {
+    "id": "The_Big_Combo_1955",
+    "title": "The Big Combo",
+    "year": "1955",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Big_Combo_1955.mp4",
+    "mp4SizeMB": 545,
+    "mp4LengthMin": 87,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "Big_Combo_1955",
+     "title": "The Big Combo",
+     "year": "1955",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 1,
+     "mp4File": "Big_Combo_1955.mp4",
+     "mp4SizeMB": 495,
+     "mp4LengthMin": 84,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-big-combo-pnm",
+     "title": "The Big Combo (1955) [P&M] 1080p Blu-Ray (13GB)",
+     "year": "1955",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Big.Combo.1955.INTERNAL.1080p.BluRay.X264-AMIABLE.mp4",
+     "mp4SizeMB": 506,
+     "mp4LengthMin": 88,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-big-combo-1955",
+     "title": "The Big Combo (1955)",
+     "year": "1955",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Big Combo (1955).mp4",
+     "mp4SizeMB": 506,
+     "mp4LengthMin": 88,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-big-combo-1955-remastered-movie-720p-hd",
+     "title": "The Big Combo (remastered edition) (1955, noir, imdb score: 7.4)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "the big combo-1955-remastered movie-720p-hd.mp4",
+     "mp4SizeMB": 506,
+     "mp4LengthMin": 87,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "His Girl Friday",
+   "year": 1940,
+   "minutes": 92,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "his_girl_friday",
+    "title": "His Girl Friday",
+    "year": "1940",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "his_girl_friday_512kb.mp4",
+    "mp4SizeMB": 401,
+    "mp4LengthMin": 92,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "HisGirlFriday",
+     "title": "His Girl Friday",
+     "year": "1940",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "MoviePowderPresentsHisGirlFriday_512kb.mp4",
+     "mp4SizeMB": 384,
+     "mp4LengthMin": 88,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "HisGirlFriday1940_201309",
+     "title": "His Girl Friday 1940",
+     "year": "1940",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 2,
+     "mp4File": "His Girl Friday - 1940.mp4",
+     "mp4SizeMB": 410,
+     "mp4LengthMin": 66,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "HisGirlFriday1940_201505",
+     "title": "His Girl Friday ( 1940)",
+     "year": "1940",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "His Girl Friday (1940).mp4",
+     "mp4SizeMB": 1775,
+     "mp4LengthMin": 92,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "HisGirlFriday1940",
+     "title": "HIS GIRL FRIDAY (1940)",
+     "year": "1940",
+     "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "seqhisgirlfridayfull1d_512kb.mp4",
+     "mp4SizeMB": 448,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "My Man Godfrey",
+   "year": 1936,
+   "minutes": 94,
+   "found": 19,
+   "matched": 19,
+   "chosen": {
+    "id": "MyManGodfrey1936",
+    "title": "My Man Godfrey (1936)",
+    "year": null,
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "MyManGodfrey1936_512kb.mp4",
+    "mp4SizeMB": 411,
+    "mp4LengthMin": 95,
+    "lengthFromItem": false,
+    "score": 1400
+   },
+   "alternatives": [
+    {
+     "id": "ringostar742_yahoo_9262",
+     "title": "My Man Godfrey",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 2,
+     "mp4File": "926-2.mp4",
+     "mp4SizeMB": 632,
+     "mp4LengthMin": 92,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "ringostar742_yahoo_9261",
+     "title": "My Man Godfrey",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "926-1.mp4",
+     "mp4SizeMB": 2047,
+     "mp4LengthMin": 92,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "C8MyManGodfrey",
+     "title": "C 8 My Man Godfrey",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "c-8 My Man Godfrey.mp4",
+     "mp4SizeMB": 365,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 400
+    },
+    {
+     "id": "my-man-godfrey-4-k",
+     "title": "My Man Godfrey (1936) [Colorized, 4K, 60FPS]",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "colorized-movies",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "My_Man_Godfrey_4K.ia.mp4",
+     "mp4SizeMB": 3299,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Nothing Sacred",
+   "year": 1937,
+   "minutes": 77,
+   "found": 27,
+   "matched": 27,
+   "chosen": {
+    "id": "NothingSacred",
+    "title": "Nothing Sacred",
+    "year": "1937",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "NothingSacred.mp4",
+    "mp4SizeMB": 442,
+    "mp4LengthMin": 74,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "nothing-sacred-1937_202405",
+     "title": "Nothing Sacred 1937 ★★★½ Comedy [1:13:46] Carole Lombard",
+     "year": "1937",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Nothing Sacred 1937.mp4",
+     "mp4SizeMB": 804,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "nothing-sacred-remastered-pnm",
+     "title": "Nothing Sacred (1937) [P&M] Remastered Blu-Ray (1.4GB)",
+     "year": "1937",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Nothing.Sacred.1937.REMASTERED.1080p.BluRay.H264.AAC-RARBG.ia.mp4",
+     "mp4SizeMB": 1511,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "nothing-sacred-1937_202402",
+     "title": "Nothing Sacred (1937)",
+     "year": "1937",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Nothing Sacred (1937).mp4",
+     "mp4SizeMB": 548,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "nothing-sacred-1937-by-william-a.-wellman",
+     "title": "Nothing Sacred (1937)",
+     "year": "1937",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Nothing.Sacred.1937.1080p.BluRay.x264-[YTS.AM].mp4",
+     "mp4SizeMB": 1255,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "The General",
+   "year": 1926,
+   "minutes": 78,
+   "found": 40,
+   "matched": 14,
+   "chosen": {
+    "id": "The_General_Buster_Keaton",
+    "title": "The General (complete & clearer) (1926)",
+    "year": "1926",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "silent_films",
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The_General_512kb.mp4",
+    "mp4SizeMB": 303,
+    "mp4LengthMin": 79,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-general-1926_202505",
+     "title": "The General (1926)",
+     "year": "1926-12-25",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The General (1926).mp4",
+     "mp4SizeMB": 666,
+     "mp4LengthMin": 107,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "General.1926",
+     "title": "Generał (The General) - USA, 1926 - reż. Buster Keaton, Clyde Bruckman",
+     "year": "1926",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Generał.(1926).mp4",
+     "mp4SizeMB": 667,
+     "mp4LengthMin": 107,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-general-1926_202506",
+     "title": "The General (1926)",
+     "year": "1926-12-31",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The General (1926).mp4",
+     "mp4SizeMB": 6541,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheGeneral1926",
+     "title": "The General 1926",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "silent_films",
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The_General_1926_720p_512kb.mp4",
+     "mp4SizeMB": 419,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Sherlock Jr.",
+   "year": 1924,
+   "minutes": 45,
+   "match": "sherlock j",
+   "found": 29,
+   "matched": 29,
+   "chosen": {
+    "id": "sherlockjr1924_201909",
+    "title": "Sherlock Jr. 1924",
+    "year": "1924",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Sherlock Jr. - Buster Keaton (1924) HD [720p].mp4",
+    "mp4SizeMB": 354,
+    "mp4LengthMin": 45,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "sherlock-jr_202506",
+     "title": "Sherlock Jr. (1924)",
+     "year": "1924-04-21",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Sherlock Jr.mp4",
+     "mp4SizeMB": 1257,
+     "mp4LengthMin": 45,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "sherlock-jr.-1924-by-buster-keaton",
+     "title": "Sherlock Jr. (1924)",
+     "year": "1924",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Sherlock.Jr..1924.1080p.BluRay.x264-[YTS.AM].mp4",
+     "mp4SizeMB": 767,
+     "mp4LengthMin": 45,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "sherlock-jr-1924-tmdb992",
+     "title": "Sherlock Jr.",
+     "year": "1924",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Sherlock Jr. (1924).mp4",
+     "mp4SizeMB": 767,
+     "mp4LengthMin": 45,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "sherlock-jr-1924-restored-720p-hd",
+     "title": "Sherlock Jr. (restored) (1924, short comedy, imdb score: 8.2)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "sherlock jr-1924-restored-720p-hd.mp4",
+     "mp4SizeMB": 254,
+     "mp4LengthMin": 42,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Safety Last!",
+   "year": 1923,
+   "minutes": 73,
+   "match": "safety last",
+   "found": 18,
+   "matched": 18,
+   "chosen": {
+    "id": "safety-last-final_202506",
+    "title": "Safety Last! (1923)",
+    "year": "1923-04-01",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Safety Last! Final.mp4",
+    "mp4SizeMB": 451,
+    "mp4LengthMin": 74,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "JeszczeWyej1923",
+     "title": "Jeszcze Wyżej! (Safety Last!, USA, 1923) - w roli głównej: Harold Lloyd",
+     "year": "1923",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Jeszcze wyżej! (1923).mp4",
+     "mp4SizeMB": 361,
+     "mp4LengthMin": 58,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "safety-last-1923-by-fred-c.-newmeyer-and-sam-taylor",
+     "title": "Safety Last! (1923)",
+     "year": "1923",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Safety.Last.1923.1080p.BluRay.x264.AAC-[YTS.MX].mp4",
+     "mp4SizeMB": 1321,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "safety-last-1923-tmdb22596",
+     "title": "Safety Last!",
+     "year": "1923",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Safety Last! (1923).mp4",
+     "mp4SizeMB": 1321,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "safety-last-1923_202610",
+     "title": "Safety Last! (1923)",
+     "year": null,
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Safety Last! (1923).mp4",
+     "mp4SizeMB": 447,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "family",
+   "title": "Gulliver's Travels",
+   "year": 1939,
+   "minutes": 76,
+   "match": "gulliver",
+   "found": 54,
+   "matched": 30,
+   "chosen": {
+    "id": "gullivers_travels1939",
+    "title": "Gulliver's Travels",
+    "year": "1939",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "feature_films_unsorted",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "gullivers_travels1939_512kb.mp4",
+    "mp4SizeMB": 317,
+    "mp4LengthMin": 73,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "GulliversTravels720p_652",
+     "title": "Gulliver's Travels [720p]",
+     "year": "1939",
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "GulliversTravels_512kb.mp4",
+     "mp4SizeMB": 331,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "gullivers-travels-1939",
+     "title": "Gulliver's Travels (1939)",
+     "year": "1939-12-22",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Gulliver's Travels (1939).ia.mp4",
+     "mp4SizeMB": 1155,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "gullivers_travels_1080hd",
+     "title": "Gulliver's Travels (1939 Movie) • in HD 1080 - With MKV",
+     "year": "1939",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "television_inbox",
+      "television"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 1,
+     "mp4File": "gullivers_travels_1080hd.mp4",
+     "mp4SizeMB": 1531,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "gullivers-travels",
+     "title": "Gulliver's Travels",
+     "year": "1939",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Gulliver's Travels.mp4",
+     "mp4SizeMB": 414,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "family",
+   "title": "Santa Claus Conquers the Martians",
+   "year": 1964,
+   "minutes": 81,
+   "found": 40,
+   "matched": 40,
+   "chosen": {
+    "id": "santa-claus-conquers-the-martians-1964",
+    "title": "Santa Claus Conquers The Martians 1080p HD",
+    "year": "1964-11-14",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "loggedin",
+     "deemphasize"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Santa Claus Conquers the Martians (1964).mp4",
+    "mp4SizeMB": 3748,
+    "mp4LengthMin": 81,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "santa-claus-conquers-the-martians-1964_202504",
+     "title": "Santa Claus Conquers the Martians (1964)",
+     "year": "1964-11-14",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Santa Claus Conquers the Martians (1964).mp4",
+     "mp4SizeMB": 504,
+     "mp4LengthMin": 81,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "santa-claus-conquers-the-martians-1964_202512",
+     "title": "Santa Claus Conquers The Martians 1964 ★½ (CC) Christmas/Comedy/Sci-Fi [1:21:35]",
+     "year": "1964-11-14",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Santa Claus Conquers the Martians (1964).ia.mp4",
+     "mp4SizeMB": 814,
+     "mp4LengthMin": 82,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "santa-claus-conquers-the-martians-1964-by-nicholas-webster",
+     "title": "Santa Claus Conquers the Martians (1964)",
+     "year": "1964",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Santa.Claus.Conquers.The.Martians.1964.1080p.BluRay.x264.AAC5.1-[YTS.MX].mp4",
+     "mp4SizeMB": 1379,
+     "mp4LengthMin": 70,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "SantaClausConquersTheMartians1964_201310",
+     "title": "Santa Claus Conquers The Martians (1964)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Santa Claus Conquers the Martians (1964).mp4",
+     "mp4SizeMB": 495,
+     "mp4LengthMin": 80,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Ape",
+   "year": 1940,
+   "minutes": 62,
+   "found": 40,
+   "matched": 7,
+   "chosen": {
+    "id": "TheApe1940_461",
+    "title": "The Ape (1940)",
+    "year": null,
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "TheApe_512kb.mp4",
+    "mp4SizeMB": 265,
+    "mp4LengthMin": 58,
+    "lengthFromItem": false,
+    "score": 1400
+   },
+   "alternatives": [
+    {
+     "id": "TheApe1940",
+     "title": "The Ape (1940)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "TheApe1940_512kb.mp4",
+     "mp4SizeMB": 249,
+     "mp4LengthMin": 57,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "PhantasmagoriaTheater-TheApe1940296",
+     "title": "The Ape (1940)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "bliptv",
+      "vlogs"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "PhantasmagoriaTheater-TheApe1940296_512kb.mp4",
+     "mp4SizeMB": 250,
+     "mp4LengthMin": 57,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "the-ape-1940",
+     "title": "THE APE 1940 colorized",
+     "year": "1940",
+     "licenseurl": null,
+     "collection": [
+      "colorized-movies",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "THE APE 1940.ia.mp4",
+     "mp4SizeMB": 2734,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "TheApe720p",
+     "title": "The Ape 720p 1940",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "TheApe720p.mp4",
+     "mp4SizeMB": 435,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Bowery at Midnight",
+   "year": 1942,
+   "minutes": 61,
+   "found": 13,
+   "matched": 13,
+   "chosen": {
+    "id": "Bowery_at_Midnight",
+    "title": "Bowery at Midnight",
+    "year": "1942",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 2,
+    "mp4Count": 1,
+    "mp4File": "Bowery_at_Midnight_1942.mp4",
+    "mp4SizeMB": 383,
+    "mp4LengthMin": 62,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "bowery.-at.-midnight.-1942.1080p.-blu-ray.-h-264.-aac-rarbg",
+     "title": "Bowery at Midnight (1942) [P&M] 1080p Blu-ray (1.2GB)",
+     "year": "1942",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Bowery.At.Midnight.1942.1080p.BluRay.H264.AAC-RARBG.ia.mp4",
+     "mp4SizeMB": 1270,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "bowery-at-midnight-1942",
+     "title": "Bowery at Midnight (1942)",
+     "year": "1942",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Bowery at Midnight (1942).ia.mp4",
+     "mp4SizeMB": 1270,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "BoweryAtMidnigh",
+     "title": "Bowery At Midnight",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Bowery_at_Midnight_1942.mp4",
+     "mp4SizeMB": 384,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "bowery-at-midnight-1942-restored-movie-720p-hd",
+     "title": "Bowery at Midnight (restored edition) (1942, horror, imdb score: 5.3)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "bowery at midnight-1942-restored movie-720p-hd.mp4",
+     "mp4SizeMB": 359,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Scared to Death",
+   "year": 1947,
+   "minutes": 65,
+   "found": 40,
+   "matched": 10,
+   "chosen": {
+    "id": "Scared_to_Death",
+    "title": "Scared to Death",
+    "year": "1947",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 2,
+    "mp4Count": 2,
+    "mp4File": "Scared_to_Death_512kb.mp4",
+    "mp4SizeMB": 293,
+    "mp4LengthMin": 67,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "scaredtodeathhighquality",
+     "title": "SCARED TO DEATH Bela Lugosi (high quality print)",
+     "year": "1947-02-01",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "videoplayback (1).mp4",
+     "mp4SizeMB": 187,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "PhantasmagoriaTheater-ScaredToDeath1947500",
+     "title": "Scared to Death (1947)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "bliptv",
+      "vlogs"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "PhantasmagoriaTheater-ScaredToDeath1947500_512kb.mp4",
+     "mp4SizeMB": 293,
+     "mp4LengthMin": 67,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "scared_to_death_ipod",
+     "title": "Scared to Death",
+     "year": "1947",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 3,
+     "mp4Count": 2,
+     "mp4File": "Scared_to_Death_512kb.mp4",
+     "mp4SizeMB": 293,
+     "mp4LengthMin": 67,
+     "lengthFromItem": false,
+     "score": 900
+    },
+    {
+     "id": "scared-to-death-bela-lugosi",
+     "title": "Scared To Death Bela Lugosi",
+     "year": "1947",
+     "licenseurl": null,
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Scared to Death Bela Lugosi.ia.mp4",
+     "mp4SizeMB": 477,
+     "mp4LengthMin": 68,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Vampire Bat",
+   "year": 1933,
+   "minutes": 63,
+   "found": 29,
+   "matched": 29,
+   "chosen": {
+    "id": "TheVampireBat",
+    "title": "The Vampire Bat",
+    "year": "1933",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "TheVampireBat_512kb.mp4",
+    "mp4SizeMB": 260,
+    "mp4LengthMin": 60,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "The_Vampire_Bat_1933",
+     "title": "The Vampire Bat",
+     "year": "1933",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "TheVideoCellarCollection",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 3,
+     "mp4File": "TheVampireBatPAL.mp4",
+     "mp4SizeMB": 372,
+     "mp4LengthMin": 60,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheVampireBat19331",
+     "title": "The Vampire Bat 1933 high quality print",
+     "year": "1933-01-10",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Vampire Bat 1933 (1).mp4",
+     "mp4SizeMB": 184,
+     "mp4LengthMin": 63,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheVampireBat1933",
+     "title": "The Vampire Bat (1933)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "the-vampire-bat-1933_512kb.mp4",
+     "mp4SizeMB": 260,
+     "mp4LengthMin": 60,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "TheVampireBat1933_68",
+     "title": "The Vampire Bat (1933)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "TheVampireBat1933_512kb.mp4",
+     "mp4SizeMB": 259,
+     "mp4LengthMin": 60,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Hideous Sun Demon",
+   "year": 1958,
+   "minutes": 74,
+   "found": 8,
+   "matched": 8,
+   "chosen": {
+    "id": "the.-hideous.-sun.-demon.-1958",
+    "title": "The Hideous Sun Demon (1958)",
+    "year": "1958",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "The Hideous Sun Demon (1958)/mp4/The.Hideous.Sun.Demon.1958.ia.mp4",
+    "mp4SizeMB": 1216,
+    "mp4LengthMin": 73,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-hideous-sun-demon-1958",
+     "title": "The Hideous Sun Demon 1958 ★★ Sci-Fi/Horror [01:14:43] CC",
+     "year": "1958-08-09",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "The Hideous Sun Demon 1958.ia.mp4",
+     "mp4SizeMB": 766,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "ElviraThrillerVideo12",
+     "title": "Elvira ThrillerVideo - The Wasp Woman, The Hideous Sun Demon",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 2,
+     "mp4File": "ELVIRA-121.mp4",
+     "mp4SizeMB": 506,
+     "mp4LengthMin": 81,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "the-hideous-sun-demon-1958-full-movie-hd",
+     "title": "THE HIDEOUS SUN DEMON (1958)",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "THE HIDEOUS SUN DEMON (1958)   Full Movie🎬HD.ia.mp4",
+     "mp4SizeMB": 218,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 400
+    },
+    {
+     "id": "the-hideous-sun-demon",
+     "title": "THE HIDEOUS SUN DEMON",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "THE HIDEOUS SUN DEMON.mp4",
+     "mp4SizeMB": 290,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Beast from Haunted Cave",
+   "year": 1959,
+   "minutes": 75,
+   "found": 22,
+   "matched": 22,
+   "chosen": {
+    "id": "beast-from-haunted-cave-pnm",
+    "title": "Beast from Haunted Cave (1959) [P&M] 1080p Blu-ray (4.5GB)",
+    "year": "1959",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Beast.from.Haunted.Cave.1959.1008p.AMZN.WEB-DL.DDP2.0.H.264-MRCS.mp4",
+    "mp4SizeMB": 376,
+    "mp4LengthMin": 66,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "beast-from-haunted-cave-1959_202312",
+     "title": "Beast from Haunted Cave (1959)",
+     "year": "1959",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Beast from Haunted Cave (1959).mp4",
+     "mp4SizeMB": 376,
+     "mp4LengthMin": 66,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "beast-from-haunted-cave_202409",
+     "title": "Beast From Haunted Cave 1959 ★★½ (CC) Horror [1:15:02]",
+     "year": "1959",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Beast From Haunted Cave.ia.mp4",
+     "mp4SizeMB": 1315,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "beast.-from.-haunted.-cave.-1959",
+     "title": "Beast from Haunted Cave (1959)",
+     "year": "1959",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Beast From Haunted Cave (1959)/mp4/Beast.From.Haunted.Cave.1959.mp4",
+     "mp4SizeMB": 376,
+     "mp4LengthMin": 66,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "BeastFromHauntedCave1959",
+     "title": "Beast from Haunted Cave (1959)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "BeastFromHauntedCave1959_512kb.mp4",
+     "mp4SizeMB": 301,
+     "mp4LengthMin": 72,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Creature from the Haunted Sea",
+   "year": 1961,
+   "minutes": 63,
+   "found": 28,
+   "matched": 28,
+   "chosen": {
+    "id": "CreatureFromTheHauntedSea",
+    "title": "Creature from the Haunted Sea",
+    "year": "1961",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "CreatureFromTheHauntedSea_512kb.mp4",
+    "mp4SizeMB": 325,
+    "mp4LengthMin": 75,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "creature-from-the-haunted-sea-1961_202503",
+     "title": "Creature from the Haunted Sea (1961)",
+     "year": "1961-06-01",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Creature from the Haunted Sea (1961).mp4",
+     "mp4SizeMB": 465,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "creature-from-the-haunted-sea-1961-pd-with-cartoon",
+     "title": "Creature from the Haunted Sea (1961) | Public Domain Film | Roger Corman (with vintage cartoon)",
+     "year": "1961",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Creature_From_the_Haunted_Sea_1961_PD_with cartoon.ia.mp4",
+     "mp4SizeMB": 3192,
+     "mp4LengthMin": 83,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "CreatureFromTheHauntedSea1961",
+     "title": "Creature From The Haunted Sea (1961)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/by/3.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Creature-From-The_Haunted-Sea_512kb.mp4",
+     "mp4SizeMB": 331,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "creature-from-the-hauntd-sea",
+     "title": "Beware Theater - Creature From The Haunted Sea",
+     "year": "2026-07-13",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Creature from the Hauntd Sea.mp4",
+     "mp4SizeMB": 4602,
+     "mp4LengthMin": 88,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Voodoo Man",
+   "year": 1944,
+   "minutes": 62,
+   "found": 13,
+   "matched": 13,
+   "chosen": {
+    "id": "VoodooMan1944BelaLugosiGeorgeZucco",
+    "title": "Voodoo Man (1944) Bela Lugosi high quality print",
+    "year": "1944-02-21",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Voodoo Man (1944) Bela Lugosi & George Zucco.mp4",
+    "mp4SizeMB": 174,
+    "mp4LengthMin": 62,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "voodoo-man-1944",
+     "title": "Voodoo Man (1944)",
+     "year": "1944",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Voodoo Man (1944).mp4",
+     "mp4SizeMB": 174,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "voodoo-man-1944_202509",
+     "title": "Voodoo Man 1944 Horror ★★½ [1:02:17] Bella Lugosi, John Carradine,George Zucco",
+     "year": "1944-02-21",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Voodoo Man 1944.ia.mp4",
+     "mp4SizeMB": 764,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "VoodooManVideoAudioUpgrade",
+     "title": "VOODOO MAN video & audio upgrade",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_picfixer",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "VoodooManVideoAudioUpgrade.mp4",
+     "mp4SizeMB": 624,
+     "mp4LengthMin": 62,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "10VoodooMan",
+     "title": "Alternative Realities: Voodoo Man",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "10 voodoo man.mp4",
+     "mp4SizeMB": 534,
+     "mp4LengthMin": 86,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "Bride of the Gorilla",
+   "year": 1951,
+   "minutes": 70,
+   "found": 28,
+   "matched": 28,
+   "chosen": {
+    "id": "bride_of_a_gorilla",
+    "title": "Bride of the Gorilla",
+    "year": "1951",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "bride_of_a_gorilla_512kb.mp4",
+    "mp4SizeMB": 246,
+    "mp4LengthMin": 56,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "bride-of-the-gorilla-1951_202402",
+     "title": "Bride of the Gorilla (1951)",
+     "year": "1951",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Bride of the Gorilla (1951).mp4",
+     "mp4SizeMB": 380,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "BrideOfTheGorillamostCompleteVersion",
+     "title": "BRIDE OF THE GORILLA complete & video quality upgrade",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_picfixer",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "BrideOfTheGorillamostCompleteVersion.mp4",
+     "mp4SizeMB": 633,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "bride-of-the-gorilla-1951-barbara-payton-144p_202312",
+     "title": "Bride Of The Gorilla ( 1951) BARBARA PAYTON ( 144p)",
+     "year": "2023-12-11",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Bride of the Gorilla (1951) BARBARA PAYTON (144p).ia.mp4",
+     "mp4SizeMB": 82,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "bride-of-the-gorilla-1951-barbara-payton-144p",
+     "title": "Bride Of The Gorilla ( 1951) BARBARA PAYTON ( 144p)",
+     "year": "2023-12-10",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Bride of the Gorilla (1951) BARBARA PAYTON (144p).ia.mp4",
+     "mp4SizeMB": 82,
+     "mp4LengthMin": 65,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Man Who Laughs",
+   "year": 1928,
+   "minutes": 110,
+   "found": 13,
+   "matched": 13,
+   "chosen": {
+    "id": "the-man-who-laughs-1928-1080p-blu-ray-x-265-ghost",
+    "title": "The Man Who Laughs (1928)",
+    "year": "1928-04-27",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "silent_films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "The Man Who Laughs (1928) (1080p BluRay x265 Ghost).mp4",
+    "mp4SizeMB": 681,
+    "mp4LengthMin": 110,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-man-who-laughs-1928-by-paul-leni",
+     "title": "The Man Who Laughs (1928)",
+     "year": "1928",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Man Who Laughs (1928) by Paul Leni.mp4",
+     "mp4SizeMB": 582,
+     "mp4LengthMin": 111,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-man-who-laughs-1928-restored-movie-576p-sd",
+     "title": "The Man Who Laughs (restored) (1928, German Expressionism, imdb score: 7.7)",
+     "year": null,
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "the man who laughs-1928-restored movie-576p-sd.mp4",
+     "mp4SizeMB": 643,
+     "mp4LengthMin": 111,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "the-man-who-smiles-stab-chf-3-prob-3",
+     "title": "THE MAN WHO LAUGHS - 1928 REMASTER",
+     "year": "1928",
+     "licenseurl": null,
+     "collection": [
+      "television_inbox",
+      "television"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "THE MAN WHO SMILES_stab_chf3_prob3.mp4",
+     "mp4SizeMB": 647,
+     "mp4LengthMin": 111,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "vid-20231106-222236-683",
+     "title": "O Homem que Ri (The Man Who Laughs) | 1928 (legendado PT/BR)",
+     "year": "1928-11-04",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "VID_20231106_222236_683.ia.mp4",
+     "mp4SizeMB": 319,
+     "mp4LengthMin": 111,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "horror",
+   "title": "The Hunchback of Notre Dame",
+   "year": 1923,
+   "minutes": 110,
+   "found": 40,
+   "matched": 13,
+   "chosen": {
+    "id": "The_Hunchback_of_Notre_Dame",
+    "title": "The Hunchback of Notre Dame",
+    "year": "1923",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "silent_films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "The_Hunchback_of_Notre_Dame_512kb.mp4",
+    "mp4SizeMB": 439,
+    "mp4LengthMin": 101,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the.-hunchback.of.-notre.-dame.-1923",
+     "title": "The Hunchback of Notre Dame (1923)",
+     "year": "1923-09-02",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "silent_films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 0,
+     "mp4Count": 2,
+     "mp4File": "The.Hunchback.of.Notre.Dame.mp4",
+     "mp4SizeMB": 607,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the.-hunchback.-of.-notre.-dame.-1923.1080p.-blu-ray.x-264-yts.-lt_202510",
+     "title": "The Hunchback Of Notre Dame.1923.1080p.",
+     "year": "1923",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Hunchback.Of.Notre.Dame.1923.1080p.BluRay.x264-[YTS.LT].mp4",
+     "mp4SizeMB": 1854,
+     "mp4LengthMin": 109,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-hunchback-of-notre-dame-1923",
+     "title": "The Hunchback of Notre Dame (1923)",
+     "year": "1923-09-02",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Hunchback of Notre Dame (1923).mp4",
+     "mp4SizeMB": 629,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "TheHunchbackOfNotreDame1923_717",
+     "title": "The Hunchback of Notre Dame (1923)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The_Hunchback_of_Notre_Dame_1923.mp4",
+     "mp4SizeMB": 439,
+     "mp4LengthMin": 101,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Flight to Mars",
+   "year": 1951,
+   "minutes": 72,
+   "found": 9,
+   "matched": 9,
+   "chosen": null,
+   "alternatives": [
+    {
+     "id": "FlightToMarsTrailer",
+     "title": "FLIGHT TO MARS trailer",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "movie_trailers_picfixer",
+      "movie_trailers",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "flight-to-mars-1951",
+     "title": "Flight To Mars (1951) Full Movie High Quality Scan",
+     "year": "1951-11-11",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Flight to Mars (1951) Sci-Fi Full Length Film-FSY-dZEolWk.mp4",
+     "mp4SizeMB": 708,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "flight-to-mars-1951_202409",
+     "title": "Flight To Mars 1951",
+     "year": "1951",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Flight to Mars 1951.mp4",
+     "mp4SizeMB": 670,
+     "mp4LengthMin": 70,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "flight-to-mars-high-tv",
+     "title": "Rifftrax Presents: Flight To Mars (Missing Rifftrax movie)",
+     "year": "2016-03-19",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Flight To Mars (high TV).mp4",
+     "mp4SizeMB": 1419,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Cat-Women of the Moon",
+   "year": 1953,
+   "minutes": 64,
+   "match": "women of the moon",
+   "found": 20,
+   "matched": 20,
+   "chosen": {
+    "id": "cat-women-of-the-moon_202503",
+    "title": "Cat-Women of the Moon 1953 Sci-Fi ★★ CC: [1:03:43]",
+    "year": "1953-09-03",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Cat-Women of the Moon.ia.mp4",
+    "mp4SizeMB": 645,
+    "mp4LengthMin": 64,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "CatWomenOfTheMoon",
+     "title": "Cat Women Of The Moon",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "CatWomenOfTheMoon.mp4",
+     "mp4SizeMB": 397,
+     "mp4LengthMin": 64,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "cat-women-of-the-moon-3-d",
+     "title": "Cat-Women Of The Moon 3D",
+     "year": "1995",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Cat Women of the Moon 3D.ia.mp4",
+     "mp4SizeMB": 390,
+     "mp4LengthMin": 64,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "cat-women-of-the-moon-240p",
+     "title": "Cat Women Of The Moon - DeOldify",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Cat Women of the Moon-240p.ia.mp4",
+     "mp4SizeMB": 365,
+     "mp4LengthMin": 64,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "CatWomenOfTheMoon_201707",
+     "title": "Cat Women Of The Moon",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "CatWomenOfTheMoon.mp4",
+     "mp4SizeMB": 397,
+     "mp4LengthMin": 64,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Phantom from Space",
+   "year": 1953,
+   "minutes": 73,
+   "found": 21,
+   "matched": 21,
+   "chosen": {
+    "id": "Phantom_From_Space",
+    "title": "Phantom From Space",
+    "year": "1953",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "film_scifi",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Phantom_From_Space_512kb.mp4",
+    "mp4SizeMB": 316,
+    "mp4LengthMin": 72,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "phantom.-from.-space.-1953",
+     "title": "Phantom from Space (1953)",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "SciFi_Horror",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Phantom From Space (1953)/mp4/Phantom.From.Space.1953.mp4",
+     "mp4SizeMB": 1339,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "PhantomFromSpace1953SubtEspanolColorized",
+     "title": "Phantom From Space -1953- Colorized",
+     "year": "1953",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Phantom From Space -1953- subt español colorized.mp4",
+     "mp4SizeMB": 453,
+     "mp4LengthMin": 72,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "phantom-from-space-1953",
+     "title": "Phantom from Space (1953)",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Phantom from Space (1953).ia.mp4",
+     "mp4SizeMB": 703,
+     "mp4LengthMin": 72,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "phantom-from-space-1953_202609",
+     "title": "Phantom From Space 1953 ★★ Sci-Fi (CC) [01:14:54]",
+     "year": "1953-05-15",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Phantom From Space 1953.ia.mp4",
+     "mp4SizeMB": 750,
+     "mp4LengthMin": 75,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Destination Moon",
+   "year": 1950,
+   "minutes": 92,
+   "found": 11,
+   "matched": 11,
+   "chosen": {
+    "id": "DestinationMoon1950",
+    "title": "Destination Moon (1950) full movie",
+    "year": "1950-06-27",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "deflow-destinationmoon-sd.mp4",
+    "mp4SizeMB": 504,
+    "mp4LengthMin": 87,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "destination-moon-george-pal",
+     "title": "Destination Moon: George Pal",
+     "year": "1950",
+     "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Destination Moon (George Pal).mp4",
+     "mp4SizeMB": 77,
+     "mp4LengthMin": 93,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "woody-woodpecker-destination-moon-1950",
+     "title": "Woody Woodpecker Destination Moon (1950)",
+     "year": "1950",
+     "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1100
+    },
+    {
+     "id": "destination-moon-1950-remastered",
+     "title": "Destination Moon 1950 REMASTERED",
+     "year": "1950",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Destination Moon 1950  REMASTERED.ia.mp4",
+     "mp4SizeMB": 413,
+     "mp4LengthMin": 89,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "destination-moon-1950_202509",
+     "title": "Destination Moon (Pichel, 1950)",
+     "year": "1950",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Destination Moon (1950)/Destination.Moon.1950.ia.mp4",
+     "mp4SizeMB": 1003,
+     "mp4LengthMin": 91,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "scifi",
+   "title": "Lost Continent",
+   "year": 1951,
+   "minutes": 83,
+   "found": 25,
+   "matched": 7,
+   "chosen": null,
+   "alternatives": [
+    {
+     "id": "LostContinent1951-Trailer",
+     "title": "Lost Continent (1951) - trailer",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "movie_trailers_unsorted",
+      "movie_trailers",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "lost-continent-1951_202606",
+     "title": "Lost Continent",
+     "year": "1951",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Lost Continent (1951).ia.mp4",
+     "mp4SizeMB": 435,
+     "mp4LengthMin": 84,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "lost-continent-1951",
+     "title": "Lost Continent Plus Great Events 1951 (1985/1989)",
+     "year": "1989",
+     "licenseurl": null,
+     "collection": [
+      "vhsmovies",
+      "vhsvault"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "LostContinent1951.mp4",
+     "mp4SizeMB": 1357,
+     "mp4LengthMin": 112,
+     "lengthFromItem": false,
+     "score": 400
+    },
+    {
+     "id": "1951.-lost-continent",
+     "title": "1951. Lost Continent",
+     "year": "2023",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1951. Lost Continent.mp4",
+     "mp4SizeMB": 1605,
+     "mp4LengthMin": 84,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Quicksand",
+   "year": 1950,
+   "minutes": 79,
+   "found": 40,
+   "matched": 11,
+   "chosen": {
+    "id": "Quicksand_clear",
+    "title": "Quicksand",
+    "year": "1950",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 2,
+    "mp4Count": 1,
+    "mp4File": "Quicksand.mp4",
+    "mp4SizeMB": 494,
+    "mp4LengthMin": 79,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "quicksand.",
+     "title": "Quicksand",
+     "year": "1950",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "QUICKSAND_512kb.mp4",
+     "mp4SizeMB": 344,
+     "mp4LengthMin": 80,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "quicksand.-1950.-dvdrip.x-264-handjob",
+     "title": "Quicksand (1950) [P&M] DVD Rip (1.4GB)",
+     "year": "1950",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Quicksand.1950.DVDRip.x264-HANDJOB.mp4",
+     "mp4SizeMB": 493,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "quicksand-1950_202403",
+     "title": "Quicksand {1950 Excellent Quality} Mickey Rooney, Jeanne Cagney, Peter Lorre & Barbara Bates",
+     "year": "1950",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Quicksand (1950).ia.mp4",
+     "mp4SizeMB": 803,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "quicksand-1950",
+     "title": "Quicksand (1950)",
+     "year": "1950",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Quicksand (1950).mp4",
+     "mp4SizeMB": 192,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Fear in the Night",
+   "year": 1947,
+   "minutes": 72,
+   "found": 13,
+   "matched": 13,
+   "chosen": {
+    "id": "Fear_in_the_Night",
+    "title": "Fear in the Night",
+    "year": "1947",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Fear_in_the_Night_512kb.mp4",
+    "mp4SizeMB": 296,
+    "mp4LengthMin": 71,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "fear-in-the-night-1946",
+     "title": "Fear in the Night (1946)",
+     "year": "1946-12-06",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Fear in the Night (1946).mp4",
+     "mp4SizeMB": 444,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "FearInTheNight-WeirdnessBadMovie",
+     "title": "Fear In The Night - Weirdness Bad Movie",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/licenses/by-nd/3.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 2,
+     "mp4Count": 3,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "FearInTheNight",
+     "title": "Fear in the Night",
+     "year": "1947",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "FearInTheNight_512kb.mp4",
+     "mp4SizeMB": 308,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "1947fearinthenightmiedoenlanochemaxwellshane",
+     "title": "1947 - Fear in the Night - Miedo en la noche - Maxwell Shane",
+     "year": "1947",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1947 - Fear in the Night - Miedo en la noche - Maxwell Shane - VOSE.mp4",
+     "mp4SizeMB": 393,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Strange Illusion",
+   "year": 1945,
+   "minutes": 84,
+   "found": 5,
+   "matched": 5,
+   "chosen": {
+    "id": "Strange_Illusion",
+    "title": "Strange Illusion",
+    "year": "1945",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Film_Noir",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 15,
+    "mp4File": "Strange_Illusion_512kb.mp4",
+    "mp4SizeMB": 372,
+    "mp4LengthMin": 85,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "Strange_Illusion_1945",
+     "title": "Strange Illusion (1945; smallest download)",
+     "year": "1945",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Strange_Illusion_1945.mp4",
+     "mp4SizeMB": 466,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "strange-illusion-1945",
+     "title": "Strange Illusion (1945)",
+     "year": "1945",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Strange Illusion (1945).mp4",
+     "mp4SizeMB": 271,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "1945-strange-illusion-extrana-ilusion-edgar-g.-ulmer-vose",
+     "title": "1945 - Strange Illusion - Extraña ilusión - Edgar G. Ulmer - VOSE",
+     "year": "1945",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1945 - Strange Illusion - Extraña ilusión - Edgar G. Ulmer - VOSE.mp4",
+     "mp4SizeMB": 395,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "strange-illusion-1945-film-noir",
+     "title": "strange-illusion-1945-film-noir",
+     "year": null,
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "strange-illusion-1945-film-noir.mp4",
+     "mp4SizeMB": 283,
+     "mp4LengthMin": 85,
+     "lengthFromItem": false,
+     "score": 400
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Bluebeard",
+   "year": 1944,
+   "minutes": 72,
+   "found": 27,
+   "matched": 11,
+   "chosen": {
+    "id": "Bluebeard",
+    "title": "Bluebeard",
+    "year": "1944",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "SciFi_Horror",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Bluebeard_512kb.mp4",
+    "mp4SizeMB": 308,
+    "mp4LengthMin": 71,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "bluebeard-1945",
+     "title": "Bluebeard 1945 ★★★★ Crime/Thriller [1:10:04] John Carradine, Jean Parker",
+     "year": "1944",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Bluebeard 1945.ia.mp4",
+     "mp4SizeMB": 1293,
+     "mp4LengthMin": 70,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "ca-cartoon-bye-bye-bluebeard-1949-kit-for-cat-1948-tom-millionnaire-1944",
+     "title": "Ça Cartoon Bye Bye, Bluebeard! ( 1949) ( Kit For Cat ( 1948) Tom Millionnaire ( 1944)",
+     "year": "1992-08-29",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1000
+    },
+    {
+     "id": "1944-bluebeard-barbazul-edgar-g.-ulmer-ve_202012",
+     "title": "1944 - Bluebeard - Barbazul - Edgar G. Ulmer - VE",
+     "year": "1944",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1944 - Bluebeard - Barbazul - Edgar G. Ulmer - VE.mp4",
+     "mp4SizeMB": 284,
+     "mp4LengthMin": 67,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "1944-bluebeard-barbazul-edgar-g.-ulmer-vo",
+     "title": "1944 - Bluebeard - Barbazul - Edgar G. Ulmer - VO",
+     "year": "1944",
+     "licenseurl": null,
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "1944 - Bluebeard - Barbazul - Edgar G. Ulmer - VO.mp4",
+     "mp4SizeMB": 462,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "Beat the Devil",
+   "year": 1953,
+   "minutes": 89,
+   "found": 30,
+   "matched": 30,
+   "chosen": {
+    "id": "beat-the-devil-1953_202406",
+    "title": "Beat The Devil 1953 ★★★½ CC: Comedy-Crime [01:29:20] Humphrey Bogart/Jennifer Jones/Gina Lollobrigida",
+    "year": "1953",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Beat The Devil 1953.ia.mp4",
+    "mp4SizeMB": 693,
+    "mp4LengthMin": 89,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "beat-the-devil-1953_20250321",
+     "title": "Beat the Devil (1953)",
+     "year": "1953-11-24",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Beat the Devil (1953).mp4",
+     "mp4SizeMB": 560,
+     "mp4LengthMin": 89,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "beat-the-devil-1953_202401",
+     "title": "Beat the Devil (1953)",
+     "year": "1953-11-24",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Beat the Devil (1953).ia.mp4",
+     "mp4SizeMB": 1022,
+     "mp4LengthMin": 89,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "beat-the-devil_202407",
+     "title": "BEAT THE DEVIL (Bogart)",
+     "year": "1954",
+     "licenseurl": "https://creativecommons.org/licenses/by/4.0/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "BEAT THE DEVIL.mp4",
+     "mp4SizeMB": 76,
+     "mp4LengthMin": 94,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "beat-the-devil-1953-by-john-huston",
+     "title": "Beat the Devil (1953)",
+     "year": "1953",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Beat.The.Devil.1953.1080p.BluRay.x264-[YTS.AG].mp4",
+     "mp4SizeMB": 1438,
+     "mp4LengthMin": 89,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "thrillers",
+   "title": "The Man with the Golden Arm",
+   "year": 1955,
+   "minutes": 119,
+   "found": 18,
+   "matched": 18,
+   "chosen": {
+    "id": "the.-man.with.the.-golden.-arm.-1955.1080p.-blu-ray.-x-264-amiable-no-concorde",
+    "title": "The Man With the Golden Arm (1955) [P&M] 1080p Blu-Ray (11GB)",
+    "year": "1955",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "The.Man.with.the.Golden.Arm.1955.1080p.BluRay.X264-AMIABLE_no_concorde.mp4",
+    "mp4SizeMB": 742,
+    "mp4LengthMin": 119,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "the-man-with-the-golden-arm-1955_202405",
+     "title": "The Man With The Golden Arm 1955 Drama/Film-noir Frank Sinatra [1:59:19]",
+     "year": "1955",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "Film_Noir",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Man With The Golden Arm 1955.mp4",
+     "mp4SizeMB": 468,
+     "mp4LengthMin": 119,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-man-with-the-golden-arm-1955",
+     "title": "The Man With the Golden Arm (1955)",
+     "year": "1955",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The Man With the Golden Arm (1955).mp4",
+     "mp4SizeMB": 742,
+     "mp4LengthMin": 119,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-man-with-the-golden-arm-1955-by-otto-preminger",
+     "title": "The Man with the Golden Arm (1955)",
+     "year": "1955",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Man.With.The.Golden.Arm.1955.720p.BluRay.x264.AAC-[YTS.MX].mp4",
+     "mp4SizeMB": 1146,
+     "mp4LengthMin": 119,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "the-man-with-the-golden-arm-1955-1080p-bluray-x265",
+     "title": "The Man with the Golden Arm (1955) (1080p BluRay x265)",
+     "year": "1955-12-15",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "The.Man.with.the.Golden.Arm.1955.(Crime).1080p.BRRip.x264-Classics.mp4",
+     "mp4SizeMB": 692,
+     "mp4LengthMin": 119,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Africa Screams",
+   "year": 1949,
+   "minutes": 79,
+   "found": 27,
+   "matched": 27,
+   "chosen": {
+    "id": "AfricaScreams",
+    "title": "Africa Screams",
+    "year": "1949",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "Africa_Screams_512kb.mp4",
+    "mp4SizeMB": 344,
+    "mp4LengthMin": 79,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "africa-screams-1949",
+     "title": "Africa Screams (1949)",
+     "year": "1949-05-04",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Africa Screams (1949).mp4",
+     "mp4SizeMB": 494,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "africa-screams-1949-bd-mkv",
+     "title": "Africa Screams (1949) BD MKV",
+     "year": "1949-05-04",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Africa Screams (1949) {tmdb-20278} - [Remux-1080p][DTS-HD MA 2.0][h264].mp4",
+     "mp4SizeMB": 458,
+     "mp4LengthMin": 80,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "AfricaScreamsInColorFullMovie1949",
+     "title": "Africa Screams In Color Full Movie 1949",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Africa Screams in Color Full Movie 1949.mp4",
+     "mp4SizeMB": 316,
+     "mp4LengthMin": 76,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "africascreams1949abbottandcostello1h19m480p",
+     "title": "Africa Screams (1949) Abbott And Costello (1h 19m) [ 480p]",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Africa Screams (1949) Abbott and Costello (1h19m) [480p].ia.mp4",
+     "mp4SizeMB": 1287,
+     "mp4LengthMin": 79,
+     "lengthFromItem": false,
+     "score": 1400
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Road to Bali",
+   "year": 1952,
+   "minutes": 91,
+   "found": 19,
+   "matched": 19,
+   "chosen": {
+    "id": "TheRoadToBali",
+    "title": "Road To Bali",
+    "year": "1952",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 3,
+    "mp4File": "ClassicCinemaOnline-road_to_bali_64kb.mp4",
+    "mp4SizeMB": 101,
+    "mp4LengthMin": 91,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "road-to-bali-1952-by-hal-walker",
+     "title": "Road to Bali (1952)",
+     "year": "1952",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Road.To.Bali.1952.1080p.BluRay.x264-[YTS.LT].mp4",
+     "mp4SizeMB": 1539,
+     "mp4LengthMin": 91,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "RoadToBali1952_201612",
+     "title": "Road To Bali ( 1952)",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Road_To_Bali_(1952).mp4",
+     "mp4SizeMB": 449,
+     "mp4LengthMin": 91,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "road-to-bali",
+     "title": "Road To Bali HD",
+     "year": "1952",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Road to Bali.mp4",
+     "mp4SizeMB": 567,
+     "mp4LengthMin": 91,
+     "lengthFromItem": false,
+     "score": 500
+    },
+    {
+     "id": "road-to-bali-1952-color-comedy-romance-bob-hope-bing-crosby",
+     "title": "Road To Bali (1952 Color, Comedy, Romance, Bob Hope Bing Crosby)",
+     "year": "1952",
+     "licenseurl": null,
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Road To Bali (1952 Color, Comedy, Romance, Bob Hope-Bing Crosby).mp4",
+     "mp4SizeMB": 410,
+     "mp4LengthMin": 91,
+     "lengthFromItem": false,
+     "score": 500
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Steamboat Bill, Jr.",
+   "year": 1928,
+   "minutes": 70,
+   "match": "steamboat bill",
+   "found": 22,
+   "matched": 22,
+   "chosen": {
+    "id": "steamboat_bill_ipod",
+    "title": "Steamboat Bill Jr.",
+    "year": "1928",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "silent_films",
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 2,
+    "mp4Count": 2,
+    "mp4File": "steamboat_bill_512kb.mp4",
+    "mp4SizeMB": 293,
+    "mp4LengthMin": 69,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "SteamboatBillJr",
+     "title": "Steamboat Bill, Jr.",
+     "year": "1928",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "silent_films",
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Steamboat_Bill.Jr_512kb.mp4",
+     "mp4SizeMB": 301,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "steamboat-bill-jr.-1928_202505",
+     "title": "Steamboat Bill, Jr. (1928)",
+     "year": "1928-04-05",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Steamboat Bill, Jr. (1928).mp4",
+     "mp4SizeMB": 430,
+     "mp4LengthMin": 69,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "steamboat-bill-jr.-1928-by-buster-keaton",
+     "title": "Steamboat Bill, Jr. (1928)",
+     "year": "1928",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Steamboat.Bill.Jr..1928.1080p.BluRay.x264.AAC5.1-[YTS.MX].mp4",
+     "mp4SizeMB": 1412,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "steamboat-bill-jr-1928-tmdb25768",
+     "title": "Steamboat Bill, Jr.",
+     "year": "1928",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Steamboat Bill, Jr. (1928).mp4",
+     "mp4SizeMB": 430,
+     "mp4LengthMin": 71,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "comedy",
+   "title": "Meet John Doe",
+   "year": 1941,
+   "minutes": 122,
+   "found": 27,
+   "matched": 27,
+   "chosen": {
+    "id": "meet_john_doe",
+    "title": "Meet John Doe",
+    "year": "1941",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "meet_john_doe_512kb.mp4",
+    "mp4SizeMB": 535,
+    "mp4LengthMin": 123,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "MeetJohnDoe1941GARYCOOPER",
+     "title": "Meet John Doe (1941) GARY COOPER",
+     "year": "1941-03-12",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Meet John Doe (1941) GARY COOPER.mp4",
+     "mp4SizeMB": 371,
+     "mp4LengthMin": 122,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "meet-john-doe-1941-comedy-drama-romance-full-length-film",
+     "title": "Meet John Doe ( 1941) Comedy, Drama, Romance Full Length Film",
+     "year": "1941",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Meet John Doe (1941) Comedy, Drama, Romance Full Length Film.ia.mp4",
+     "mp4SizeMB": 340,
+     "mp4LengthMin": 123,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "meet-john-doe-1941_202309",
+     "title": "Meet John Doe (1941)",
+     "year": "1941",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Meet John Doe (1941).ia.mp4",
+     "mp4SizeMB": 340,
+     "mp4LengthMin": 123,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "meet-john-doe-1941",
+     "title": "Meet John Doe (1941)",
+     "year": "1941",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Meet John Doe (1941).mp4",
+     "mp4SizeMB": 1651,
+     "mp4LengthMin": 123,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "family",
+   "title": "Mr. Bug Goes to Town",
+   "year": 1941,
+   "minutes": 78,
+   "match": "goes to town",
+   "found": 15,
+   "matched": 15,
+   "chosen": {
+    "id": "mr.-bug-goes-to-town-1941",
+    "title": "Mr. Bug Goes to Town (1941)",
+    "year": "1941-12-05",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "collection": [
+     "opensource_movies",
+     "community"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 1,
+    "mp4File": "Mr. Bug Goes to Town (1941).mp4",
+    "mp4SizeMB": 234,
+    "mp4LengthMin": 78,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "hoppity-goes-to-town-nta-reprint",
+     "title": "Hoppity Goes to Town (1941, NTA reprint of \"Mr. Bug Goes to Town\")",
+     "year": "1941",
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Y2Mate.is - Hoppity Goes to Town Full HD (1080p) Digital Remaster-FIVz0uRWBPE-1080p-1639340349074.ia.mp4",
+     "mp4SizeMB": 1502,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "disney-segaentertaimentanimatedmovie-1941-1",
+     "title": "Disney/Warner Bros. Entertainment's Mr. Bug Goes to Town (1941) (with Original Theatrical version) (Fanmade)",
+     "year": "1941",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "DisneySEGAentertaimentanimatedmovie1941-1.mp4",
+     "mp4SizeMB": 1060,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "mr.-bug-goes-to-town-1941_202511",
+     "title": "Mr. Bug Goes to Town (1941)",
+     "year": "1941",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "Mr. Bug Goes to Town (1941).mp4",
+     "mp4SizeMB": 234,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "hoppity-goes-to-town",
+     "title": "Hoppity Goes To Town",
+     "year": "1941-12-04",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Hoppity Goes To Town.ia.mp4",
+     "mp4SizeMB": 805,
+     "mp4LengthMin": 78,
+     "lengthFromItem": false,
+     "score": 1500
+    }
+   ]
+  },
+  {
+   "aisle": "family",
+   "title": "Jack and the Beanstalk",
+   "year": 1952,
+   "minutes": 78,
+   "found": 40,
+   "matched": 13,
+   "chosen": {
+    "id": "cco_jackandthebeanstalk",
+    "title": "Jack and the Beanstalk",
+    "year": "1952",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "collection": [
+     "Comedy_Films",
+     "feature_films",
+     "moviesandfilms"
+    ],
+    "downloads": 0,
+    "videoOriginals": 1,
+    "mp4Count": 2,
+    "mp4File": "ccoPublicDomainJack_and_the_Beanstalk_512kb.mp4",
+    "mp4SizeMB": 356,
+    "mp4LengthMin": 82,
+    "lengthFromItem": false,
+    "score": 1500
+   },
+   "alternatives": [
+    {
+     "id": "jack_and_the_beanstalk_ipod",
+     "title": "Jack and the Beanstalk",
+     "year": "1952",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "jackandthebeanstalk_512kb.mp4",
+     "mp4SizeMB": 348,
+     "mp4LengthMin": 82,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "jack-and-the-beanstalk-1952",
+     "title": "Jack and the Beanstalk (1952)",
+     "year": "1952",
+     "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "feature_films_unsorted",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": "Jack and the Beanstalk (1952).ia.mp4",
+     "mp4SizeMB": 398,
+     "mp4LengthMin": 74,
+     "lengthFromItem": false,
+     "score": 1500
+    },
+    {
+     "id": "AbbotAndCostelloJackAndTheBeanstalk",
+     "title": "Abbot and Costello Jack and the Beanstalk",
+     "year": null,
+     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "collection": [
+      "opensource_movies",
+      "community"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 1,
+     "mp4File": "ccoPublicDomainJack_and_the_Beanstalk_512kb.mp4",
+     "mp4SizeMB": 505,
+     "mp4LengthMin": 82,
+     "lengthFromItem": false,
+     "score": 1400
+    },
+    {
+     "id": "PublicDomainJackandtheBeanstalk",
+     "title": "Jack and the Beanstalk",
+     "year": "1952",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "collection": [
+      "Comedy_Films",
+      "feature_films",
+      "moviesandfilms"
+     ],
+     "downloads": 0,
+     "videoOriginals": 1,
+     "mp4Count": 2,
+     "mp4File": null,
+     "mp4SizeMB": null,
+     "mp4LengthMin": null,
+     "lengthFromItem": null,
+     "score": 1100
+    }
+   ]
+  }
+ ]
+}
