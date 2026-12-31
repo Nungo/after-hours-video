@@ -216,6 +216,13 @@ Shelf rows of tape boxes (CSS 3D-ish spines, faded red/blue covers with the thum
 - `.cover-wear` adds an SVG-noise grain, horizontal shelf scuffs and an inset edge shadow for VHS wear;
 - the title sits on a gradient into `--cover-deep`, so it keeps at least 6:1 over any frame. With no image, the tint alone is the cover.
 
+### Aisles and the 50-film catalogue
+Each film entry adds `aisle` (`horror`, `scifi`, `thrillers`, `comedy` or `family`), `tagline` (at most 60 characters), `synopsis` (at most 260 characters, original copy) and an optional `staffPick` (`{ by, note }`). `AISLES` in `catalogue.ts` lists the signs in shelf order, with the label and the genre printed on the box band; "Staff picks" is built from the films that have a `staffPick`. `filmsInAisle(aisle)` returns an aisle in catalogue order.
+
+The 42 new films were found with `scripts/discover-films.mjs`, run in GitHub Actions because the development sandbox can't reach Archive.org. For each candidate it searches Archive.org by title, reads the metadata of the best matches and keeps an item only if it has a public-domain or CC0 `licenseurl` and a single MP4 covering the whole film; a few picks were then changed by hand to avoid multi-gigabyte files, re-encodes tagged with rip groups, and an item whose licence field was a non-commercial CC licence. The script can be run again locally with `node scripts/discover-films.mjs`.
+
+The shelf shows one aisle at a time. The hanging signs are a tab list (`role="tablist"`, roving `tabIndex`, arrows, Home and End); each tab's accessible name includes how many tapes it holds. The tab panel is the existing shelf: four per row on desktop, one swipe row on phones, with a board under each box (`.shelf-spot::after`). On Staff picks, a lined index card (`.shelf-talker`, Caveat) hangs from the shelf lip under each box and is the box's `aria-describedby`. On phones the signs scroll sideways in one row, and the page still fits 375×812 and 390×844.
+
 ### Mobile layout (under 768px)
 The breakpoint is `MOBILE_QUERY = "(max-width: 767.98px)"`, matching Tailwind's `md`, read through `useMediaQuery`. The goal is one screen: at 375×812 and 390×844 the store page fits the viewport with no page scroll.
 - **Shelf:** a single horizontal swipe row with `scroll-snap-type: x mandatory`. Each slot is `(100vw − 1rem − 2·gap) / 2.5` wide, so two and a half boxes show and the next one peeks in.
@@ -248,6 +255,23 @@ The same CRT frame. On air: video seeked to `offsetMs`, no transport controls, O
 
 ### Credits (`/credits`)
 Styled like the end credits of a tape: centred monospace text on black, no motion. One entry per film (title, year, licence, a link to the Archive.org item page), then "Films stream from the Internet Archive" and "The cursed tape is original work made for After Hours Video." Rendered from the catalogue, so a store owner's own films are credited automatically. Viewable without a member card.
+
+### The VCR at home
+- **Power on.** `.crt-on` scales the screen from a bright line to the full picture over 700 ms on mount (player, cursed tape, Channel 13, empty deck).
+- **No tape.** The empty deck shows the blue input screen (`.tv-blue`, "VIDEO 1") and `VcrPanel` in `empty` mode, whose clock blinks 12:00.
+- **VCR panel.** `VcrPanel` sits under the CRT: a tape slot with the rental's handwritten label, and a green display with the mode and counter. It's `aria-hidden`; the deck buttons and OSD carry the same information.
+- **Pre-roll.** Play at a position under one second starts the pre-roll before the video: 1.2 s of leader noise, the store's warning card (5 s, blue, original wording, no seal) and "After Hours Video presents [title], Feature presentation" (2.6 s), then `video.play()`. FF skips it; Pause and Stop cancel it. A `role="status"` line says "Playing the store's warning before [title]. FF skips it."
+- **Picture search.** While playing, FF sets `playbackRate` to 6 and mutes; REW pauses the video and steps `currentTime` back 0.75 s every 125 ms until 0:00, where it stops. Moving noise bars (`.scan-bars--search`) cover the picture and the button shows `aria-pressed`. FF during REW switches to forward search; pressing the same button again or Play returns to normal play. While paused or stopped, FF and REW keep the 10-second skip (the arrow keys always skip).
+- **Pause and screensaver.** Paused mid-film, the video jitters by 1.5 px with a still noise band. After 40 s without a deck action (`SCREENSAVER_MS`), the store's red AHV logo drifts around a black screen on two alternating animations, so it only rarely lands exactly in a corner. Any deck action clears it.
+- **Reduced motion** stops every one of these animations through the global rule; the screensaver logo then rests in place.
+
+### Answering machine
+`machineMessages(state, now, titleOf)` in `src/lib/messages.ts` is pure. With a member and a rental it returns, oldest first, every message whose time has passed on the store clock: `confirm` at `rentedAt`, `morning` at due − 3 h (09:00 on the due day), `last-call` at due − 15 min (11:45), and, only while the rental is cursed, `late` at due + 1 ms and `late-again` at due + 30 min. A reminder that would fall before the rental time is dropped. Ids are `{rentalId}:{kind}`, so "heard" survives reloads.
+
+`AnsweringMachine` sits on the player page under "On loan" (home, next to the VCR). Heard ids live in `ahv:machine` (`{ v: 1, heard: [...] }`, last 40 kept), read through `useSyncExternalStore` so the header and the machine agree; "Tear up card" removes the key with everything else. The red light blinks and the count shows while there are unplayed messages; "Play messages" reveals the transcripts (no audio) and marks every message heard. The header's Player link shows a blinking dot with "(n new messages)" for screen readers.
+
+### Store identity
+`src/app/favicon.ico` (16, 32 and 48 px), `icon.png` (512 px) and `apple-icon.png` (180 px) are an AHV cassette drawn in HTML with the store's fonts and screenshotted. `opengraph-image.png` and `twitter-image.png` (1200×630) show the sign under a tube, a shelf of tapes with one empty slot, and the "Due back by 12:00. Or else." sticker, with alt text files beside them. `metadataBase` uses the Vercel production URL. `not-found.tsx` shows a no-signal TV and "That tape isn't in our system".
 
 ### Sound (`SoundProvider.tsx`)
 Off by default. The header has a `Sound: off / on` toggle button with `aria-pressed`. The preference is the `ahv:sound` key (`{ v: 1, on: true }`, absent when off), read through `useSyncExternalStore` so every tab agrees, and removed by "Tear up card". No `Audio` objects are created until sound is on, so a visitor who never turns it on downloads nothing.
@@ -339,6 +363,8 @@ Vitest + fast-check, `src/lib/time.test.ts` (plus `state.test.ts` for late-recor
 22. **Looking away** (`cursed.test.ts`). `lookAway` always leaves the tape paused at the same position; `lookedAway` is set only if it was playing, cleared only by `play`, and nothing counts while it is set. Looking away while paused returns the same state.
 23. **No shortcut to the end** (`cursed.test.ts`). The tape only reaches the end once the ticks received while playing since the last restart or rewind add up to the full duration, and it stops there.
 24. **Rewind on leaving** (`cursed.test.ts`). From any reachable state, `rewind` returns exactly `{ elapsed: 0, playing: false, lookedAway: false }` unless the tape is finished, in which case nothing changes.
+25. **Messages left in order** (`messages.test.ts`). For any rental time and any instant, every message on the machine was left at or before that instant, they come oldest first, and no kind appears twice; moving the clock forward only adds messages.
+26. **Late calls** (`messages.test.ts`). The late call is on the machine exactly when the tape is late at that instant; the reminder arrives at 09:00 and the last call at 11:45 on the due day.
 
 ## Scaffold approach
 

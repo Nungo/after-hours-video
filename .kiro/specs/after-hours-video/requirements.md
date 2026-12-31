@@ -118,7 +118,7 @@ This spec follows the steering files in `.kiro/steering/` (product.md, tech.md, 
 
 #### Acceptance criteria
 
-1. THE repository SHALL contain `/data/catalogue.json` with exactly these 8 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932), The Last Man on Earth (1964), The Bat (1959), The Brain That Wouldn't Die (1962) and Attack of the Giant Leeches (1959). All 8 are in the Channel 13 rotation.
+1. (Superseded by Requirement 17, which grows the shelf to 50 films.) THE repository SHALL contain `/data/catalogue.json` with these 8 horror films from Archive.org, each a single MP4 with licence information on its item page: Night of the Living Dead (1968), Carnival of Souls (1962), House on Haunted Hill (1959), White Zombie (1932), The Last Man on Earth (1964), The Bat (1959), The Brain That Wouldn't Die (1962) and Attack of the Giant Leeches (1959). All 8 are in the Channel 13 rotation.
 2. EACH film entry SHALL have: id, title, year, Archive.org identifier, MP4 file name, poster, runtime in minutes, licence (as listed on Archive.org), and sourceUrl (the item's `https://archive.org/details/{archiveId}` page). Catalogue validation SHALL reject a missing licence or a sourceUrl that does not match the identifier.
 3. THE catalogue SHALL contain one cursed tape entry marked as cursed, with a placeholder source, a duration in seconds (1 to 44), and a captions file in `/public/media`. Catalogue validation SHALL reject a cursed tape of 45 seconds or longer.
 4. THE catalogue SHALL contain the Channel 13 rotation and its epoch date.
@@ -244,3 +244,49 @@ Sound design (all sounds follow Requirement 12: off by default, behind the toggl
 2. THE button SHALL NOT cover the phone rental bar; it SHALL sit above it while the bar is shown.
 3. THE Shift+Alt+D shortcut and `?demo=1` SHALL keep working.
 4. README.md SHALL have a "How to judge this in 2 minutes" section near the top covering: join, rent, play, open the demo clock, jump to the 20:00 premiere, jump past due, watch the cursed tape, return it.
+
+### Requirement 17: A real store (50 films in aisles)
+
+**User story:** As a member, I want to browse a full video store, so that picking tonight's tape feels like walking the aisles in 1998.
+
+#### Acceptance criteria
+
+1. THE catalogue SHALL hold 50 films, each an Archive.org item with a public-domain or CC0 licence field and a single MP4 file, checked against the Archive.org API before it is added (`scripts/discover-films.mjs`). Each entry SHALL also have an aisle (horror, scifi, thrillers, comedy or family), a tagline of at most 60 characters and an original synopsis of at most 260 characters. Validation SHALL reject an unknown aisle, a missing tagline or synopsis, and an overlong one.
+2. THE shelves SHALL be split into aisles shown as hanging signs: Staff picks (the default), Horror, Sci-fi, Thrillers, Comedy and Family. The signs SHALL be a keyboard tab list (arrows, Home and End) that exposes the selected aisle and how many tapes it holds.
+3. Staff picks SHALL show a handwritten index card under each box with the clerk's name and note, and each box SHALL be described by its card for screen readers.
+4. THE box's top band SHALL show its genre, and the back of the box SHALL show the tagline and synopsis, in the desktop panel and the phone sheet. The phone layout SHALL still fit one screen at 375×812 and 390×844 with no inner scroll in the sheet.
+5. Channel 13 SHALL rotate through the horror aisle only.
+
+### Requirement 18: The VCR at home
+
+**User story:** As a member, I want the player to behave like a VCR, so that watching feels like putting a rental on at home.
+
+#### Acceptance criteria
+
+1. WHEN a tape is played from the beginning, THE player SHALL first show the store's own warning card ("This videocassette is the property of After Hours Video... Please be kind. Rewind.") and a "Feature presentation" card, then start the film. FF SHALL skip them, and Stop or Pause SHALL cancel them. Screen readers SHALL hear that the warning is playing and that FF skips it.
+2. WHILE the film plays, FF SHALL search forward (fast, silent, with moving noise bars) and REW SHALL search backward until the start; pressing FF or REW again, or Play, SHALL return to normal play. WHILE paused or stopped, FF and REW SHALL skip 10 seconds. The pressed search button SHALL expose `aria-pressed`.
+3. WHILE paused mid-film, the picture SHALL jitter with a noise band, and after 40 seconds without any deck action a screensaver SHALL show the store's logo drifting around the screen. Any deck action SHALL clear it.
+4. A VCR front panel under the TV SHALL show the tape's label, the mode (PLAY, PAUSE, STOP, FF, REW) and the counter. With no tape, the TV SHALL show the blue VIDEO 1 input screen and the panel's clock SHALL blink 12:00.
+5. THE TV SHALL switch on with a CRT power-on effect. All motion SHALL stop under reduced motion.
+6. THE warning card SHALL NOT use the FBI seal or any real company's branding.
+
+### Requirement 19: The answering machine
+
+**User story:** As a member, I want the store to call me about my tape, so that it feels like the store knows me.
+
+#### Acceptance criteria
+
+1. WHILE a tape is out, the answering machine on the player page SHALL hold the store's messages, left on the store clock: a confirmation when the tape is rented, a reminder at 09:00 on the due day, a last call at 11:45, and, once the tape is late, a late call straight after 12:00 and another 30 minutes later.
+2. Messages SHALL only appear once their time has passed on the store clock (so demo jumps leave them at once), oldest first, never twice.
+3. A red light SHALL blink and the header's Player link SHALL show a dot (with "n new messages" for screen readers) while there are unplayed messages. "Play messages" SHALL show every message's transcript with its day and time and mark them heard. Heard messages SHALL be remembered in localStorage and cleared by "Tear up card".
+4. These rules SHALL be covered by property tests.
+
+### Requirement 20: Store identity
+
+**User story:** As anyone sharing the link, I want it to look like After Hours Video everywhere, so that nothing gives away a template.
+
+#### Acceptance criteria
+
+1. THE site SHALL use its own icon (favicon, app icon and Apple touch icon) instead of the framework default.
+2. THE site SHALL have a share image (1200×630) with alt text, Open Graph and Twitter card metadata, and a dark theme colour.
+3. Unknown addresses SHALL show a themed "That tape isn't in our system" page with a link back to the shelves.
