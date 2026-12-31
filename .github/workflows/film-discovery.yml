@@ -1,0 +1,23 @@
+name: film-discovery
+on:
+  push:
+    branches: [ci/film-discovery]
+    paths: [scripts/discover-films.mjs, .github/workflows/film-discovery.yml]
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/discover-films.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery/films.json
+          git commit -m "Film discovery results" || echo "nothing to commit"
+          git push
