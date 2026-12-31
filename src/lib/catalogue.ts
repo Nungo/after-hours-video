@@ -3,13 +3,18 @@ import type { Schedule } from "./time";
 
 /** The store's aisles, in shelf order. "staff-picks" is built from the films' `staffPick` notes. */
 export const AISLES = [
-  { id: "staff-picks", label: "Staff picks" },
-  { id: "horror", label: "Horror" },
-  { id: "scifi", label: "Sci-fi & cult" },
-  { id: "thrillers", label: "Thrillers" },
-  { id: "comedy", label: "Comedy & classics" },
-  { id: "family", label: "Family" },
+  { id: "staff-picks", label: "Staff picks", band: "" },
+  { id: "horror", label: "Horror", band: "Horror" },
+  { id: "scifi", label: "Sci-fi", band: "Sci-fi" },
+  { id: "thrillers", label: "Thrillers", band: "Thriller" },
+  { id: "comedy", label: "Comedy", band: "Comedy" },
+  { id: "family", label: "Family", band: "Family" },
 ] as const;
+
+/** The genre printed on the box's top band. */
+export function bandFor(aisle: GenreAisle): string {
+  return AISLES.find((a) => a.id === aisle)?.band ?? "";
+}
 
 export type AisleId = (typeof AISLES)[number]["id"];
 export type GenreAisle = Exclude<AisleId, "staff-picks">;

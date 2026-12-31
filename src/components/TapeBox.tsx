@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Film } from "@/lib/catalogue";
-import { cursedTape } from "@/lib/catalogue";
+import { bandFor, cursedTape } from "@/lib/catalogue";
 import { formatDueLong, formatDueShort } from "@/lib/format";
 import { Static } from "./Static";
 
@@ -68,7 +68,7 @@ export function TapeBox({ film, index, slot, selected, dueAt, memberName, locked
           <span className="tape-spine" aria-hidden="true" />
           <span className="tape-cover">
             <span className="flex justify-between bg-black/35 px-[8%] py-0.5 text-[0.8rem] tracking-[0.2em] text-tube uppercase">
-              <span aria-hidden="true">Horror</span>
+              <span aria-hidden="true">{bandFor(film.aisle)}</span>
               <span>{film.year}</span>
             </span>
             <span className="relative flex-1">
