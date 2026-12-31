@@ -205,15 +205,130 @@ body {
 
 /* ------------------------------------------------------------ the shelf */
 
+/* Hanging aisle signs: plates on two wires. The lit one is the aisle you're in. */
+.aisle-signs {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
 .aisle-sign {
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+  position: relative;
+  background: var(--color-vhs-red);
+  color: var(--color-tube);
+  font-family: var(--font-sign);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.8rem 0.05rem;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.55);
+  filter: brightness(0.62) saturate(0.7);
+  transform: rotate(-0.6deg);
+  transition: filter 400ms ease;
+}
+.aisle-sign--blue {
+  background: var(--color-vhs-blue);
+  transform: rotate(0.7deg);
+}
+.aisle-sign--picks {
+  background: #d9c79a;
+  color: #1d1a14;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.aisle-sign::before,
+.aisle-sign::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 1px;
+  height: 14px;
+  background: rgb(200 210 205 / 0.35);
+}
+.aisle-sign::before {
+  left: 18%;
+}
+.aisle-sign::after {
+  right: 18%;
+}
+.aisle-sign:hover,
+.aisle-sign[aria-selected="true"] {
+  filter: none;
+}
+.aisle-sign[aria-selected="true"] {
+  box-shadow:
+    0 6px 14px rgb(0 0 0 / 0.55),
+    0 0 18px rgb(220 255 230 / 0.18);
+}
+@media (max-width: 767.98px) {
+  .aisle-signs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 6px;
+  }
+  .aisle-signs::-webkit-scrollbar {
+    display: none;
+  }
+  .aisle-sign {
+    flex: none;
+    font-size: 1rem;
+  }
+  .aisle-sign--picks {
+    font-size: 1.2rem;
+  }
 }
 
-.shelf-slot {
+/* Staff picks: an index card clipped to the shelf lip under the box, in the clerk's handwriting. */
+.shelf-talker {
+  margin: 26px 4px 0;
+  padding: 0.35rem 0.55rem 0.45rem;
+  background:
+    linear-gradient(to bottom, transparent 1.15rem, rgb(200 60 60 / 0.55) 1.15rem, rgb(200 60 60 / 0.55) calc(1.15rem + 1px), transparent calc(1.15rem + 1px)),
+    repeating-linear-gradient(to bottom, #f3efe2 0 1.35rem, #c9d6e8 1.35rem calc(1.35rem + 1px)),
+    #f3efe2;
+  color: #2a2620;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.35rem;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.45);
+}
+.shelf-slot:nth-child(even) .shelf-talker {
+  transform: rotate(1deg);
+}
+.shelf-talker-by {
+  display: block;
+  font-weight: 700;
+}
+@media (max-width: 767.98px) {
+  .shelf-talker {
+    margin-top: 24px;
+    font-size: 1rem;
+    line-height: 1.15rem;
+    padding: 0.25rem 0.45rem 0.35rem;
+  }
+}
+
+.box-tagline {
+  font-family: var(--font-sign);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-crt-amber);
+}
+
+.shelf-spot {
   position: relative;
 }
 
-.shelf-slot::after {
+.shelf-spot::after {
   content: "";
   position: absolute;
   left: calc(var(--shelf-gap) / -2);

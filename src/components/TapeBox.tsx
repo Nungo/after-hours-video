@@ -18,6 +18,8 @@ interface TapeBoxProps {
   memberName: string;
   /** Id of the "Finish your tape" message while the shelves are locked. */
   lockedBy?: string;
+  /** Id of a staff-pick card for this box, read after the box's name. */
+  describedBy?: string;
   onSelect: () => void;
 }
 
@@ -51,13 +53,13 @@ function CoverArt({ film }: { film: Film }) {
 }
 
 /** One tape box on the shelf: the cover, an empty rented slot, or the cursed tape in its place. */
-export function TapeBox({ film, index, slot, selected, dueAt, memberName, lockedBy, onSelect }: TapeBoxProps) {
+export function TapeBox({ film, index, slot, selected, dueAt, memberName, lockedBy, describedBy, onSelect }: TapeBoxProps) {
   // Locked boxes can still be picked up and read, but the back says why they can't be rented.
   return (
     <button
       type="button"
       aria-pressed={selected}
-      aria-describedby={lockedBy}
+      aria-describedby={[lockedBy, describedBy].filter(Boolean).join(" ") || undefined}
       onClick={onSelect}
       className={`tape-box ${slot === "cursed" ? "tape-box--cursed" : index % 2 === 1 ? "tape-box--blue" : ""}${lockedBy ? " tape-box--locked" : ""}`}
     >

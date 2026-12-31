@@ -1,24 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, type KeyboardEvent } from "react";
-import { films } from "@/lib/catalogue";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { AISLES, filmsInAisle, type AisleId } from "@/lib/catalogue";
 import { TapeBox, type SlotState } from "./TapeBox";
 import { useStore } from "./StoreProvider";
 
 /**
- * The horror aisle. Desktop: two shelves of four. Phone: one swipeable shelf.
+ * The shop floor. Hanging signs pick an aisle (a tab list: arrows, Home and
+ * End move between signs). Desktop: rows of four. Phone: one swipeable shelf.
  * Every box is a button in tab order; arrow keys, Home and End also move
- * between boxes.
+ * between boxes. Staff picks carry a handwritten card clipped to the shelf.
  */
 export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onSelect: (id: string) => void }) {
   const { state, cursed, locked } = useStore();
+  const [aisle, setAisle] = useState<AisleId>("staff-picks");
   const list = useRef<HTMLUListElement>(null);
+  const tabs = useRef<Partial<Record<AisleId, HTMLButtonElement | null>>>({});
   const lockId = useId();
+  const base = useId();
   const rental = state.rental;
   const name = state.member?.name ?? "";
+  const shown = filmsInAisle(aisle);
+  const picks = aisle === "staff-picks";
 
-  function onKeyDown(e: KeyboardEvent<HTMLUListElement>) {
+  function onBoxKeys(e: KeyboardEvent<HTMLUListElement>) {
     const buttons = [...(list.current?.querySelectorAll<HTMLButtonElement>("button.tape-box") ?? [])];
     const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (at === -1) return;
@@ -37,19 +43,50 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
     buttons[next].focus();
   }
 
+  function onSignKeys(e: KeyboardEvent<HTMLDivElement>) {
+    const at = AISLES.findIndex((a) => a.id === aisle);
+    const next =
+      e.key === "ArrowRight" ? (at + 1) % AISLES.length
+      : e.key === "ArrowLeft" ? (at - 1 + AISLES.length) % AISLES.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? AISLES.length - 1
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    const id = AISLES[next].id;
+    setAisle(id);
+    tabs.current[id]?.focus();
+  }
+
   return (
-    <section aria-labelledby="aisle-horror">
-      <div className="flex justify-center">
-        <h2
-          id="aisle-horror"
-          className="aisle-sign -rotate-1 bg-vhs-red px-6 pt-1 pb-0.5 font-sign text-3xl tracking-[0.2em] text-tube uppercase"
-        >
-          Horror
-        </h2>
+    <section aria-labelledby={`${base}-heading`}>
+      <h2 id={`${base}-heading`} className="sr-only">
+        The aisles
+      </h2>
+      <div role="tablist" aria-label="Aisles" onKeyDown={onSignKeys} className="aisle-signs">
+        {AISLES.map((a, i) => {
+          const on = a.id === aisle;
+          return (
+            <button
+              key={a.id}
+              ref={(el) => {
+                tabs.current[a.id] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`${base}-tab-${a.id}`}
+              aria-selected={on}
+              aria-controls={`${base}-panel`}
+              tabIndex={on ? 0 : -1}
+              onClick={() => setAisle(a.id)}
+              className={`aisle-sign ${i % 2 === 1 ? "aisle-sign--blue" : ""} ${a.id === "staff-picks" ? "aisle-sign--picks" : ""}`}
+            >
+              {a.label}
+              <span className="sr-only"> ({filmsInAisle(a.id).length} tapes)</span>
+            </button>
+          );
+        })}
       </div>
-      <p className="mt-2 hidden text-center text-base tracking-[0.25em] text-muted uppercase md:block">
-        Classics &middot; Public domain &middot; One night rental
-      </p>
 
       {locked && (
         // Every box points here (aria-describedby), so keyboard and screen reader users hear it on each one.
@@ -61,27 +98,42 @@ export function Shelf({ selectedId, onSelect }: { selectedId: string | null; onS
         </p>
       )}
 
-      <div className="shelf-back -mx-4 mt-4 pt-6 md:mx-0 md:mt-6 md:px-6 md:pt-8">
+      <div
+        role="tabpanel"
+        id={`${base}-panel`}
+        aria-labelledby={`${base}-tab-${aisle}`}
+        className="shelf-back -mx-4 mt-4 pt-6 md:mx-0 md:mt-5 md:px-6 md:pt-8"
+      >
         <ul
           ref={list}
-          onKeyDown={onKeyDown}
-          className="shelf-row md:grid md:grid-cols-4 md:gap-y-14 md:pb-6"
-          aria-label="Tapes on the shelf"
+          key={aisle}
+          onKeyDown={onBoxKeys}
+          className={`shelf-row md:grid md:grid-cols-4 md:pb-6 ${picks ? "shelf-row--picks md:gap-y-10" : "md:gap-y-14"}`}
+          aria-label={`${AISLES.find((a) => a.id === aisle)?.label}: ${shown.length} tapes`}
         >
-          {films().map((film, i) => {
+          {shown.map((film, i) => {
             const slot: SlotState = rental?.filmId === film.id ? (cursed ? "cursed" : "rented") : "available";
+            const cardId = `${base}-pick-${film.id}`;
             return (
               <li key={film.id} className="shelf-slot flex flex-col">
-                <TapeBox
-                  film={film}
-                  index={i}
-                  slot={slot}
-                  selected={selectedId === film.id}
-                  dueAt={rental?.filmId === film.id ? rental.dueAt : undefined}
-                  memberName={name}
-                  lockedBy={locked ? lockId : undefined}
-                  onSelect={() => onSelect(film.id)}
-                />
+                <div className="shelf-spot">
+                  <TapeBox
+                    film={film}
+                    index={i}
+                    slot={slot}
+                    selected={selectedId === film.id}
+                    dueAt={rental?.filmId === film.id ? rental.dueAt : undefined}
+                    memberName={name}
+                    lockedBy={locked ? lockId : undefined}
+                    describedBy={picks && film.staffPick ? cardId : undefined}
+                    onSelect={() => onSelect(film.id)}
+                  />
+                </div>
+                {picks && film.staffPick && (
+                  <p id={cardId} className="shelf-talker">
+                    <span className="shelf-talker-by">{film.staffPick.by} says</span> {film.staffPick.note}
+                  </p>
+                )}
               </li>
             );
           })}

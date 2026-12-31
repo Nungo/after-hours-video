@@ -99,6 +99,8 @@ function TapeBack({
       <p className="mt-1 text-lg tracking-[0.12em] text-muted uppercase">
         {film.year} &middot; {film.runtime} min &middot; {film.licence}
       </p>
+      <p className="box-tagline mt-3">{film.tagline}</p>
+      <p className="mt-1 max-w-prose text-lg leading-snug text-tube-dim">{film.synopsis}</p>
       <div className="mt-4">{body}</div>
       <p role="status" className="mt-2 min-h-[1.4em] text-crt-amber">
         {notice?.filmId === film.id && isMine ? notice.text : ""}
