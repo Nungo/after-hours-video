@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useNewMessages } from "./AnsweringMachine";
 import { SoundToggle } from "./SoundProvider";
+import { useStore } from "./StoreProvider";
 
 const LINKS = [
   { href: "/", label: "Shelves" },
@@ -13,6 +15,9 @@ const LINKS = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { state, now } = useStore();
+  // The answering machine is at home, next to the player: a blinking dot says the store has called.
+  const calls = useNewMessages(state, now).length;
   return (
     <header className="relative px-4 pt-2 pb-2 sm:px-8 md:pt-3 md:pb-4">
       <div className="tube-light mx-auto mb-3 w-2/3 max-w-xl md:mb-5" aria-hidden="true" />
@@ -42,6 +47,12 @@ export function SiteHeader() {
                     }
                   >
                     {label}
+                    {href === "/tape" && calls > 0 && (
+                      <>
+                        <span className="nav-dot" aria-hidden="true" />
+                        <span className="sr-only"> ({calls} new message{calls === 1 ? "" : "s"})</span>
+                      </>
+                    )}
                   </Link>
                 </li>
               );
